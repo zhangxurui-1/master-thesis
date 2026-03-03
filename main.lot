@@ -1,0 +1,14 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces FNIAGKA 协议中 $\mathcal {P}_i$ 的公钥结构示意}}{21}{table.caption.11}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces FNIAGKA 协议中系统参数 $(\mathbb {U}, \mathbb {V}, \mathbb {D}, a, b)$ 结构示意}}{22}{table.caption.12}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces FNIAGKA 协议与相关协议性质对比表}}{34}{table.caption.14}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces FNIAGKA 协议各算法渐进计算复杂度表}}{35}{table.caption.15}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces SAAGKA 协议与相关协议性质对比表}}{67}{table.caption.32}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces SAAGKA 与相关协议计算开销对比表}}{68}{table.caption.33}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces SAAGKA 与相关协议通信开销对比表}}{69}{table.caption.35}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces CI-SGC 方案带宽开销评估表}}{80}{table.caption.46}%
+\addvspace {10\p@ }
+\contentsfinish 

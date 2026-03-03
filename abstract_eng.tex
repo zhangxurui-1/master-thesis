@@ -1,0 +1,50 @@
+% Abstract
+\thispagestyle{plain}
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+
+\centerline{\zihao{3}\bfseries ABSTRACT}
+
+\linespread{1.4}\zihao{-4}
+\bigskip
+
+
+With the rapid advancement of computer and communication technologies, group communication has been widely deployed in critical domains such as military command systems and social networking platforms. 
+Meanwhile, the security threats faced by group communications are becoming increasingly severe. 
+Group Key Agreement (GKA) serves as a fundamental mechanism for securing group communications by enabling multiple participants to collaboratively establish a shared group key, 
+thereby ensuring message confidentiality and integrity and providing a secure foundation for subsequent symmetric encryption.
+Traditional GKA protocols typically require multiple rounds of message exchanges and incur considerable communication and interaction overhead. 
+Their communication model is inherently limited to secure communication within group members, and does not support secure communication from external users to a group. 
+To overcome this limitation, Asymmetric Group Key Agreement (AGKA) mechanisms have been introduced, enabling both secure intra-group communication and secure message delivery from external users to group members. 
+However, most existing AGKA constructions rely on stable and reliable network environments. 
+In unreliable network settings—where message loss, fluctuating latency, or intermittent connectivity frequently occur—the correctness and completeness of protocol execution can no longer be guaranteed. 
+Moreover, existing schemes still exhibit limitations in handling highly dynamic group membership, reducing communication rounds, mitigating key escrow risks, and preserving identity privacy. 
+A unified solution that simultaneously achieves efficiency, security, and flexibility remains an open challenge.
+To address these issues, this work conducts a systematic study on group key agreement under unreliable network conditions. 
+We analyze the applicability and security challenges of existing GKA protocols when communication reliability is constrained, 
+and propose two efficient and secure AGKA schemes tailored to different levels of network reliability. 
+
+For highly unreliable network environments where message loss or long latency are common, we propose the \textbf{Flexible Non-Interactive Asymmetric Group Key Agreement protocol (FNIAGKA)}. 
+This protocol allows each member to independently derive the group key using only public information and its private key, without requiring additional interaction. 
+Consequently, the dependence on reliable multi-round communication is fundamentally reduced, enabling secure key establishment even when message exchanges cannot be consistently guaranteed. 
+The protocol supports fine-grained dynamic operations, including member joining, leaving, group splitting, and merging. 
+Its design balances flexibility and scalability, and system parameters can be adjusted to accommodate resource-constrained devices and varying group sizes. 
+In the standard model, FNIAGKA achieves semi-adaptive security against adversaries within the defined threat model. 
+Both theoretical analysis and experimental results demonstrate that FNIAGKA significantly improves computational efficiency compared with existing non-interactive GKA constructions while maintaining strong security guarantees. 
+Furthermore, we present an application design of FNIAGKA in unmanned aerial vehicle (UAV) Ad Hoc networks (UANETs), 
+where UAV groups, under the coordination of a ground control station, can efficiently perform non-interactive key establishment and dynamic key updates to support stable and secure group communications.
+
+For network environments with moderate unreliability, where at least a single communication round can be guaranteed and dynamic member joining is still required, 
+we propose the \textbf{Scalable Asymmetric Group Key Agreement protocol (SAAGKA)}. 
+This protocol completes group key establishment within a single round of interaction, thereby reducing communication overhead while supporting dynamic membership updates. 
+It also provides flexible system parameters to accommodate scalable group sessions. 
+Constructed under a PKI setting, the protocol avoids key escrow risks and incorporates a pseudonym mechanism to preserve user identity privacy during protocol execution. 
+In the random oracle model, SAAGKA is proven to achieve expected security properties. 
+Theoretical analysis and experimental evaluation indicate that SAAGKA achieves practical efficiency in terms of computational and communication costs. 
+We further present its application in cooperative intersection management (CIM) in vehicular Ad Hoc networks (VANETs), 
+enabling efficient group key establishment and rapid dynamic vehicle joining while effectively protecting vehicle identity privacy.
+
+
+\bigskip
+\noindent\textbf{\zihao{4} Keywords:}
+Group Key Agreement, Dynamic Group Key Agreement, Non-Interactive Group Key Agreement, Asymmetric Group Key Agreement, Secure Group Channel Establishment

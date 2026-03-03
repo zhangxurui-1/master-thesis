@@ -1,0 +1,4498 @@
+%
+% 用 xelatex 编译
+%
+
+\documentclass[openany]{ecnumaster}  % 硕士
+% \documentclass{ecnuphd}     % 博士
+% \documentclass[openany]{ecnumasterpro}  % 专业硕士
+% \documentclass{ecnuphdpro}     % 专业博士
+%
+% 选项: openany -- 连续排版，缺省为 openright（每章的首页位于奇数页）
+%
+
+%%% 双面打印时注释掉下面的命令，确保封面、摘要、目录和第一章出现在奇数页
+\let\cleardoublepage\clearpage
+
+\graphicspath{{./}{figures/}}  % 插图所在的文件夹
+\usepackage{float}        % 浮动对象宏包
+\usepackage{booktabs}     % 表格宏包
+\usepackage{fancyvrb}
+  \fvset{formatcom=\color{blue},frame=single,rulecolor=\color{red}}
+\usepackage{multirow}
+\usepackage{mathtools}
+\usepackage{threeparttable}
+
+%%%%% 列表
+\usepackage{enumitem}
+\setlist{itemsep=0.05\baselineskip,itemindent=0em,partopsep=0pt,parsep=0ex,topsep=0.1\baselineskip}
+\setlist[enumerate,1]{label=(\arabic*), ref=(\arabic*)}
+\setlist[enumerate,2]{label=\emph{\alph*}), ref=\theenumi.\emph{\alph*}}
+\setlist[enumerate,3]{label=\roman*), ref=\theenumii.\roman*}
+
+%%%%% 自定义的 Block 结构
+\usepackage[tikz]{bclogo}
+\usepackage[many]{tcolorbox}
+\newenvironment{Block}[1][]{%
+  \begin{tcolorbox}[enhanced,breakable,boxrule=1pt,colback=white,colframe=blue!20!white,arc=0pt,
+    colbacktitle=blue!20!white,coltitle=black,fonttitle=\bfseries,before skip=1ex,
+    boxed title style={arc=0pt,top=0.5ex,bottom=0.5ex},top=2.5ex,left=1ex,right=1ex,
+    attach boxed title to top left={xshift=1em,yshift=-\tcboxedtitleheight/2},title=#1]}
+  {\end{tcolorbox}}
+\newenvironment{Alert}
+  {\begin{tcolorbox}[enhanced,boxrule=0.1pt,
+    fontlower=\small\kaishu,top=0.5ex,bottom=0.0ex,
+    left=0.5ex,right=1.0ex,arc=0mm,bicolor,
+    sidebyside,sidebyside gap=1.2ex,sidebyside align=center, lefthand width=1.4em,
+    colback=blue!20!white,colbacklower=blue!5!white]
+    \scalebox{0.85}{\bclampe}\tcblower}
+  {\end{tcolorbox}}
+
+%%%%% algorithm
+% \usepackage{algorithm}
+\usepackage[lined,algoruled,algochapter,linesnumbered]{algorithm2e}
+\usepackage[noEnd=false,indLines=false]{algpseudocodex} % indLines=false 不画竖线
+\floatname{algorithm}{\color{blue} 算法}
+\algrenewcommand{\algorithmiccomment}[1]{\quad{\color{red}\%\ #1}}
+% \numberwithin{algorithm}{chapter}
+% \renewcommand{\listalgorithmname}{算\ 法\ 目\ 录}
+
+%%%%% 定义可跨页的算法环境
+\makeatletter
+\newenvironment{breakablealgorithm}
+{
+  \begin{center}
+  \refstepcounter{algorithm}
+  \renewcommand{\caption}[1]
+  {
+    \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}
+    \parbox{\textwidth} % Makes a unbreakable block and can also be done by `minipage`.
+    { \hrule height.8pt depth0pt \kern3pt
+      {\raggedright\textbf{\fname@algorithm~\thealgorithm} ##1\par}\kern3pt\hrule\kern2pt
+    }
+  }
+}
+{\kern2pt\hrule\relax\end{center}}
+\makeatother
+
+%%%%% 源代码
+\usepackage{listings}
+\lstset{language=TeX}
+%%\lstset{escapeinside=`'}
+\lstset{basicstyle=\ttfamily\small,showstringspaces=false,tabsize=4}
+\lstset{flexiblecolumns=true}
+\lstset{commentstyle=\color{red},keywordstyle=\color{blue},breaklines=true}
+\makeatletter
+\lstnewenvironment{syntax}
+  {\lstset{language=TeX,basicstyle=\ttfamily,
+    numbers=none,nolol,frame=tblr,
+    backgroundcolor=\color{white},rulecolor=\color{blue!30},%
+    xleftmargin=0em,xrightmargin=0em,lineskip=-0.05ex}%
+    \csname\@lst @SetFirstNumber\endcsname}
+    {\csname\@lst @SaveFirstNumber\endcsname}
+\makeatother
+
+
+%%%%% hyperref
+\usepackage[xetex,colorlinks,breaklinks]{hyperref}
+\hypersetup{bookmarksnumbered,linkcolor=blue,citecolor=blue,urlcolor=blue}
+% 以下代码用于检测参考文献是否被引用
+%\PassOptionsToPackage{pagebackref}{hyperref}
+%\newcommand*{\backrefalt}[4]%
+%  {\ifcase #1 No citations. \or Cited on page #2.
+%   \else Cited on pages #2. \fi}
+
+%%%%% ===== 自定义命令
+\newcommand{\Adv}{\mathsf{Adv}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dis}{\displaystyle}
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+\newcommand{\bbm}{\begin{bmatrix}}
+\newcommand{\ebm}{\end{bmatrix}}
+%\renewcommand{\d}{\mspace{4mu}\mathrm{d}}
+\newcommand{\myemph}[1]{{\bfseries\color{blue}#1}}
+
+\newcommand{\Georgia}{\fontspec{Georgia}}
+\newcommand{\pkg}[1]{{\color{blue}\Georgia\textbackslash{usepackage}\{#1\}}}
+\newcommand{\pkgg}[1]{{\color{blue}\Georgia{#1}}}
+\newcommand{\env}[1]{{\color{blue}\Arial{#1}}}
+
+\DeclareMathAlphabet{\mathsfsl}{OT1}{cmss}{m}{n}
+\SetMathAlphabet{\mathsfsl}{bold}{OT1}{cmss}{bx}{n}
+\newcommand{\T}{\mathsfsl{T}}
+
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tridiag}{tridiag}
+
+\definecolor{RoyalBlue}{RGB}{0, 70, 150}
+\definecolor{OliveGreen}{RGB}{34, 139, 34}
+\definecolor{Orange}{RGB}{204,102,0}
+
+% 定义事件计数器
+\newcounter{event}[chapter]
+\renewcommand{\theevent}{\thechapter-\arabic{event}}
+
+\newcommand{\event}[1]{%
+  \refstepcounter{event}%
+  {\texttt{事件}\textnormal{\theevent}}\label{#1}%
+}
+\newcommand{\evref}[1]{{\texttt{事件}\textnormal{\ref{#1}}}}
+
+\begin{document}
+
+%%%%% ===== 中文封面信息
+\graduateyear{2026} % 毕业年份
+\class{TP3} % 中图分类号
+% \ctitle{\uline{论文标题论文标题论文标题\linebreak\makebox[1ex]{} 如果一行放不下就放两行\makebox[1ex]{}}}
+\ctitle{\uline{\makebox[3ex]{}面向不可靠网络环境的\makebox[2ex]{}\linebreak 动态群组密钥协商方案研究}}
+% 上面的标题可以自已手工调整，使得标题显示更合理一些
+\def\cctitle{面向不可靠网络环境的动态群组密钥协商方案研究} % 在原创性声明中使用, 不能出现手工换行
+\caffil{软件工程学院}
+\cmajor{软件工程} % 计算数学
+\cdirection{群密钥协商} % 数值代数
+\csupervisor{张磊\, 研究员}
+\cauthor{张徐瑞}
+\studentid{51265902066}
+\cdate{2026 年 4 月}
+
+%%%%% ===== 英文封面信息
+\etitle{\uline{Research on Dynamic Group Key Agreement Schemes for Unreliable Network Environments}}
+\eaffil{Institute of Software Engineering}
+\emajor{Software Engineering} % Computational Mathematics
+\edirection{Group Key Agreement} % Numerical Algebra
+\esupervisor{Professor Lei Zhang}
+\eauthor{Xurui Zhang}
+\edate{April, 2026}
+
+%%%%% ===== 生成封面 =====
+\newgeometry{top=2.0cm,bottom=2.0cm,left=2.5cm,right=2.5cm}
+{ \renewcommand{\baselinestretch}{1.6} \makecover }
+\clearpage{\pagestyle{empty}\cleardoublepage}
+
+%%%%% ===== 原创性声明与著作权使用声明 =====
+\include{Declaration}
+\clearpage{\pagestyle{empty}\cleardoublepage}
+
+%%%%% ===== 答辩委员会成员 =====
+\include{Committee}
+\clearpage{\pagestyle{empty}\cleardoublepage}
+
+\frontmatter
+\restoregeometry
+%%%%% ===== 中文摘要 =====
+\include{Abstract_chs}
+\clearpage{\pagestyle{empty}\cleardoublepage}
+
+%%%%% ===== 英文摘要 =====
+\include{Abstract_eng}
+\clearpage{\pagestyle{empty}\cleardoublepage}
+
+%%%%% ===== 生成目录
+\setcounter{tocdepth}{1}
+\phantomsection\pdfbookmark[0]{目录}{ccontents}
+\tableofcontents
+
+\clearpage{\pagestyle{empty}\cleardoublepage}
+{\let\oldnumberline\numberline % 在插图目录的条目前加 "图", 若不需要可以注释掉
+\renewcommand{\numberline}{图~\oldnumberline}
+\listoffigures % 插图目录
+}
+
+\clearpage{\pagestyle{empty}\cleardoublepage}
+{\let\oldnumberline\numberline % 在表格目录的条目前加 "表", 若不需要可以注释掉
+\renewcommand{\numberline}{表~\oldnumberline}
+\listoftables  % 表格目录
+}
+
+\clearpage{\pagestyle{empty}\cleardoublepage}
+
+%%%%%% ===== 正文部分 ===== %%%%%
+\linespread{1.4}\selectfont
+\mainmatter
+%\setlength{\baselineskip}{0.88175cm}
+
+\chapter{绪论}
+
+\section{研究背景及意义}
+% 论文版面要求:
+% 统一按 word 格式A4纸（页面设置按word默认值）编排、打印、制作。
+% 正文内容字体为宋体；字号为小4号；字符间距为标准；行距为25磅(约0.88175cm)。
+%
+随着计算机与通信技术的飞速发展，群组通信已在诸多关键领域得到广泛应用。
+例如，在军事演习中，多个无人机可组成自组织网络开展群组通信 \cite{WLYZ26}，从而协同执行复杂的战略任务；
+在车联网中 \cite{Zhang17}，车辆之间通过群组通信促进智能路况管理与交通调度；
+在社交网络中 \cite{ZHZW+23}，用户通过创建群组会话或社群，不仅便于交流沟通，还可实现社区发现与智能推荐，进而为用户提供更为个性化的服务。
+随着群组通信技术的不断普及，其面临的安全挑战亦日益严峻。
+在群组通信中，通信实体（如无人机、车辆、用户终端等）通常通过特定的网络拓扑进行组织，并依赖信息交互以实现协同合作。
+然而，此类通信多依托不安全的公共信道，极易遭受窃听、篡改、重放及中间人攻击等多种网络威胁。
+这些攻击不仅严重威胁通信数据的机密性、完整性与用户隐私，还可能导致整个群组功能瘫痪，带来不可估量的后果 \cite{GMFA+23}。
+
+群组密钥协商（Group Key Agreement, GKA）技术为应对上述安全挑战提供了解决方案。
+GKA 允许多个通信参与方以交互或非交互的方式相互验证身份，并协商生成共享的会话密钥，从而为后续通信提供端到端的加密保障。其核心目标是在公开的网络环境中，为一个群体构建一个保密、可靠且安全的通信信道。
+传统的 GKA 协议通常需要两轮或多轮通信才能完成密钥协商，它们在网络质量和消息传输相对稳定的场景下能较好地保障群组通信安全 \cite{BD94, DB05, CHL04}。
+然而，面对不可靠的网络环境，传统 GKA 协议的适用性便大打折扣。
+具体而言，在通信实体之间网络直接可达性难以持续保证的环境中，依赖多轮消息交互的传统 GKA 协议不仅会增加实体的通信开销，还会极大提高密钥材料丢失的风险，导致密钥协商失败 \cite{CCGM+18}。
+此外，传统 GKA 协议的一个显著局限是通信模式单一：它只允许群组成员向群内安全发送消息。然而，在某些实际应用场景中，我们可能需要将来自群组外部的消息安全、顺利地传达至指定的群组成员。
+这一需求超越了传统 GKA 协议的范畴，为协议设计带来了新的挑战。
+
+针对传统 GKA 通信模式单一的问题，非对称群组密钥协商（Asymmetric Group Key Agreement, AGKA）技术提供了创新性的解决方案。
+AGKA 的概念和实例化方案最早由 Wu 等人提出 \cite{WMSQ+09}，它允许一组通信实体通过交互协商出一个公共的加密密钥，而每个实体则持有各自的解密私钥。
+AGKA 具备一项重要能力：允许群组外部实体使用公共加密密钥向指定的群组成员发送加密消息。
+然而，现有的 AGKA 协议设计尚未充分考虑不可靠网络环境下的通信场景，在该场景下适用性不足。具体而言，其在以下几个方面尚存在局限性：
+\begin{enumerate}
+  \item 群组成员结构的动态性。
+  在部分群组应用中，群组成员可能因任务迁移、故障恢复或网络策略调整等因素频繁加入或退出群组 \cite{ZZCC21}。
+  进一步地，已建立安全信道的多个子群组还可能动态合并为更大的协同群体，或由大型群组拆分为若干独立子群组，例如协调导航应用中无人机编队的动态演化 \cite{ZCCW26}。
+  现有 AGKA 协议通常仅支持成员加入或退出等局部变化，而难以应对群组分裂与合并等更剧烈的结构演化。
+  上述问题限制了 AGKA 协议在高度动态群组场景中的适用性。
+
+  \item 通信轮数。
+  现有 AGKA 协议均为交互式协议，其依赖通信实体间的至少单轮消息交互来完成密钥协商。然而，对于网络极其不可靠或通信资源严重受限的场景，单轮 AGKA 协议也难以顺利执行，非交互式的 AGKA 协议是更为理想的选择。
+  然而，目前学界尚未对 AGKA 的非交互版本展开系统研究，尽管已有部分工作关注多方非交互密钥交换（Multiparty Non-Interactive Key Exchange, MP-NIKE）\cite{Joux04,BZ17,CHL25}，但这类协议仍普遍存在安全性受限（如难以实现前向安全）、依赖复杂密码原语、实例化代价较高以及通信模式单一等问题。
+  上述问题制约了 AGKA 协议在极端不可靠网络环境下的适用性与可行性。
+
+  \item 密钥托管问题与身份隐私性。
+  单轮的 AGKA 协议可适用于网络不可靠程度较轻的场景（例如能够支持单轮消息可达，或存在中继或协调节点保障消息可达）。然而，现有单轮 AGKA 协议多基于身份基密码体制，存在密钥托管问题以及单点信任风险 \cite{ZWQD+17,ZHZW+23}。
+  此外，随着群组应用的发展，协议对身份隐私性的要求不断提高。例如在车联网场景中，车辆身份等敏感信息一旦泄露，可能被攻击者利用并对人身安全造成威胁 \cite{Zhang17}。然而，现有 AGKA 协议通常未能同时兼顾匿名性与隐私保护。
+  上述问题限制了 AGKA 协议在轻度不可靠网络环境下的适用性。
+\end{enumerate}
+
+基于上述问题，本文充分考虑了不可靠网络环境场景的应用特性以及在该场景下的协议安全性与功能性需求，设计了两种 AGKA 协议：
+灵活非交互非对称群组密钥协商（Flexible Non-Interactive Asymmetric Group Key Agreement Protocol, FNIAGKA）协议和可伸缩的认证非对称群组密钥协商（Scalable Authenticated Asymmetric Group Key Agreement, SAAGKA）协议。
+前者无需参与方通信即可完成密钥协商，适用于通信资源严重匮乏、不可靠程度较重的网络环境；后者仅引入单轮通信且兼顾身份隐私性，适用于不可靠程度较轻，能保障单轮消息可达的网络环境。
+
+\section{国内外研究现状}
+
+\subsection{传统群组密钥协商研究现状}
+GKA协议旨在使一组参与方在开放网络环境中、无需依赖可信第三方的情况下协商得到共享的群组密钥，从而避免群组密钥分发（Group Key Distribution，GKD）方案中固有的单点失效问题 \cite{CDFZ+24}。
+自提出以来，GKA 一直是密码学与安全通信领域的重要研究方向。
+Burmester 等人于 1994 年首次提出了经典的非认证的交互式 GKA 协议，即 BD 协议 \cite{BD94}。该协议需要所有群组成员完成两轮通信，且无法抵抗来自群组内部的恶意攻击。
+围绕 BD 协议，学术界开展了大量改进工作。Bresson 等人提出了一种基于口令的 GKA 协议 \cite{BCP02}，通过引入身份认证机制缓解了内部攻击问题，但其通信轮数随群组规模线性增长。
+随后，Dutta 等人将 BD 协议与数字签名机制相结合，提出了认证的 GKA 协议 \cite{DB05}。
+为降低 PKI 的管理负担，Choi 等人提出了基于身份密码体制的 GKA 协议 \cite{CHL04}，以身份公钥替代证书，从而在一定程度上提升了系统的可扩展性。
+
+尽管上述协议在认证机制和安全性方面取得了一定进展，但普遍仍需至少两轮通信才能完成群组密钥协商，对网络同步性和可靠性要求较高。
+为降低通信轮数，Boyd 等人提出了一种仅需单轮通信的认证 GKA 协议 \cite{BN02}。
+然而，在群组规模较大时，计算与通信开销集中于会话发起者，限制了协议的可扩展性。
+此外，上述所有协议均仅关注静态群组，并未群组成员动态变化与群组密钥更新。
+
+近年来，为支持群组动态性和适应异步通信环境，研究者提出了一类异步 GKA 协议 \cite{CCGM+18, BBR18} 及其改进方案 \cite{KPWK+21, ACDT20}，用于支持成员在线状态不一致的群组密钥协商。
+其中代表性方案之一是 TreeKEM 协议 \cite{BBR18}，该协议采用左平衡二叉树结构组织群组成员，并结合密钥封装机制实现高效的群组密钥更新，支持成员动态加入与退出。
+凭借良好的安全性与扩展性，TreeKEM 已成为国际互联网工程任务组（IETF）主导的消息层安全（Messaging Layer Security，MLS）标准中的核心候选方案。
+围绕 TreeKEM，研究者进一步提出了多项改进与分析工作：
+Klein 等人通过为树节点引入状态信息提升了密钥更新效率 \cite{KPWK+21}；
+Alwen 等人将 TreeKEM 抽象为持续群组密钥协商（Continuous GKA，CGKA）原语，并对其安全属性进行了形式化建模与证明 \cite{ACDT20}；
+Katsumata 等人提出了可扩展的密文压缩技术，以进一步降低通信开销 \cite{KKPP20}。
+另一类具有代表性的异步 GKA 协议是由 Cohn-Gordon 等人提出的 ART 协议 \cite{CCGM+18}。
+该协议同样基于二叉树结构，并将经典 Diffie–Hellman 密钥交换协议 \cite{DH76} 扩展至群组场景，从而实现异步的群组密钥协商。
+尽管这类异步 GKA 协议能够在成员离线的情况下完成密钥更新，但其通常依赖某种形式的用户代理或中继节点，用于暂存和转发密钥更新信息。
+这在本质上仍要求网络基础设施持续稳定运行，一旦代理节点无法与部分成员建立连接，密钥同步过程便可能失败，从而影响群组通信的安全性与可靠性。
+
+综上所述，现有 GKA 方案在安全性、认证机制以及成员动态管理方面已取得丰富研究成果，但仍普遍存在通信轮数较多、对网络同步性或基础设施依赖较强、以及在频繁或大规模群组动态变化场景下通信与计算开销较高等问题。
+这些不足在一定程度上限制了现有 GKA 协议在复杂网络环境中的实际应用效果。
+
+\subsection{非对称群组密钥协商研究现状}
+非对称群组密钥协商 AGKA 是群组密钥协商领域中的另一个重要研究分支，其核心思想最早由 Wu 等人在文献 \cite{WMSQ+09} 中系统提出。
+与传统对称式 GKA 协议不同，AGKA 允许群组成员协商得到一个公共的群组加密密钥，同时为每个成员生成并维护彼此独立的私有解密密钥。
+在该机制下，公共加密密钥对外公开，任何实体均可利用该密钥向群组或其子集加密消息，而只有被指定的群组成员才能使用各自的私有解密密钥恢复明文。
+这种“加密公有、解密私有”的结构，使 AGKA 在访问控制灵活性和功能表达能力方面优于传统 GKA 协议。
+早期的 AGKA 协议的安全模型通常仅考虑被动窃听攻击 \cite{WMSQ+09}。然而，在开放网络环境中，攻击者往往具备篡改、伪造或重放消息等主动攻击能力。
+针对这一问题，后续研究引入了认证机制和更强的安全模型，提出了一系列认证型 AGKA（Authenticated AGKA，AAGKA）协议，以抵抗主动攻击并提升系统整体安全性 \cite{ZWQD10,ZWQD11}。
+这类工作在一定程度上弥补了早期 AGKA 协议在对抗能力方面的不足，使其安全性更接近实际应用需求。
+
+随着研究的不断深入，学者们开始关注 AGKA 在功能性与安全属性方面的进一步增强。
+一方面，针对群组内部潜在的恶意成员行为，部分研究引入了叛徒可追踪性机制，使系统能够在密钥泄露或合谋攻击发生时定位违规成员 \cite{TM19}。
+另一方面，一些工作围绕发送方不可抵赖性与隐私保护特性展开研究 \cite{LZ17, ZZCC21}，在保障通信可审计性的同时，兼顾成员身份与行为隐私。
+此外，还有研究致力于提升 AGKA 在大规模群组环境下的可扩展性，通过优化密钥结构和计算方式降低通信与计算开销 \cite{ZZCC21}。
+
+在群组动态性支持方面，研究者提出了一系列动态 AGKA（Dynamic AGKA，DAGKA）协议 \cite{ZWDQ+15, ZGZW+18, LZ17, ZMCZ+18, Zhang19}，以支持成员在群组运行过程中动态加入或退出，并通过相应的密钥更新机制维持群组通信的前向与后向安全性。
+这类方案在一定程度上缓解了成员变动带来的安全与性能问题。
+然而，现有动态 AGKA 协议的动态支持大多局限于单节点级别，即仅支持个别成员的加入或退出操作；
+对于更复杂的群组结构变化，如群组合并、群组分裂等高级动态操作，现有方案普遍缺乏有效支持。
+这在成员结构高度动态、群组组织频繁变化的应用环境中，限制了 AGKA 协议的适用范围。
+
+现有 AGKA 研究大多基于身份基密码体制展开，用户直接以身份参与密钥协商，消除了对传统证书体系的依赖，从而在一定程度上简化了公钥管理流程并提升了系统的可扩展性 \cite{ZHZW+23, ZZCC21, ZWQD10, ZWQD11, Zhang17}。
+与此同时，也有部分研究在无证书密码体制下提出了相应的 AGKA 方案，以在降低密钥管理复杂度的同时，避免身份基系统中对可信密钥生成中心的完全依赖 \cite{ZWQD+14, ZWQD+17, MMM20}。
+尽管无证书密码体制在一定程度上缓解了身份基系统下的单点故障问题，但这类 AGKA 协议在群组动态性支持方面仍然较为有限，难以有效应对成员频繁变动或更复杂的群组结构调整。
+从系统架构角度来看，现有多数具备认证性的 AGKA 协议仍然依赖可信第三方的在线参与，尤其是在身份基密码体制下，密钥生成中心或其他可信机构通常承担生成系统主密钥或用户私钥的核心职责 \cite{ZWQD10, ZWQD11, Zhang17}。
+尽管该类设计在密钥管理与协议实现方面具有一定优势，但也不可避免地引入了单点信任风险：一旦可信机构被腐败或发生故障，整个系统的安全性将面临严重威胁。
+此外，对在线可信实体的依赖还会增加系统部署与维护的复杂度，并在一定程度上影响协议在不同安全体系和标准框架下的兼容性 \cite{IEEE Standard 1609.2, ETSI}。
+
+综上所述，非对称群组密钥协商在灵活访问控制、功能扩展性以及安全属性增强等方面展现出显著优势，已形成较为系统和成熟的研究脉络。然而，现有 AGKA 方案在群组高级动态操作支持、去中心化信任模型构建以及实际部署复杂度等方面仍存在不足，相关问题仍有待进一步深入研究。
+\subsection{非交互密钥协商研究现状}
+
+多方非交互密钥交换（Multi-party Non-Interactive Key Exchange，MP-NIKE），通常也被称为非交互式群组密钥协商，是群组密钥建立领域中一个重要且极具挑战性的研究方向。
+该类协议允许多个参与方在无需任何额外交互的情况下，仅依赖各自的私钥、其他成员的公钥以及系统公共参数，独立计算得到共享的群组会话密钥。
+这一非交互特性在理论上显著降低了通信开销，并避免了对同步通信的依赖。
+Joux 在文献 \cite{Joux04} 中首次提出了基于双线性配对的三方非交互密钥交换协议，开创了多方 NIKE 的研究方向。
+然而，该方案仅支持固定数量的参与方，且缺乏身份认证机制，难以直接扩展至一般意义下的群组场景。
+为支持任意数量的参与者，Boneh 等人在多线性映射假设下提出了可扩展的多方 NIKE 构造 \cite{BS03}。
+然而，如何构造安全且高效的多线性映射至今仍是一个未解决的开放问题。
+尽管已有若干多线性映射候选方案被提出，但它们普遍缺乏严谨的安全性证明，并陆续被发现存在严重安全漏洞，从而限制了基于该假设的多方 NIKE 协议的实用性。
+
+为绕开多线性映射构造的困难，研究学者们进一步提出了一种基于不可区分混淆（Indistinguishability Obfuscation，iO）的多方 NIKE 构造 \cite{BZ17, KRS15}。
+在此基础上，Koppula 等人提出了具备自适应安全性的多方 NIKE 方案 \cite{KWZ22}。
+然而，iO 本身同样是一种高度复杂且尚未成熟的密码学原语。
+尽管部分研究尝试从多线性映射 \cite{BGIR+01} 或函数加密（Functional Encryption，FE）\cite{BV18} 出发构造 iO，但目前尚未出现同时具备严格安全性与实用效率的 iO 实例化方案。这使得基于 iO 的多方 NIKE 协议在实际部署层面仍面临较大挑战。
+此外，还有研究尝试直接利用函数加密 \cite{GPSZ17} 或椭圆曲线同源映射 \cite{BGKL+20} 等新型密码学工具构造多方 NIKE 协议。
+然而，这类方案通常依赖尚未完全解决的数学难题，难以形成完整且可验证安全的协议体系。
+总体来看，现有多方 NIKE 构造大多建立在高度复杂的密码学原语之上，而这些原语在安全性、效率以及实现成熟度方面均尚未达到可广泛部署的水平，导致相关方案难以同时满足安全性与实用性要求。
+此外，现有多数多方 NIKE 协议在密钥生成过程中不引入临时随机性，一旦某个群组成员的私钥被泄露，往往会危及群组过去和未来通信的安全性。
+针对这一问题，近期有研究提出了通过密钥更新机制实现前向安全性的多方 NIKE 方案 \cite{CHL25}，但该方案仍然依赖多线性映射和 iO 等尚不成熟的密码学原语，其实际可行性仍有待进一步验证。
+
+在群组动态性方面，现有多方 NIKE 方案大多假设群组结构是静态的，对成员的动态加入与退出支持有限，通常需要重新生成或分发系统参数，从而带来较高的计算与管理开销。
+这种对静态群组的依赖在一定程度上限制了多方 NIKE 协议在成员频繁变化的群组通信环境中的适用性。
+
+综上所述，多方非交互密钥交换在理论上具备显著优势，并已形成多条具有代表性的研究路线，但现有方案普遍依赖尚未成熟的高级密码学原语，在安全性、效率、前向安全以及动态群组支持等方面仍存在明显不足。
+如何在标准密码学假设下构造既安全又高效、同时支持动态群组特性的多方 NIKE 协议，仍是一个亟待解决的重要研究问题。
+
+\section{本文工作和主要贡献}
+在不可靠的网络环境中，通信实体间的连接通常呈现出间歇可达、时延不稳定以及消息乱序等特征，使得依赖多轮同步交互并假设网络稳定性的 AGKA 协议难以适用。
+与此同时，此类场景下的群组应用往往具有高度动态的成员变化特性，进一步增加了 AGKA 协议设计的复杂性。
+尽管已有研究提出了一些非交互式协议以降低网络不稳定带来的密钥协商失败风险，但相关工作仍处于探索阶段。
+这类方案通常依赖较为复杂的密码学原语，在实现与部署成本方面代价较高。
+此外，现有的交互式或非交互式（A）GKA 协议普遍未对群组的高度动态性提供充分支持，通常仅能应对有限幅度的成员变化。
+另一方面，在网络不可靠程度较轻、但仍能够保证单轮消息可达的应用场景中，仅需单轮交互的 AGKA 协议往往是更优选择，其在兼顾通信效率的同时，能够提供更为健全和直观的安全性保障。
+
+基于上述问题，本文面向不同网络不可靠程度的应用场景，综合考虑协议安全性与动态性需求，设计了两类 AGKA 协议以满足实际应用需求：
+\begin{itemize}
+  \item 针对高度不可靠的网络环境，提出一种灵活的非交互非对称群组密钥协商协议 FNIAGKA。
+  该协议仅依赖高效且成熟的密码学原语构造，避免了对复杂且尚不成熟的密码学假设的依赖。
+  协议支持成员动态加入与退出、群组分裂与合并等多维度群组动态操作，适用于对动态性要求较高的群组应用场景。
+  同时，FNIAGKA 支持灵活可扩展的群组规模以及安全的分布式系统参数生成，具备良好的可扩展性，并能够有效抵抗参数协商者被腐化的攻击。
+  具体而言，本文首先给出 FNIAGKA 的形式化安全定义与安全模型，并基于双线性群构造一个高效的协议实例；随后在 $\kappa$-BDHE 困难假设下证明其满足半自适应安全性。
+  在此基础上，通过理论分析与仿真实验评估协议的计算开销，并与多种现有方案进行安全性与功能性对比。
+  结果表明，所提协议在保证安全性的同时具有较高的计算效率，相较现有非交互 GKA 协议展现出显著的可部署性优势。
+  最后，以无人机自组织网络为应用场景，给出 FNIAGKA 的应用示例，验证其在实际环境中的可行性。
+
+  \item 针对能够保障单轮消息可达、网络不可靠程度相对较轻的应用环境，提出一种可伸缩的非对称群组密钥协商协议 SAAGKA。
+  该协议在 PKI 体制下运行，避免了基于身份密码体制中固有的密钥托管问题与单点信任风险，并支持隐式的群组成员加入操作。
+  同时，SAAGKA 支持灵活可伸缩的群组规模，适用于不同规模的群组应用场景。
+  协议进一步提供身份隐私保护特性，即在协议执行过程中群组成员的身份信息不会被泄露，这在车联网等对用户身份隐私高度敏感的应用场景中尤为重要。
+  具体而言，本文首先给出 SAAGKA 的形式化安全定义与安全模型，并基于一种一次性批量多签名方案构造一个高效的协议实例，该签名方案同样由本文提出；
+  随后在 CDH 与 $\kappa$-BDHE 困难假设下，证明协议满足前向安全性等多项安全性质。
+  在此基础上，通过理论分析与仿真实验评估协议的计算与通信开销，并与多种现有方案进行安全性与功能性对比。
+  实验结果表明，所提协议在保证安全性的同时具备较高的计算效率。
+  最后，以车联网中的协作路口管理为应用场景，给出 SAAGKA 的应用示例，验证其在实际环境中的可行性。
+\end{itemize}
+
+\section{本文组织结构}
+\emph{第一章。}
+本章介绍本文的研究背景，分析不可靠网络环境下的应用特性及其对协议安全性与功能性的需求，
+并讨论现有相关协议在该类场景中的适用局限性，从而阐明所面临的技术挑战与研究意义。
+同时，综述国内外相关研究现状并归纳其不足，最后给出本文的章节组织结构。
+
+\emph{第二章。}
+本章介绍与本文研究相关的基础知识，包括群、循环群、双线性群等数学基础，
+以及哈希函数、数字签名等标准密码学工具及其安全性质，
+并进一步给出本文所涉及的密码学困难假设，为后续协议构造与形式化安全性证明提供理论支撑。
+
+\emph{第三章。}
+本章面向高度不可靠的网络环境，提出一种灵活的非交互非对称群组密钥协商协议 FNIAGKA，
+用于在无需任何交互的情况下建立动态安全信道，
+并给出协议的形式化定义、安全模型、协议实例构造及形式化安全性证明，同时评估其计算开销，
+最后给出 FNIAGKA 在无人机自组织网络场景中的应用方案。
+
+\emph{第四章。}
+本章面向能够保障单轮消息可达、但网络不可靠程度相对较轻的应用场景，
+提出一种可伸缩的非对称群组密钥协商协议 SAAGKA，
+用于在仅需单轮交互的条件下建立动态安全信道，同时避免密钥托管与单点信任问题并提供用户身份隐私保护，
+并给出协议的形式化定义、安全模型、协议实例构造及形式化安全性证明，评估其计算与通信开销，
+最后以车联网协作路口管理为应用场景验证其在实际环境中的可行性。
+
+\emph{第五章。}
+本章对全文研究工作进行总结，并展望未来的研究方向。
+
+\chapter{预备知识}
+
+\section{数学基础}
+
+本小节介绍本文研究所涉及的相关数学基础，重点介绍近世代数中与群相关的基本概念。
+
+\subsection{群}
+
+\begin{definition}[群~\cite{KL07}]
+设 $\mathbb{G}$ 为一个非空集合，$\circ$ 为定义在 $\mathbb{G}$ 上的二元运算。若满足以下条件，则称 $(\mathbb{G},\circ)$ 为一个群：
+\begin{itemize}
+  \item （封闭性）对任意 $a,b \in \mathbb{G}$，均有 $a \circ b \in \mathbb{G}$；
+  \item （结合律）对任意 $a,b,c \in \mathbb{G}$，有 $(a \circ b) \circ c = a \circ (b \circ c)$；
+  \item （单位元）存在元素 $e \in \mathbb{G}$，使得对任意 $a \in \mathbb{G}$，有 $a \circ e = e \circ a = a$；
+  \item （逆元）对任意 $a \in \mathbb{G}$，存在元素 $a^{-1} \in \mathbb{G}$，使得 $a \circ a^{-1} = a^{-1} \circ a = e$。
+\end{itemize}
+
+在此基础上，若群 $\mathbb{G}$ 中的元素个数为有限值，则称 $\mathbb{G}$ 为有限群，并将其元素个数记为 $|\mathbb{G}|$，称为群 $\mathbb{G}$ 的阶（order）。
+若群运算满足交换律，即对任意 $a,b \in \mathbb{G}$ 均有 $a \circ b = b \circ a$，则称该群为交换群，亦称为阿贝尔（Abelian）群。
+
+\end{definition}
+
+\subsection{循环群}
+\begin{definition}[循环群~\cite{Yang17}]
+设 $\mathbb{G}$ 为一个群。若存在元素 $g \in \mathbb{G}$，使得
+\[
+\mathbb{G} = \langle g \rangle = \{ g^k \mid k \in \mathbb{Z} \},
+\]
+则称 $\mathbb{G}$ 为一个循环群，并称 $g$ 为该群的一个生成元。
+当循环群 $\mathbb{G}$ 的元素个数为有限值时，称其为有限循环群。在有限循环群中，存在单位元 $e \in \mathbb{G}$，且对任意 $g \in \mathbb{G}$ 均有 $g^0 = e$。若 $\mathbb{G}$ 为阶为 $n$ 的有限循环群，则有
+$\mathbb{G} = \{ g^0, g^1, \dots, g^{n-1} \},$
+并且对任意整数 $k \in \mathbb{Z}$，均有 $g^k = g^{k \bmod n}$。
+
+\end{definition}
+
+\subsection{双线性群}\label{bilinear_group}
+\begin{definition}[双线性群~\cite{BF01}]
+设 $\mathbb{G}_1$、$\mathbb{G}_2$ 和 $\mathbb{G}_T$ 为阶为同一素数 $q$ 的循环群，$g_1$ 和 $g_2$ 分别为 $\mathbb{G}_1$ 和 $\mathbb{G}_2$ 的生成元。若存在一个高效可计算的映射
+$\hat{e} : \mathbb{G}_1 \times \mathbb{G}_2 \rightarrow \mathbb{G}_T$ 满足以下性质：
+\begin{enumerate}
+  \item （双线性）对任意 $a,b \in \mathbb{Z}_q$，有 $\hat{e}(g_1^a, g_2^b) = \hat{e}(g_1, g_2)^{ab}$；
+  \item （非退化性）$\hat{e}(g_1, g_2) \neq 1_{\mathbb{G}_T}$；
+  \item （可计算性）映射 $\hat{e}$ 可在多项式时间内计算，
+\end{enumerate}
+则称 $(q, g_1, g_2, \mathbb{G}_1, \mathbb{G}_2, \mathbb{G}_T, \hat{e})$ 为一个双线性群（Bilinear Group），称 $\hat{e}$ 为双线性映射。
+在本文中，采用 I 型双线性群（Type-1 pairing），即取 $\mathbb{G}_1 = \mathbb{G}_2 = \mathbb{G}$。此时，双线性映射可表示为
+$e : \mathbb{G} \times \mathbb{G} \rightarrow \mathbb{G}_T$，双线性群表示为 $(q, g_1, \mathbb{G}, \mathbb{G}_T, \hat{e})$。
+\end{definition}
+
+\section{密码学工具}
+本小节介绍本文研究所需的标准密码学工具，包括哈希函数、数字签名等。
+
+\subsection{哈希函数}
+
+\begin{definition}[哈希函数~\cite{KL07}]
+设 $\mathcal{M}$ 为消息空间，$\mathcal{H}$ 为有限输出空间。映射
+\[
+H : \mathcal{M} \rightarrow \mathcal{H}
+\]
+称为一个哈希函数（Hash Function），哈希函数的输出被称为哈希值或摘要。在本文中，我们假设所使用的哈希函数满足如下安全性质：
+\begin{itemize}
+  \item 原像稳固性（Preimage Resistance）：给定哈希值 $y \in \mathcal{H}$，在计算上难以找到任意消息 $m \in \mathcal{M}$，使得 $H(m) = y$；
+  \item 第二原像稳固性（Second Preimage Resistance）：给定任意消息 $m \in \mathcal{M}$，在计算上难以找到另一不同的消息 $m' \neq m$，使得 $H(m) = H(m')$；
+  \item 抗碰撞性（Collision Resistance）：在计算上难以找到任意一对不同的消息 $(m,m')$，使得 $H(m) = H(m')$。
+\end{itemize}
+\end{definition}
+
+\subsection{数字签名}\label{definition_signature}
+\begin{definition}[数字签名~\cite{KL07}]
+数字签名（Digital Signature）方案由以下三个多项式时间算法组成：
+\begin{itemize}
+  \item 密钥生成算法 $\mathsf{KeyGen}(1^\lambda) \to (sk, pk)$。输入安全参数 $1^\lambda$，输出一对密钥对 $(sk, pk)$，其中 $sk$ 为签名私钥，$pk$ 为验证公钥；
+  \item 签名算法 $\mathsf{Sign}(sk, m) \to \sigma$。输入私钥 $sk$ 与消息 $m \in \mathcal{M}$，输出签名 $\sigma$；
+  \item 验证算法 $\mathsf{Verify}(pk, m, \sigma) \to \{0,1\}$。输入公钥 $pk$、消息 $m$ 及签名 $\sigma$，输出 $b=1$ 表示签名验证通过，$b=0$ 表示签名验证失败。
+\end{itemize}
+
+对于一对合法的密钥对 $(sk, pk) \leftarrow \mathsf{KeyGen}(1^\lambda)$，若对任意消息 $m \in \mathcal{M}, \sigma \leftarrow \mathsf{Sign}(sk, m)$，有 $\mathsf{Verify}(pk, m, \sigma) = 1$，则称该数字签名方案满足正确性。
+
+\end{definition}
+
+\begin{definition}[EUF-CMA 安全性~\cite{BS20}]
+数字签名方案的选择消息攻击下存在性不可伪造性（Existential Unforgeability under Chosen Message Attack, EUF-CMA）定义如下：
+若对任意多项式时间的敌手 $\mathcal{A}$，在如下安全实验中，其获胜的优势均为可忽略函数，则称该数字签名方案满足 EUF-CMA 安全性。
+\begin{enumerate}
+  \item 挑战者 $\mathcal{C}$ 运行 $\mathsf{KeyGen}(1^\lambda) \to (sk, pk)$，并将公钥 $pk$ 发送给敌手 $\mathcal{A}$；
+  \item 敌手 $\mathcal{A}$ 可自适应地向签名预言机查询任意消息 $m_i \in \mathcal{M}$，并获得对应签名 $\sigma_i \leftarrow \mathsf{Sign}(sk, m_i)$；
+  \item 最终，敌手 $\mathcal{A}$ 输出一对 $(m^\star, \sigma^\star)$。
+\end{enumerate}
+当且仅当 $m^\star$ 未曾被查询至签名预言机，且 $\mathsf{Verify}(pk, m^\star, \sigma^\star) = 1$，称敌手 $\mathcal{A}$ 在该实验中获胜。
+\end{definition}
+
+\section{困难假设}\label{hard_assumption}
+
+\begin{definition}[CDH 假设~\cite{BS20}]
+设 $\mathbb{G}$ 为阶为素数 $p$ 的循环群，$g$ 为 $\mathbb{G}$ 的生成元。
+若对任意多项式时间的概率敌手 $\mathcal{A}$，给定 $(g, g^a, g^b) \in \mathbb{G}^3$，其中 $a,b \in \mathbb{Z}_p$，敌手输出 $g^{ab}$ 的优势是可忽略函数，称计算 Diffie--Hellman（Computational Diffie--Hellman, CDH）困难假设在群 $\mathbb{G}$ 上成立。
+敌手 $\mathcal{A}$ 的优势形式化定义为
+\[
+\Adv_{\mathcal{A}}^{\mathsf{CDH}}
+= \!\left| \Pr\!\left[ \mathcal{A}(g, g^a, g^b) = g^{ab} \right] \right|.
+\]
+\end{definition}
+
+\begin{definition}[$\kappa$-BDHE 假设~\cite{BS20}]
+设 $BG = (q, \mathbb{G}, \mathbb{G}_T, g, \hat{e})$ 为一个 \ref{bilinear_group} 节中定义的双线性群。
+给定
+$
+\mathsf{PP} =
+(
+BG, g^{\alpha}, g^{\alpha^2}, \ldots, g^{\alpha^{\kappa}},
+g^{\alpha^{\kappa+2}}, \ldots, g^{\alpha^{2\kappa}}, g^{\beta}
+)
+$，
+其中 $\alpha, \beta \in \mathbb{Z}_q$。计算性 $\kappa$-BDHE 假设和判定性 $\kappa$-BDHE 假设分别定义如下：
+\begin{itemize}
+  \item 计算性 $\kappa$-BDHE 假设：  
+  对任意多项式时间的概率敌手 $\mathcal{A}$，其计算
+  \(
+  \hat{e}(g,g)^{\alpha^{\kappa+1} \beta}
+  \)
+  的优势为可忽略函数。敌手 $\mathcal{A}$ 的优势形式化定义为
+  \[
+  \Adv_{\mathcal{A}}^{\kappa\text{-}\mathsf{BDHE}}
+  =
+  \Pr\!\left[
+    \mathcal{A}(\mathsf{PP}) = \hat{e}(g,g)^{\alpha^{\kappa+1} \beta}
+  \right].
+  \]
+
+  \item 判定性 $\kappa$-BDHE 假设：  
+  对任意多项式时间的概率敌手 $\mathcal{A}$，进一步随机选取 $b\in \{0,1\}$ 并给定一个元素 $T_b$，其中
+  \(
+  T_0 = \hat{e}(g,g)^{\alpha^{\kappa+1} \beta}
+  \)，
+  $T_1 \in \mathbb{G}_T$ 为 $\mathbb{G}_T$ 上的随机元素，敌手 $\mathcal{A}$ 成功输出 $b' = b$ 的优势为可忽略函数。
+  敌手 $\mathcal{A}$ 的优势形式化定义为
+  \[
+  \Adv_{\mathcal{A}}^{\kappa\text{-}\mathsf{DBDHE}}
+  =
+  \left|
+  \Pr\!\left[ \mathcal{A}(\mathsf{PP}, T_0) = 1 \right]
+  -
+  \Pr\!\left[ \mathcal{A}(\mathsf{PP}, T_1) = 1 \right]
+  \right|.
+  \]
+\end{itemize}
+\end{definition}
+
+\section{本章小结}
+本章主要介绍了三部分内容：数学基础、密码学工具和困难假设。
+在数学基础部分，我们主要介绍了群、循环群、双线性群等相关概念。
+在密码学工具部分，我们主要介绍了哈希函数、数字签名方案等标准密码学工具。
+在困难假设部分，我们主要介绍了本文所使用到的密码学困难假设，包括 CDH 假设和 $\kappa$-BDHE 假设。
+本章这些内容为后续章节的协议构造与安全性证明奠定了理论基础。
+
+\chapter{灵活非交互非对称群组密钥协商协议 FNIAGKA}\label{fniagka}
+
+\section{引言}
+
+在通信资源极度匮乏或网络高度不可靠的环境中，通信实体之间的直接交互难以保障，交互式 GKA 协议往往因链路中断或消息丢失而导致密钥协商失败。
+与此同时，群组应用对 GKA 协议的动态性提出了更高要求。除成员加入与退出外，协议还需支持群组层面的动态演化，如群组的分裂与合并。然而，现有交互式 GKA 协议在网络条件恶劣或群组结构频繁变化的场景下，难以高效、稳定地运行。
+以无人机自组织网络为例，无人机处于高速移动和复杂环境中，网络拓扑与通信链路频繁变化，交互式 GKA 协议难以保证密钥材料的可靠分发；同时，无人机编队可能因任务需要动态分裂与合并，进一步加剧了密钥管理的复杂性。
+针对上述通信受限与高度动态的应用需求，本文提出了一种灵活的非交互非对称群组密钥协商协议 FNIAGKA。该协议无需在线交互即可完成群组密钥协商，显著降低对网络稳定性的依赖，并支持成员加入/退出及群组分裂/合并等动态操作，适用于高度动态的群组通信场景。
+本章将依次介绍 FNIAGKA 的设计目标、形式化定义与安全模型、协议的实例化构造与安全性分析，以及其在无人机自组织网络等场景中的应用。
+
+\section{FNIAGKA 协议设计目标}\label{fniagka_goals}
+
+本节将阐述 FNIAGKA 协议的设计目标。
+在功能性方面，协议需支持群组的高度动态性，包括成员加入与退出、群组分裂与合并，以及灵活可配置的系统参数与用户公钥尺寸等功能。
+在安全性方面，协议应满足认证性、密钥保密性等基本安全要求。
+下文将分别从功能目标与安全目标两个方面对 FNIAGKA 协议的设计目标进行详细说明。
+
+\subsection{功能目标}
+
+\begin{itemize}
+  \item \emph{非交互性（Non-Interactive）}：协议无需参与方之间的在线交互即可完成群组密钥协商，从而显著降低对网络稳定性与消息可达性的依赖。
+  \item \emph{高效性（Efficiency）}：协议应基于高效且成熟的密码工具进行构造，避免依赖计算代价高昂或难以实例化的复杂密码原语，以保证实际部署中的计算与通信效率。
+  \item \emph{动态性（Dynamicity）}：协议需支持群组成员的动态加入与退出，以及群组层面的分裂与合并等动态操作，以适应群组结构频繁变化的应用场景。
+  \item \emph{灵活的参数与公钥尺寸（Flexible Parameter and Public Key Size）}：协议应允许参与方按需获取系统参数与用户公钥的全部或部分内容，以适配不同规模的群组。在群组规模较小时，参与方无需下载完整参数与公钥，从而降低通信与存储开销；当群组规模扩展时，仅需获取相应的增量信息即可。
+\end{itemize}
+
+\subsection{安全目标}
+
+\begin{itemize}
+  \item \emph{正确性（Correctness）}：协议应确保同一群组会话实例中的所有合法参与方在协议执行结束后能够推导出一致的群组密钥。
+  \item \emph{认证性（Authenticity）}：协议应保证密钥协商过程中参与方公钥的真实性，从而防止伪冒或冒充攻击。
+  \item \emph{密钥保密性（Key Confidentiality）}：协议应确保群组外部实体无法仅凭公开的系统参数与用户公钥推导出群组密钥，且仅有预期的群组成员能够获得该密钥。
+  \item \emph{前后向保密性（Forward and Backward Secrecy）}：在群组成员动态加入或退出的过程中，协议应及时更新群组密钥，以防止未授权实体获取不应知晓的密钥信息。例如，新加入的成员无法推导出历史群组密钥。
+  % \item \emph{入侵抵抗性（Intrusion Resilience）}：即使部分参与方被入侵并导致私钥泄漏，协议仍应限制敌手的攻击影响，使其只能在有限时间内获取群组密钥，而不会对系统安全性产生长期破坏。
+\end{itemize}
+
+% 需要注意的是，在非交互式密钥协商协议中，群组密钥的安全性通常强依赖于用户私钥的保密性，因此这类协议一般难以实现严格意义上的前向安全。一旦用户私钥泄露，敌手可能利用该私钥恢复该用户历史参与的群组密钥，甚至长期破解后续通信内容，从而对群组通信安全造成严重威胁。
+% 为缓解上述问题，本文引入\emph{入侵抵抗性}这一安全目标，用以刻画攻击者入侵对系统安全性的影响范围。该目标强调，即使发生私钥泄露，攻击所造成的安全损失也应被限制在有限时间窗口内，而不会对系统的长期安全性产生持续影响。该性质体现了本文协议在安全设计上的优势，是现有非交互式 GKA 协议通常不具备的重要安全特性。
+
+\section{FNIAGKA 协议定义与模型}
+
+\subsection{定义与符号}\label{fniagka_definition}
+在本节中，我们用符号 $[n]$ 表示集合 ${1,\ldots,n}$；用符号 $\mathcal{U}_i$ 表示一个用户或该用户的唯一身份标识。
+
+FNIAGKA 协议执行涉及到以下四类实体：可信机构（Trusted Authority，TA）、第三方（Third Party，TP）、参数协商者（Parameter Negotiators，PNs）以及用户。
+TA 负责为系统中的用户和 PNs 颁发证书，用以验证其身份与公钥的合法性。TP 负责生成协议所需的基础公共参数。我们不要求 TP 是可信的，所以理论上任何实体均可充当 TP；在本文中，为了确保系统参数能够被高效、可靠地生成，建议由 TA 同时担任 TP 的角色。
+PNs 负责在基础公共参数的基础上协商生成完整的系统参数。任何愿意参与参数协商过程的实体均可成为 PN。PNs 不需要被完全信任，即其可能被攻击者攻破或腐化；但我们假设攻击者无法同时控制所有 PNs。当 PN 的数量足够大时，该假设是合理的。
+一组用户可通过执行 FNIAGKA 协议协商生成一个公共的群组加密密钥，以及每个用户独有的群组解密密钥，从而建立安全的群组通信信道。
+
+灵活非交互非对称群组密钥协商协议 FNIAGKA 定义为
+$\Pi_{\rm FNIAGKA} =
+($
+{\sf Setup}, {\sf PNGen}, {\sf Negotiate}, {\sf UserGen}, {\sf Agreement}, {\sf Expand}, {\sf Add}, {\sf Remove}, {\sf Split}, {\sf Merge}, {\sf Encap}, {\sf Decap}
+$)$，
+其中各算法描述如下：
+\begin{itemize}
+  \item ${\sf Setup}(\lambda, N) \to {\sf pp}$：该算法由 TA 执行。输入安全参数 $\lambda$ 以及系统所支持的最大群组规模 $N$，输出公共参数 ${\sf pp}$，其中包含参数 $N$。
+
+  \item ${\sf PNGen}({\sf pp}) \to ({\sf ppk}, {\sf psk})$：该算法由 PN 执行。输入公共参数 ${\sf pp}$，输出 PN 的公私钥对 $({\sf ppk}, {\sf psk})$。
+
+  \item ${\sf Negotiate}({\sf pp}, {\sf PPK}) \to \Omega$：该算法用于一组 PN 协商生成完整的系统参数。输入公共参数 ${\sf pp}$ 以及 PN 公钥集合 ${\sf PPK}$，输出完整的系统参数 $\Omega$。
+
+  \item ${\sf UserGen}({\sf pp}, \mathcal{U}_i) \to ({\sf upk}_i, {\sf usk}_i)$：该算法由用户 $\mathcal{U}_i$ 执行。输入公共参数 ${\sf pp}$，输出用户 $\mathcal{U}_i$ 的公私钥对 $({\sf upk}_i, {\sf usk}_i)$。
+
+  \item ${\sf Agreement}(\mathcal{U}_i, \mathbb{L}, \eta, {\sf usk}_i, \Omega_\eta, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}) \to ({\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i})$：
+  该算法用于一组用户 $\mathbb{L}$ 建立安全信道。为简化表述，本文在不同语境下将 $\mathbb{L}$ 统一称为“用户集合”或“群组”。  
+  群组中任意用户 $\mathcal{U}_i \in \mathbb{L}$ 在执行该算法后会生成群组加密密钥及其对应的群组解密密钥。
+  输入用户 $\mathcal{U}_i$ 及其私钥 ${\sf usk}_i$、用户集合 $\mathbb{L}$、参数规模 $\eta$（满足 $|\mathbb{L}| \le \eta \le N$）、部分系统参数 $\Omega_\eta$ 以及群组成员的部分公钥集合 $\{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}$；
+  输出 $({\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i})$，其中 ${\sf ek}_{\mathbb{L}}$ 为群组加密密钥，${\sf dk}_{\mathbb{L}, i}$ 为用户 $\mathcal{U}_i$ 的群组解密密钥。
+
+  需要注意的是，参数规模 $\eta$ 决定了从系统参数 $\Omega$ 中使用的部分内容 $\Omega_\eta$，以及从用户公钥中的使用的部分公钥结构 ${\sf upk}_{l\eta}$。
+  该参数可以由用户 $\mathcal{U}_i$ 或一个第三方独立选择，也可以由群组成员共同协商确定，它是一个权衡了协议效率、可扩展性与安全性的密码学配置参数。
+
+  \item ${\sf Add}(\eta, \Omega_\eta, \mathcal{U}_i, \mathcal{U}_j, \mathbb{L}, {\sf ek}_{\mathbb{L}}, {\sf sk}_{ij}, {\sf upk}_{j\eta}) \to (\mathbb{L}', {\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$：
+  该算法用于处理用户 $\mathcal{U}_j$ 加入群组 $\mathbb{L}$ 的操作，要求 $|\mathbb{L}| < \eta$。
+  算法由用户 $\mathcal{U}_i \in \mathbb{L} \cup \{\mathcal{U}_j\}$ 执行，用于生成或更新群组加密密钥及其对应的群组解密密钥。
+  若 $\mathcal{U}_i \in \mathbb{L}$，则 ${\sf sk}_{ij}$ 表示 $\mathcal{U}_i$ 的当前群组解密密钥；否则 ${\sf sk}_{ij}$ 表示新加入用户 $\mathcal{U}_j$ 的私钥。
+  输入 $\eta,\Omega_{\eta}, \mathcal{U}_i,\mathcal{U}_j,\mathbb{L},{\sf ek}_{\mathbb{L}},{\sf sk}_{ij}, {\sf upk}_{j\eta}$；
+  输出新的群组 $\mathbb{L}'=\mathbb{L}\cup\{\mathcal{U}_j\}$ 以及更新后的密钥对 $({\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$。
+
+  \item ${\sf Remove}(\Omega_\eta, \mathcal{U}_i, \mathcal{U}_j, \mathbb{L}, {\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i}, {\sf upk}_{j\eta}) \to (\mathbb{L}', {\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$：
+  该算法用于处理用户 $\mathcal{U}_j$ 退出群组 $\mathbb{L}$ 的操作。
+  算法由用户 $\mathcal{U}_i \in \mathbb{L}\setminus\{\mathcal{U}_j\}$ 执行，用于更新群组加密密钥及其对应的群组解密密钥。
+  输入 $\Omega_{\eta}, \mathcal{U}_i, \mathcal{U}_j,\mathbb{L},{\sf ek}_{\mathbb{L}},{\sf dk}_{\mathbb{L}, i}, {\sf upk}_{j\eta}$；
+  输出新的群组 $\mathbb{L}'=\mathbb{L}\setminus\{\mathcal{U}_j\}$ 以及更新后的密钥对 $({\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$。
+
+  \item ${\sf Split}(\Omega_\eta, \mathcal{U}_i, {\sf usk}_i, {\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i}, \mathbb{L}, k, \{\mathbb{L}_l\}_{l\in[L]}) \to ({\sf ek}_{\mathbb{L}_k}, {\sf dk}_{\mathbb{L}_k, i})$：
+  该算法用于将群组 $\mathbb{L}$ 划分为 $L$ 个子群组 $\{\mathbb{L}_l\}_{l\in[L]}$。
+  算法由用户 $\mathcal{U}_i$ 执行，用于生成其所属子群组 $\mathbb{L}_k$ 的群组加密密钥与对应的群组解密密钥。
+  输入 $\Omega_{\eta}, \mathcal{U}_i, {\sf usk}_i, {\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i}, \mathbb{L}, \newline k, \{\mathbb{L}_l\}_{l\in[L]}$；
+  输出 $({\sf ek}_{\mathbb{L}_k}, {\sf dk}_{\mathbb{L}_k, i})$。
+
+  \item ${\sf Merge}(\Omega_\eta, \mathcal{U}_i, {\sf usk}_i, \{\mathbb{L}_l\}_{l\in[L]}, \mathbb{PK}_{l\in[L]}, k, {\sf dk}_{\mathbb{L}_k, i}) \to (\{\mathbb{L}'_l\}_{l \in [M]}, n, \mathbb{PK}'_{l\in[M]}, {\sf dk}_{\mathbb{L}'_n, i})$：
+  该算法用于将多个群组 $\mathbb{L}_1,\ldots,\mathbb{L}_L$ 合并为若干新的群组 $\mathbb{L}'_1,\ldots,\mathbb{L}'_M$（$M\le L$）。
+  算法由原属于群组 $\mathbb{L}_k$ 的用户 $\mathcal{U}_i$ 执行，用于推导出所有合并后群组的加密密钥，并生成其所属新群组 $\mathbb{L}'_n$ 的群组解密密钥。
+  输入 $\Omega_{\eta}, \mathcal{U}_i, {\sf usk}_i, \{\mathbb{L}_l\}_{l\in[L]}, \newline \mathbb{PK}_{l\in[L]}, k, {\sf dk}_{\mathbb{L}_k, i}$，其中 $\mathbb{PK}_{l \in  [L]}=(\{\{{\sf upk}_{x\eta}\}_{\mathcal{U}_x\in \mathbb{L}_l}\}_{l \in  [L]}, \{{\sf ek}_{\mathbb{L}_l}\}_{l \in [L]})$ 表示该算法涉及到的公钥信息；
+  输出合并后的群组集合 $\{\mathbb{L}'_l\}_{l \in [M]}$、用户所属新群组的索引 $n$、更新后的公钥信息 $\mathbb{PK}'_{l \in  [M]}=(\{\{{\sf upk}_{x\eta}\}_{\mathcal{U}_x\in \mathbb{L}'_l}\}_{l \in  [M]}, \{{\sf ek}_{\mathbb{L}'_l}\}_{l \in [M]})$，以及用户 $\mathcal{U}_i$ 对应的群组解密密钥 ${\sf dk}_{\mathbb{L}'_n, i}$。
+
+  \item ${\sf Expand}(\Omega_{\eta}, \mathcal{U}_i, \mathbb{L}, \eta, \delta) \to (\Omega_{\eta+\delta}, \{{\sf upk}_{l(\eta+\delta)}\}_{\mathcal{U}_l \in \mathbb{L}})$：
+  该算法由用户 $\mathcal{U}_i \in \mathbb{L}$ 执行，用于将与群组 $\mathbb{L}$ 相关的参数规模从 $\eta$ 扩展至 $\eta+\delta$。
+  当群组规模小于参数规模 $\eta$ 时，用户仅需下载部分系统参数与群组成员的部分公钥，即
+  $(\Omega_{\eta}, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}})$，
+  即可计算群组加解密密钥。
+  当群组规模即将超过 $\eta$ 时，需要扩展 $\eta$ 并相应更新 $\Omega_{\eta}$ 及 $\{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}$ 以支持更大规模的群组。
+  输入 $\Omega_{\eta}, \mathcal{U}_i, \mathbb{L}, \eta, \delta$；
+  该算法更新参数规模为 $\eta=\eta+\delta$，并输出更新后 $\eta$ 对应的部分系统参数 $\Omega_{\eta}$ 及部分用户公钥集合 $\{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}$。
+
+  \item ${\sf ComputeEK}(\Omega_{\eta}, \mathbb{L}, \eta, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}) \to {\sf ek}_{\mathbb{L}}$：
+  该算法由群组外的实体执行，用于计算群组加密密钥，从而使得群外用户能够安全地向群组 $\mathbb{L}$ 发送消息。
+  输入 $\Omega_{\eta}, \mathbb{L}, \eta, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}$；
+  输出群组 $\mathbb{L}$ 对应的群组加密密钥 ${\sf ek}_{\mathbb{L}}$。
+  需要注意的是，若群外实体已持有 ${\sf ek}_{\mathbb{L}}$，则在群组成员发生变化时，其可通过少量计算高效地完成密钥更新，从而加快动态环境下的群组公钥更新过程。
+
+  \item ${\sf Encap}(\Omega_{\eta}, {\sf ek}_{\mathbb{L}}, \mathbb{L}, \mathbb{R}) \to (K, ct)$：
+  该算法由任意的发送者执行，用于在群组加密密钥 ${\sf ek}_{\mathbb{L}}$ 下，将一个（对称的）会话密钥封装给接收者集合 $\mathbb{R}\subseteq\mathbb{L}$。
+  输入 $\Omega_{\eta}, {\sf ek}_{\mathbb{L}}, \mathbb{L}, \mathbb{R}$；
+  输出 $(K, ct)$，其中 $K$ 表示会话密钥，$ct$ 为其对应的封装密文。
+
+  \item ${\sf Decap}(\Omega_{\eta}, \mathcal{U}_i, {\sf dk}_{\mathbb{L}, i}, \mathbb{L}, \mathbb{R}, ct) \to K/\perp$：
+  该算法由接收者 $\mathcal{U}_i \in \mathbb{R}$ 执行，用于使用其群组解密密钥 ${\sf dk}_{\mathbb{L}, i}$ 对封装密文 $ct$ 进行解封装。
+  算法输出会话密钥 $K$，或输出失败符号 $\perp$ 以表示解封装失败。
+\end{itemize}
+
+\subsection{安全模型}\label{fniagka_security_model}
+
+\subsubsection{安全定义和符号}
+
+我们通过一个运行在挑战者 $\mathcal{C}$ 和敌手 $\mathcal{A}$ 的安全模型来定义并评估 FNIAGKA 方案的安全性。
+在该模型中，$\mathcal{C}$ 模拟密钥协商协议的执行，而 $\mathcal{A}$ 可通过一系列询问与 $\mathcal{C}$ 交互，以试图破坏协议的安全性（即攻破群组会话密钥）。
+
+非交互 GKA 方案的安全性通常在密钥不可区分性（Key Indistinguishability，IND）范式下进行定义，该范式下形成了两种标准安全概念：诚实密钥注册下的 IND（IND-HKR）以及更强的非诚实密钥注册下的 IND（IND-DKR）。IND-DKR 能够抵御主动攻击者，其允许敌手注册恶意用户密钥。
+现有研究工作已提出通用的转换方法，通过结合非交互零知识证明（Non-Interactive Zero-Knowledge Proof，NIZKP）将任意满足 IND-HKR 安全性的方案转换为满足 IND-DKR 安全性的方案 \cite{GKQ+24}。因此，本文聚焦于 IND-HKR 安全模型。具体来说，我们为所提出的 FNIAGKA 方案定制了相应的 IND-HKR 安全定义。
+
+在正式介绍安全模型之前，我们先定义一些符号。在 FNIAGKA 方案中，用户 $\mathcal{U}_i$ 可能同时参与多个群组会话。记 $\Pi_{\mathcal{U}_i}^{s}$ 表示用户 $\mathcal{U}_i$ 所参与的第 $s$ 个群组会话。为刻画群组动态操作所引起的会话状态演化，进一步将 $\Pi_{\mathcal{U}_i}^{s}[t]$ 定义为用户 $\mathcal{U}_i$ 在会话 $\Pi_{\mathcal{U}_i}^{s}$ 中的第 $t$ 个时刻（epoch）对应的会话实例。
+每个会话实例 $\Pi_{\mathcal{U}_i}^{s}[t]$ 包含了以下状态变量：
+\begin{itemize}
+  \item $\Pi_{\mathcal{U}_i}^{s}[t].pid$：用户 $\mathcal{U}_i$ 在会话 $\Pi_{\mathcal{U}_i}^{s}$、时刻 $t$ 中预期与其共同建立共享密钥的用户身份集合。
+  \item $\Pi_{\mathcal{U}_i}^{s}[t].{\sf ek}$：用户 $\mathcal{U}_i$ 在会话 $\Pi_{\mathcal{U}_i}^{s}$、时刻 $t$ 中持有的群组加密密钥。
+  \item $\Pi_{\mathcal{U}_i}^{s}[t].{\sf dk}$：用户 $\mathcal{U}_i$ 在会话 $\Pi_{\mathcal{U}_i}^{s}$、时刻 $t$ 中持有的群组解密密钥。
+  \item $\Pi_{\mathcal{U}_i}^{s}[t].\eta$：与该会话实例相关的参数规模。
+\end{itemize}
+
+\subsubsection{安全模型}
+下面我们给出 FNIAGKA 方案的形式化安全模型。该模型通过一个运行在敌手 $\mathcal{A}$ 与挑战者 $\mathcal{C}$ 之间的安全游戏来定义。整个游戏由三个阶段组成：
+
+\smallskip
+\noindent\emph{初始化（Initialization）阶段。}
+在该阶段中，挑战者 $\mathcal{C}$ 生成协议公共参数 ${\sf pp}$，并将其发送给敌手 $\mathcal{A}$。
+
+\smallskip
+\noindent\emph{询问（Query）阶段。}
+在该阶段中，敌手 $\mathcal{A}$ 可以调用如下询问来与挑战者 $\mathcal{C}$ 交互：
+
+\begin{itemize}
+\item ${\sf PNReg}(\mathcal{P}_i)$：该询问为参数协商者 $\mathcal{P}_i$ 注册公钥，并返回其对应的公钥 ${\sf ppk}_i$。
+
+\item ${\sf Neg}(\mathbb{P})$：该询问的输入为一组参数协商者集合 $\mathbb{P}$；返回完整系统参数 $\Omega$。该询问必须在下述其他询问之前被调用，且至多只能被调用一次。
+
+\item ${\sf HKReg}(\mathcal{U}_i)$：该询问为用户 $\mathcal{U}_i$ 诚实地注册公钥，并返回对应的公钥 ${\sf upk}_i$。
+
+\item ${\sf PExt}(\mathcal{P}_i)$：该询问返回参数协商者 $\mathcal{P}_i$ 的私钥 ${\sf psk}_i$。
+
+\item ${\sf UExt}(\mathcal{U}_i)$：该询问返回用户 $\mathcal{U}_i$ 的私钥 ${\sf usk}_i$。
+
+\item ${\sf Agree}(\mathcal{U}_i, \mathbb{L}, \eta)$：该询问指示用户 $\mathcal{U}_i$ 初始化一个新的群组会话，记为 $\Pi_{\mathcal{U}_i}^{s}$。
+该询问设置 $t=1$（因为这是会话初始化阶段），$\Pi_{\mathcal{U}_i}^{s}[t].pid=\mathbb{L}$，$\Pi_{\mathcal{U}_i}^{s}[t].\eta=\eta$。同时，该会话实例的其他状态变量也被相应地生成并设置。
+
+\item ${\sf Add}(\Pi_{\mathcal{U}_i}^{s}, \mathcal{U}_j)$：该询问指示用户 $\mathcal{U}_i$ 将用户 $\mathcal{U}_j$ 加入会话 $\Pi_{\mathcal{U}_i}^{s}$ 所对应的群组。
+该询问还设置会话 $\Pi_{\mathcal{U}_i}^{s}$ 的时刻索引 $t$ 自增 1，并设置 $\Pi_{\mathcal{U}_i}^{s}[t]$ 相关的状态变量。
+
+\item ${\sf Rem}(\Pi_{\mathcal{U}_i}^{s}, \mathcal{U}_j)$：该询问指示用户 $\mathcal{U}_i$ 将用户 $\mathcal{U}_j$ 从会话 $\Pi_{\mathcal{U}_i}^{s}$ 所对应的群组中移除。
+该询问还设置会话 $\Pi_{\mathcal{U}_i}^{s}$ 的时刻索引 $t$ 自增 1，并设置 $\Pi_{\mathcal{U}_i}^{s}[t]$ 相关的状态变量。
+
+\item ${\sf Split}(\Pi_{\mathcal{U}_i}^{s}, \{\mathbb{L}_j\}_{j\in[L]}, k)$：该询问指示用户 $\mathcal{U}_i$ 将会话 $\Pi_{\mathcal{U}_i}^{s}$ 所对应的群组划分为 $L$ 个互不相交的子群组 $\{\mathbb{L}_j\}_{j\in[L]}$，其中 $\mathcal{U}_i \in \mathbb{L}_k$。
+该询问还设置会话 $\Pi_{\mathcal{U}_i}^{s}$ 的时刻索引 $t$ 自增 1，并设置 $\Pi_{\mathcal{U}_i}^{s}[t]$ 相关的状态变量。
+
+\item ${\sf Merge}(\Pi_{\mathcal{U}_i}^{s}, \{\mathbb{L}_l\}_{l\in[L]}, k)$：该询问指示属于群组 $\mathbb{L}_k$ 的用户 $\mathcal{U}_i$，将会话 $\Pi_{\mathcal{U}_i}^{s}$ 所对应的群组与其他群组 $\{\mathbb{L}_l\}_{l\in[L]}$ 进行合并。
+该询问还设置会话 $\Pi_{\mathcal{U}_i}^{s}$ 的时刻索引 $t$ 自增 1，并设置 $\Pi_{\mathcal{U}_i}^{s}[t]$ 相关的状态变量。
+
+\item ${\sf Expand}(\Pi_{\mathcal{U}_i}^{s}, \delta)$：该询问指示用户 $\mathcal{U}_i$ 将会话 $\Pi_{\mathcal{U}_i}^{s}$ 的参数规模扩展 $\delta$。
+在该询问之后，与 $\Pi_{\mathcal{U}_i}^{s}$ 相关的所有后续计算均默认使用扩展后的参数规模 $\eta+\delta$，其中 $\eta$ 为敌手 $\mathcal{A}$ 调用该询问前的参数规模。
+
+\item ${\sf RevEK}(\Pi_{\mathcal{U}_i}^{s}, t)$：返回会话实例 $\Pi_{\mathcal{U}_i}^{s}[t]$ 所对应的群组加密密钥 $\Pi_{\mathcal{U}_i}^{s}[t].{\sf ek}$。
+
+\item ${\sf RevDK}(\Pi_{\mathcal{U}_i}^{s}, t)$：返回会话实例 $\Pi_{\mathcal{U}_i}^{s}[t]$ 所对应的群组解密密钥 $\Pi_{\mathcal{U}_i}^{s}[t].{\sf dk}$。
+
+\item ${\sf Encap}(\Pi_{\mathcal{U}_i}^{s}, t, \mathbb{R})$：该询问返回一个经群组加密密钥 $\Pi_{\mathcal{U}_i}^{s}[t].{\sf ek}$ 封装的会话密钥，它的输出是一个封装密文。
+
+\item ${\sf Decap}(\Pi_{\mathcal{U}_i}^{s}, t, ct, \mathbb{R})$：该询问对封装密文 $ct$ 执行解封装操作，返回会话密钥 $K$ 或失败符号 $\perp$。
+
+\item ${\sf Chal}(\Pi_{\mathcal{U}_{i^\ast}}^{s^\ast}, t^{\ast}, \mathbb{R}^{\ast})$：该询问在会话密钥空间中随机选取两个会话密钥 $K_0, K_1$ 以及 $b\in \{0,1\}$，并返回 $(K_0, K_1, ct^{\ast})$，其中 $ct^{\ast}$ 是针对接收者集合 $\mathbb{R}^\ast$、在 $\Pi_{\mathcal{U}_{i^{\ast}}}^{s^\ast}[t^\ast].{\sf ek}$ 下对 $K_b$ 的封装。该询问要求 $\Pi_{\mathcal{U}_{i^{\ast}}}^{s^\ast}[t^\ast]$ 为\emph{新鲜（fresh）}实例。
+
+\end{itemize}
+
+\smallskip
+\noindent\emph{响应（Response）阶段。}
+在该阶段中，敌手 $\mathcal{A}$ 输出一个比特 $b'\in\{0,1\}$。
+
+\begin{definition}[新鲜性 Freshness]
+当会话实例 $\Pi_{\mathcal{U}_i}^{s}[t]$ 满足以下条件时，称该实例是新鲜的（fresh）：
+\begin{itemize}
+    \item 对于任意 $\mathcal{U}_j \in \Pi_{\mathcal{U}_i}^{s}[t].pid$，敌手 $\mathcal{A}$ 从未对 $\mathcal{U}_j$ 的任一会话实例发起 ${\sf RevDK}$ 询问；
+    
+    \item 对于任意 $\mathcal{U}_j \in \Pi_{\mathcal{U}_i}^{s}[t].pid$，敌手 $\mathcal{A}$ 从未对用户 $\mathcal{U}_j$ 发起 ${\sf UExt}(\mathcal{U}_j)$ 询问；
+    
+    \item 对于 PN 集合 $\mathbb{P}$，至少存在一个 $\mathcal{P}_i \in \mathbb{P}$，敌手 $\mathcal{A}$ 未发起 ${\sf PExt}(\mathcal{P}_i)$ 询问。
+\end{itemize}
+\end{definition}
+
+在响应阶段结束后，挑战者 $\mathcal{C}$ 检查会话实例 $\Pi_{\mathcal{U}_i^\ast}^{s^\ast}[t^\ast]$ 是否满足新鲜性条件。若该实例不新鲜，则安全游戏立即中止。敌手 $\mathcal{A}$ 的优势定义为
+\[
+{\mathcal Adv}_{\mathcal{A}}^{\rm FNIAGKA} = \left | \Pr[b'=b] - \frac{1}{2} \right |,
+\]
+
+\begin{definition}[自适应安全性 Adaptive Security]
+若对于任意概率多项式时间敌手 $\mathcal{A}$，其在上述安全游戏中的优势 $\mathsf{Adv}_{\mathcal{A}}^{\rm FNIAGKA}$ 为可忽略函数，则称协议 $\Pi_{\rm FNIAGKA}$ 是自适应安全的。
+\end{definition}
+
+此外，我们还定义一种相对较弱的安全性概念，称为\emph{半自适应安全性（Semi-adaptive Security）}。在该安全模型中，敌手需在安全游戏的询问阶段开始之前，预先承诺一个目标用户集合 $\mathbb{S}^*$，并且后续仅允许针对该集合中的用户发起 {\sf Chal} 询问。
+
+\begin{definition}[半自适应安全性 Semi-adaptive Security]
+若对于任意满足以下约束条件的概率多项式时间敌手 $\mathcal{A}$，其在上述安全游戏中的优势 ${\sf Adv}_{\mathcal{A}}^{\rm FNIAGKA}$ 为可忽略函数，则称协议 $\Pi_{\rm FNIAGKA}$ 是半自适应安全的：
+\begin{itemize}
+  \item 在询问阶段开始之前，敌手 $\mathcal{A}$ 需提交一个固定的目标用户集合 $\mathbb{S}^*$；
+
+  \item 对于任意 $\mathcal{U}_i \in \mathbb{S}^*$，敌手 $\mathcal{A}$ 从未发起 ${\sf UExt}$ 或 ${\sf RevDK}$ 询问；
+
+  \item 敌手发起的挑战询问 ${\sf Chal}(\Pi_{\mathcal{U}_i^*}^{s^*}, t^*, \mathbb{R}^{\ast})$ 满足
+  $\Pi_{\mathcal{U}_i^*}^{s^*}[t^*].pid \subseteq \mathbb{S}^*$。
+\end{itemize}
+\end{definition}
+
+\section{FNIAGKA 协议实例}
+
+\subsection{实例化构造}\label{fniagka_construction}
+在本节中，我们给出 FNIAGKA 协议的具体实例化方案。
+
+\begin{itemize}
+  \item ${\sf Setup}(\lambda, N) \to {\sf pp}$：
+  该算法由 TA 执行。输入安全参数 $\lambda$ 以及系统所支持的最大群组规模 $N$，该算法首先选取~\ref{bilinear_group} 节定义的一个双线性群
+  \(
+  BG = (\mathbb{G}, \mathbb{G}_T, q, g_0, \hat{e})
+  \)
+  ；随机选取元素 $h, g_1, \ldots, g_N \in \mathbb{G}$；输出基础公共参数
+  \(
+  {\sf pp} = (BG, N, h, g_1, \ldots, g_N)
+  \)。
+  
+  需要注意的是，TA 需将公共参数 ${\sf pp}$ 发布至一个公钥目录中，该公钥目录可实现为一个公告板或区块链。该算法仅需在系统初始化阶段执行一次。
+
+  \item ${\sf PNGen}({\sf pp}) \to ({\sf ppk}, {\sf psk})$：
+  本方案需要多个 PN 共同协商生成完整的系统参数。对于第 $i$ 个参数协商者 $\mathcal{P}_i$，输入公共参数 ${\sf pp}$，该算法执行过程如下：
+  \begin{enumerate}
+      \item 随机选取 $\nu_i, \mu_{i1}, \ldots, \mu_{iN} \in \mathbb{Z}_q^*$；
+      \item 对于 $1 \leq j \leq N$，计算 $p_{ij0} = g_0^{\mu_{ij}}$，并计算 $p_i = g_0^{\nu_i}$；
+      \item 对于 $1 \leq j \leq N-1$ 且 $1 \leq k \leq N$、$j \neq k$，计算
+      \(
+      p_{ijk} = g_k^{\mu_{ij}}
+      \)；
+
+      \item 当 $j = N$ 时，对于 $1 \leq k \leq N$、$j \neq k$，计算
+      \(
+      p_{ijk} = g_k^{\mu_{ij}} h^{\nu_i}
+      \)；
+
+      \item 输出 $\mathcal{P}_i$ 的公私钥对 $({\sf ppk}_i, {\sf psk}_i)$，其中
+      \[
+      {\sf ppk}_i =
+      \left(
+          p_i,
+          \{p_{ij0}\}_{j \in [N]},
+          \{p_{ijk}\}_{j \in [N],\, k \in [N]}^{j \neq k}
+      \right),
+      \quad
+      {\sf psk}_i =
+      \left(
+          \nu_i,
+          \{\mu_{ij}\}_{j \in [N]}
+      \right).
+      \]
+      ${\sf ppk}_i$ 的结构如表~\ref{pn_public_key} 所示。
+  \end{enumerate}
+
+  \begin{table}[h]
+  \centering \caption{FNIAGKA 协议中 $\mathcal{P}_i$ 的公钥结构示意} \label{pn_public_key}
+  \begin{tabular}{|ccccccc|}
+  \hline
+  $\emptyset$  & $p_{i12}$  & $p_{i13}$ & $\cdots$ & $p_{i1 N}$   & $p_{i10}$  & \\
+  $p_{i21}$    & $\emptyset$ & $p_{i23}$ & $\cdots$ & $p_{i2 N}$  &  $p_{i20}$ & \\
+  $p_{i31}$    & $p_{i32}$   & $\emptyset$ & $\cdots$ & $p_{i3 N}$  &  $p_{i30}$   &\\
+  $\vdots$     & $\vdots$  &$\vdots$  & $\ddots$  &$\vdots$  &$\vdots$ &  \\
+  $p_{iN 1}$ & $p_{iN 2}$& $p_{iN 3}$ & $\cdots$ & $\emptyset$ & $p_{iN0}$   & $p_i$\\
+  \hline
+  \end{tabular}
+  \end{table}
+
+  \item ${\sf Negotiate}({\sf pp}, {\sf PPK}) \to \Omega$：
+  输入公共参数 ${\sf pp}$ 以及参与参数协商的 PN 的公钥集合 ${\sf PPK}=\{{\sf ppk}_i\}_{i\in [\delta]}$（其中 $\delta$ 表示 PN 的数量），该算法执行过程如下：
+  \begin{enumerate}
+      \item\label{pn_key_verify}
+      对于每个 ${\sf ppk}_i \in {\sf PPK}$，验证等式：
+      \(
+      \hat{e}(g_0, p_{ijk}) = \hat{e}(g_k, p_{ij0}) \hat{e}(h, \tilde{p}_i)
+      \)
+      是否对于 $1\leq j,k\leq N$ 且 $j\neq k$ 均成立，其中当 $j=N$ 时 $\tilde{p}_i=p_i$，否则 $\tilde{p}_i=g_0^{0}$。
+      若任一验证失败，则算法中止；
+      
+      \item 对于 $1\leq j\leq N$，计算
+      \(
+      u_j=\prod_{i=1}^{\delta} p_{ij0}
+      \)；
+      
+      \item 对于 $1\leq j,k\leq N$ 且 $j\neq k$，计算
+      \(
+      u_{jk}=\prod_{i=1}^{\delta} p_{ijk}
+      \)，
+      并进一步对 $1\leq k\leq N$ 计算
+      \(
+      d_k=\prod_{j=1,\,j\neq k}^{N} u_{jk}
+      \)；
+      
+      \item 计算
+      \(
+      a=\prod_{j=1}^{N} u_j, b=\prod_{i=1}^{\delta} p_i
+      \)，设置
+      \(
+      \mathbb{U}=\{u_j\}_{j\in[N]},
+      \mathbb{V}=\{u_{jk}\}_{j,k\in[N],\,j\neq k},
+      \)
+      \(
+      \mathbb{D}=\{d_k\}_{k\in[N]}
+      \)；
+      
+      \item 输出完整系统参数
+      \(
+      \Omega=({\sf pp},\mathbb{U},\mathbb{V},\mathbb{D},a,b)
+      \)
+      并将 $\Omega$ 发布至公钥目录。
+  \end{enumerate}
+  $(\mathbb{U},\mathbb{V},\mathbb{D},a,b)$ 的结构如表~\ref{full_system_parameter} 所示，其中
+  $\mathbb{U}$ 中的元素以 \textcolor{OliveGreen}{绿色} 标注，$\mathbb{V}$ 中的元素以 \textcolor{RoyalBlue}{蓝色} 标注，$\mathbb{D}$ 中的元素以 \textcolor{Orange}{橙色} 标注。
+  需要注意，由于我们不假设 PN 为可信实体，步骤~\ref{pn_key_verify} 对防止攻击者注入恶意构造的 PN 公钥是必要的。
+  进一步地，我们定义
+  \(
+  \Omega_\eta :=
+  ({\sf pp},
+  \{u_j\}_{j\in[\eta]},
+  \{u_{jk}\}_{j\in[\eta],\,k\in[N]}^{j\neq k},
+  \{d_k\}_{k\in[\eta]},
+  a,b)
+  \)
+  为完整系统参数 $\Omega$ 对应于参数规模 $\eta$ 的子集。
+
+  \begin{table}[h]
+  \centering \caption{FNIAGKA 协议中系统参数 $(\mathbb{U}, \mathbb{V}, \mathbb{D}, a, b)$ 结构示意}
+  \label{full_system_parameter}
+  \begin{tabular}{|ccccccc|}
+
+  \hline
+      \textcolor{RoyalBlue}{$\emptyset$} & \textcolor{RoyalBlue}{$u_{12}$} & \textcolor{RoyalBlue}{$u_{13}$} & \textcolor{RoyalBlue}{$\cdots$} & \textcolor{RoyalBlue}{$u_{ 1 N}$} & \textcolor{OliveGreen}{$u_{1}$} &  \\
+
+      \textcolor{RoyalBlue}{$u_{21}$} & \textcolor{RoyalBlue}{$\emptyset$} & \textcolor{RoyalBlue}{$u_{23}$} & \textcolor{RoyalBlue}{$\cdots$} & \textcolor{RoyalBlue}{$u_{2N}$} & \textcolor{OliveGreen}{$u_{ 2}$}  &  \\
+
+      \textcolor{RoyalBlue}{$u_{31}$} & \textcolor{RoyalBlue}{$u_{32}$} & \textcolor{RoyalBlue}{$\emptyset$} & \textcolor{RoyalBlue}{$\cdots$} & \textcolor{RoyalBlue}{$u_{3N}$} & \textcolor{OliveGreen}{$u_{3}$}  &  \\
+
+      \textcolor{RoyalBlue}{$\vdots$} & \textcolor{RoyalBlue}{$\vdots$} & \textcolor{RoyalBlue}{$\vdots$} & \textcolor{RoyalBlue}{$\ddots$} & \textcolor{RoyalBlue}{$\vdots$} & \textcolor{OliveGreen}{$\vdots$}    &     \\
+
+      \textcolor{RoyalBlue}{$u_{N 1}$} & \textcolor{RoyalBlue}{$u_{N 2}$} & \textcolor{RoyalBlue}{$u_{N 3}$} & \textcolor{RoyalBlue}{$\cdots$} & \textcolor{RoyalBlue}{$\emptyset$} & \textcolor{OliveGreen}{$u_{N}$} & \\
+
+      \textcolor{Orange}{$d_{1}$} & \textcolor{Orange}{$d_{2}$} & \textcolor{Orange}{$d_{3}$} & \textcolor{Orange}{$\cdots$} & \textcolor{Orange}{$d_{N}$} & $a$  & $b$\\
+
+  \hline
+
+  \end{tabular}
+
+  \end{table}
+
+  \item ${\sf UserGen}({\sf pp}, \mathcal{U}_i) \to ({\sf upk}_i, {\sf usk}_i)$：
+  该算法用于生成用户 $\mathcal{U}_i$ 的公私钥对，具体过程如下：
+  \begin{enumerate}
+      \item 随机选取
+      $\bar{\mu}_{i1},\ldots,\bar{\mu}_{iN} \in \mathbb{Z}_q^{*}$ 以及
+      $\bar{\nu}_{i1},\ldots,\bar{\nu}_{iN} \in \mathbb{Z}_q^{*}$，
+      并对 $1\leq j\leq N$ 计算
+      \(
+      \bar{u}_{ij}=g_0^{\bar{\mu}_{ij}},
+      \bar{w}_{ij}=g_0^{\bar{\nu}_{ij}}
+      \)；
+
+      \item 对于 $1\leq j,k\leq N$，计算
+      \(
+      \bar{u}_{ijk}=g_k^{\bar{\mu}_{ij}} h^{\bar{\nu}_{ij}}
+      \)；
+
+      \item 输出用户 $\mathcal{U}_i$ 的公私钥对 $({\sf upk}_i,{\sf usk}_i)$，其中
+      \[
+      {\sf upk}_i=
+      \left(
+          \{\bar{u}_{ij}\}_{j\in[N]},
+          \{\bar{w}_{ij}\}_{j\in[N]},
+          \{\bar{u}_{ijk}\}_{j\in[N],\,k\in[N]}^{j\neq k}
+      \right),
+      {\sf usk}_i=\{\bar{u}_{ijj}\}_{j\in[N]}.
+      \]
+  \end{enumerate}
+
+  记与参数规模 $\eta$ 相关的用户 $\mathcal{U}_i$ 的部分公钥为 ${\sf upk}_{i\eta}$。该符号可取如下两种形式：
+  \begin{itemize}
+      \item \emph{标准形式（Standard form）}：
+      ${\sf upk}_{i\eta}$ 仅包含与用户 $\mathcal{U}_i$ 在群组中所处位置 $\ell(1\leq \ell \leq \eta)$ 相关的公钥元素，即
+      \(
+      {\sf upk}_{i\eta}
+      =
+      {\sf upk}_{i\eta}^{\ell}
+      =
+      \left(
+          \bar{u}_{i\ell},
+          \bar{w}_{i\ell},
+          \{\bar{u}_{i\ell k}\}_{k\in[\eta]}^{k\neq \ell}
+      \right)
+      \)。
+      \item \emph{扩展形式（Extended form）}：
+      ${\sf upk}_{i\eta}$ 包含与参数规模 $\eta$ 相关的全部 $\eta$ 行公钥元素，定义为
+      \(
+      {\sf upk}_{i\eta}
+      =
+      {\sf upk}_{i\eta}^{F}
+      =
+      \left(
+          \{\bar{u}_{ij}\}_{j\in[\eta]},
+          \{\bar{w}_{ij}\}_{j\in[\eta]},
+          \{\bar{u}_{ijk}\}_{j\in[\eta],\,k\in[\eta]}^{j\neq k}
+      \right)
+      \)。
+  \end{itemize}
+  默认情况下，本文采用标准形式的部分公钥表示方式，
+  该形式所需的预存密钥材料更少，
+  且在用户在群组中的索引位置保持不变的场景下已足够使用。
+  仅当需要支持更灵活的群组动态操作（如用户重编号或群组合并）时，才采用扩展形式。
+
+  用户 $\mathcal{U}_i$ 在执行上述算法生成 $({\sf upk}_i,{\sf usk}_i)$ 后，
+  需向 TA 注册其公钥 ${\sf upk}_i$，并获得相应的证书 $\sigma_i$ 以保证 ${\sf upk}_i$ 的真实性。
+  随后，$\mathcal{U}_i$ 将 $({\sf upk}_i,\sigma_i)$ 上传至公钥目录。
+  在实际系统中，证书的签发通常要求用户 $\mathcal{U}_i$ 提供 NIZKP 以证明 ${\sf upk}_i$ 中所蕴含的随机数的正确性，且 TA 需对整个 ${\sf upk}_i$ 进行认证，这样的过程带来 $O(N^2)$ 的计算、通信与证书规模开销。
+  该开销可通过如下方式降低至 $O(N)$：用户 $\mathcal{U}_i$ 仅需对 $\{\bar{u}_{ij},\bar{w}_{ij}\}_{1\leq j\leq N}$ 提供正确性证明，TA 也仅对这些元素进行认证；
+  其余元素则可通过验证等式
+  \(
+  \hat{e}(\bar{u}_{ijk},g_0) = \hat{e}(g_k,\bar{u}_{ij}) \hat{e}(h,\bar{w}_{ij})
+  \)
+  进行校验。该优化显著降低了证书签发过程中的计算与通信开销，同时减小了证书尺寸。
+
+  \item ${\sf Agreement}(\mathcal{U}_i, \mathbb{L}, \eta, {\sf usk}_i, \Omega_\eta, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}) \to ({\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i})$：
+  为了生成群组密钥，群组 $\mathbb{L}$ 中的每个用户必须被分配一个唯一的索引，该索引从 $[\eta]$ 中选择，表示用户在群组中的位置。索引的分配方式只要是一个确定性的算法即可，例如按字典序对用户身份进行排序，将排序后的序号作为用户在群组中的索引。
+  要求 $\mathbb{L}$ 中的所有用户应用相同的排序方法，并获得一致的结果。为了不失一般性，我们假设 $\mathbb{L} = \{\mathcal{U}_1, \ldots, \mathcal{U}_{|\mathbb{L}|}\}$，并假设 $\mathcal{U}_i$ 被分配索引 $i$。该算法过程如下：
+
+  \begin{enumerate}
+      \item 计算 
+      \(
+      \bar{d}_i = d_i \cdot \bar{u}_{iii} \cdot \prod_{j=1}^{|\mathbb{L}|, j\neq i} \bar{u}_{jji} u_{ji}^{-1}
+      \)。
+      其中，$\bar{u}_{iii}$ 为 ${\sf usk}_i$ 中的元素，每个 $\bar{u}_{jji}$ （对于 $j \neq i$）是 $\mathcal{U}_j$ 的部分公钥 ${\sf upk}_{j\eta}$ 中的元素；
+
+      \item 计算 
+      \(
+      \bar{a} = a\prod_{j=1}^{|\mathbb{L}|} \bar{u}_{jj} u_j^{-1}, \bar{b} = \tilde{b}\prod_{j=1}^{|\mathbb{L}|} \bar{w}_{jj}
+      \)。
+      其中，若 $\mathcal{U}_i$ 被分配索引 $N$，则 $\tilde{b} = g_0^0$，否则 $\tilde{b} = b$；
+
+      \item 输出 $({\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i})$，其中 ${\sf ek}_{\mathbb{L}} = (\mathbb{L}, \bar{a}, \bar{b})$ 是群组加密密钥，${\sf dk}_{\mathbb{L}, i} = (\mathbb{L}, i, \bar{d}_i)$ 是用户 $\mathcal{U}_i$ 的群组解密密钥。
+  \end{enumerate}
+
+  \item ${\sf Add}(\eta, \Omega_\eta, \mathcal{U}_i, \mathcal{U}_j, \mathbb{L}, {\sf ek}_{\mathbb{L}}, {\sf sk}_{ij}, {\sf upk}_{j\eta}) \to (\mathbb{L}', {\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$：
+  若 $\mathcal{U}_j \in \mathbb{L}$ 或 $|\mathbb{L}|=\eta$，则该算法中止。否则，该算法首先更新群组成员集合为 $\mathbb{L}' = \mathbb{L}\cup\{\mathcal{U}_j\}$，并为新加入用户 $\mathcal{U}_j$ 分配一个尚未使用的索引。不失一般性，假设其索引为 $j$。
+  随后，根据 $\mathcal{U}_i$ 是否为新加入成员，分别执行如下操作：
+
+  \begin{itemize}
+    \item 若 $\mathcal{U}_i \neq \mathcal{U}_j$（即已有成员更新其群组密钥），则：
+    \begin{enumerate}
+      \item 更新解密密钥分量
+      \(
+      \bar{d}'_i = \bar{d}_i \cdot \bar{u}_{jji} \cdot u_{ji}^{-1}
+      \)；
+
+      \item 更新群组加密密钥分量
+      \(
+      \bar{a}' = \bar{a} \cdot \bar{u}_{jj} \cdot u_j^{-1}
+      \)
+      以及
+      \(
+      \bar{b}' = \bar{b} \cdot \bar{w}_{jj} \cdot \tilde{w}^{-1}
+      \)，
+      其中当 $j=N$ 时 $\tilde{w}=b$，否则 $\tilde{w}=g_0^0$；
+
+      \item 输出更新后的群组成员集合 $\mathbb{L}'$ 及密钥对 $({\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$，其中 ${\sf ek}_{\mathbb{L}'}=(\mathbb{L}',\bar{a}',\bar{b}')$，${\sf dk}_{\mathbb{L}', i}=(\mathbb{L}', i, \bar{d}'_i)$。
+    \end{enumerate}
+
+    \item 若 $\mathcal{U}_i = \mathcal{U}_j$（即新成员自身计算群组密钥），则：
+    \begin{enumerate}
+      \item 计算
+      \(
+      \bar{d}'_i
+      =
+      d_i \cdot \bar{u}_{iii}
+      \cdot
+      \prod_{k=1,\,k\neq i}^{|\mathbb{L}|}
+      \bar{u}_{kki} \cdot u_{ki}^{-1}
+      \)；
+
+      \item 基于 ${\sf ek}_{\mathbb{L}}$ 计算
+      \(
+      \bar{a}' = \bar{a} \cdot \bar{u}_{ii} \cdot u_i^{-1}
+      \)
+      以及
+      \(
+      \bar{b}' = \bar{b} \cdot \bar{w}_{ii} \cdot \tilde{w}^{-1}
+      \)，
+      其中当 $i=N$ 时 $\tilde{w}=b$，否则 $\tilde{w}=g_0^0$；
+
+      \item 输出群组 $\mathbb{L}'$ 及对应的密钥对 $({\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$，其中 ${\sf ek}_{\mathbb{L}'}=(\mathbb{L}',\bar{a}',\bar{b}')$，${\sf dk}_{\mathbb{L}', i}=(\mathbb{L}', i, \bar{d}'_i)$。
+    \end{enumerate}
+  \end{itemize}
+
+  \item ${\sf Remove}(\Omega_\eta, \mathcal{U}_i, \mathcal{U}_j, \mathbb{L}, {\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i}, {\sf upk}_{j\eta}) \to (\mathbb{L}', {\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$：
+  不失一般性，假设待移除用户 $\mathcal{U}_j$ 的索引为 $j$。该算法首先更新群组成员集合为 $\mathbb{L}' = \mathbb{L}\setminus\{\mathcal{U}_j\}$，随后执行如下步骤：
+  \begin{enumerate}
+    \item 更新解密密钥分量
+    \(
+    \bar{d}'_i = \bar{d}_i \cdot \bar{u}_{jji}^{-1} \cdot u_{ji}
+    \)；
+
+    \item 更新群组加密密钥分量
+    \(
+    \bar{a}' = \bar{a} \cdot \bar{u}_{jj}^{-1} \cdot u_j
+    \)
+    以及
+    \(
+    \bar{b}' = \bar{b} \cdot \bar{w}_{jj}^{-1} \cdot \tilde{w}
+    \)，
+    其中当 $j=N$ 时 $\tilde{w}=b$，否则 $\tilde{w}=g_0^0$；
+
+    \item 输出更新后的群组成员集合 $\mathbb{L}'$ 及群组密钥对 $({\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})$，其中 ${\sf ek}_{\mathbb{L}'}=(\mathbb{L}',\bar{a}',\bar{b}')$，${\sf dk}_{\mathbb{L}', i}=(\mathbb{L}', i, \bar{d}'_i)$。
+  \end{enumerate}
+
+  \item ${\sf Split}(\Omega_\eta, \mathcal{U}_i, {\sf usk}_i, {\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i}, \mathbb{L}, k, \{\mathbb{L}_l\}_{l\in[L]}) \to ({\sf ek}_{\mathbb{L}_k}, {\sf dk}_{\mathbb{L}_k, i})$：
+  不失一般性，假设 $\mathbb{L}=\{\mathcal{U}_1,\ldots,\mathcal{U}_{|\mathbb{L}|}\}$，且每个用户 $\mathcal{U}_j \in \mathbb{L}$ 被分配索引 $j$。
+  该算法首先检查是否满足 $\bigcup_{l\in[L]} \mathbb{L}_l = \mathbb{L}$ 以及 $\mathcal{U}_i \in \mathbb{L}_k$。若任一条件不成立，则算法中止。
+  否则，该算法执行如下步骤：
+  \begin{enumerate}
+    \item 令 $\overline{\mathbb{L}}=\mathbb{L}\setminus \mathbb{L}_k$，
+    并计算
+    \(
+    \bar{a}_k
+    =
+    \bar{a}\cdot
+    \prod_{\mathcal{U}_j\in\overline{\mathbb{L}}}
+    \bar{u}_{jj}^{-1} u_j
+    \)
+    以及
+    \(
+    \bar{b}_k
+    =
+    \bar{b}\cdot
+    \prod_{\mathcal{U}_j\in\overline{\mathbb{L}}}
+    \bar{w}_{jj}^{-1}\tilde{w}_j
+    \)，
+    其中当 $j=N$ 时 $\tilde{w}_j=b$，否则 $\tilde{w}_j=g_0^0$；
+
+    \item 计算
+    \(
+    \bar{d}_{i,k}
+    =
+    \bar{d}_i\cdot
+    \prod_{\mathcal{U}_j\in\overline{\mathbb{L}}}
+    \bar{u}_{jji}^{-1} u_{ji}
+    \)；
+
+    \item 输出子群组 $\mathbb{L}_k$ 对应的密钥对
+    $({\sf ek}_{\mathbb{L}_k}, {\sf dk}_{\mathbb{L}_k,i})$，
+    其中 ${\sf ek}_{\mathbb{L}_k}=(\mathbb{L}_k,\bar{a}_k,\bar{b}_k)$，${\sf dk}_{\mathbb{L}_k,i}=(\mathbb{L}_k,i,\bar{d}_{i,k})$。
+  \end{enumerate}
+
+  需要注意的是，执行 ${\sf Split}$ 后，子群组 $\mathbb{L}_k$ 中的用户仍沿用其在原群组 $\mathbb{L}$ 中的索引编号。
+  该算法的计算开销为 $\mathcal{O}(|\overline{\mathbb{L}}|)$ 次群上乘法运算，其中 $\overline{\mathbb{L}}=\mathbb{L}\setminus\mathbb{L}_k$。
+  相比之下，若重新通过 ${\sf Agreement}$ 算法为 $\mathbb{L}_k$ 建立群组密钥，则需 $\mathcal{O}(|\mathbb{L}_k|)$ 次群上乘法运算。
+  因此，当 $|\overline{\mathbb{L}}|\leq|\mathbb{L}_k|$ 时，调用 ${\sf Split}$ 更为高效；反之，则直接执行 ${\sf Agreement}$ 更为合适。
+
+  \item ${\sf Merge}(\Omega_\eta, \mathcal{U}_i, {\sf usk}_i, \{\mathbb{L}_l\}_{l\in[L]}, \mathbb{PK}_{l\in[L]}, k, {\sf dk}_{\mathbb{L}_k, i}) \to (\{\mathbb{L}'_l\}_{l \in [M]}, n, \mathbb{PK}'_{l\in[M]}, {\sf dk}_{\mathbb{L}'_n, i})$：
+  该算法支持两种运行模式：\emph{标准模式（Standard Mode）}和\emph{扩展模式（Extended Mode）}，分别对应前文介绍的两种部分公钥形式。
+  在标准模式下，用户仅需掌握各待合并群组中所有用户的标准形式部分公钥。该模式对公钥可获得性的要求较低，能够在合并过程中保持用户索引不变，因而更具实用性。
+  在扩展模式下，用户需掌握各待合并群组中所有用户的扩展形式部分公钥。该模式允许在合并过程中对用户进行更灵活的重新分配，并可在一定程度上减少合并后生成的群组数量，但对公钥可获得性做出了更强的假设。
+  为便于描述，在两种模式下均作如下约定：
+  （1）对于 $l\in[L]$，记群组 $\mathbb{L}_l$ 的群组加密密钥为
+  ${\sf ek}_{\mathbb{L}_l}=(\mathbb{L}_l,\bar{a}_l,\bar{b}_l)$。
+  （2）群组已按规模大小降序排序，即
+  \(
+  \eta > |\mathbb{L}_1| \ge |\mathbb{L}_2| \ge \cdots \ge |\mathbb{L}_L|
+  \)。
+  （3）对于参数规模为 $\eta$ 的群组 $\mathbb{L}$，若用户 $\mathcal{U}\in\mathbb{L}$ 被分配索引 $y\in[\eta]$，则称索引 $y$ 为\emph{已占用}；否则称其为\emph{空闲}。
+
+  \smallskip
+  \emph{标准模式。}
+  在该模式下，${\sf upk}_{x\eta}$ 表示用户 $\mathcal{U}_x$ 的标准形式部分公钥，即 ${\sf upk}_{x\eta} = {\sf upk}_{x\eta}^{\ell}$，其中 $\ell$ 为分配给 $\mathcal{U}_x$ 的索引。
+  在标准模式中，${\sf Merge}$ 算法在合并过程中不重新分配用户索引，而是通过在群组之间迁移用户来完成合并。
+  算法执行过程如下：
+  \begin{enumerate}
+    \item 初始化变量：$\beta = L,\ n = k,\ M = 0$。
+    \item\label{merge_standard_loop}
+    执行如下循环：
+    \begin{enumerate}
+        \item\label{merge_standard_loop_check_break}
+        若 $\beta = 1$，则终止循环并跳转至步骤~\ref{merge_standard_compute_dk}；否则继续执行；
+
+        \item 对于群组 $\mathbb{L}_{\beta}$ 中的每个用户 $\mathcal{U}_x$（假设其索引为 $\ell$），执行如下操作：
+        \begin{itemize}
+          \item 若存在索引最小的群组 $\mathbb{L}_{\gamma} \in \{\mathbb{L}_{l}\}_{l\in[\beta-1]}$，使得该群组中索引 $\ell$ 仍为空闲，则将用户 $\mathcal{U}_x$ 从 $\mathbb{L}_{\beta}$ 迁移至 $\mathbb{L}_{\gamma}$，并相应更新两个群组的加密密钥。
+          具体而言，更新
+          $\mathbb{L}_{\gamma} = \mathbb{L}_{\gamma} \cup \{\mathcal{U}_{x}\}$，
+          $\bar{a}_{\gamma} = \bar{a}_{\gamma} \cdot \bar{u}_{x\ell} \cdot u_{\ell}^{-1}$，
+          $\bar{b}_{\gamma} = \bar{b}_{\gamma} \cdot \bar{w}_{x\ell}\cdot \tilde{w}_{\ell}^{-1}$；
+          同时更新
+          $\mathbb{L}_{\beta} = \mathbb{L}_{\beta} \setminus \{\mathcal{U}_{x}\}$，
+          $\bar{a}_{\beta} = \bar{a}_{\beta} \cdot \bar{u}_{x\ell}^{-1} \cdot u_{\ell}$，
+          $\bar{b}_{\beta} = \bar{b}_{\beta} \cdot \bar{w}_{x\ell}^{-1} \cdot \tilde{w}_{\ell}$，
+          其中当 $\ell = N$ 时取 $\tilde{w}_{\ell} = b$，否则取 $\tilde{w}_{\ell} = g_0^0$。
+          此外，若 $\mathcal{U}_x = \mathcal{U}_i$，则令 $n = \gamma$；
+
+          \item 若不存在满足条件的群组 $\mathbb{L}_{\gamma}$，则终止循环并跳转至步骤~\ref{merge_standard_compute_dk}。
+        \end{itemize}
+
+        \item 更新 $\beta = \beta - 1$，并跳转至步骤~\ref{merge_standard_loop_check_break}。
+    \end{enumerate}
+
+    \item\label{merge_standard_compute_dk}
+    不失一般性，假设群组 $\mathbb{L}_n$ 中的每个用户 $\mathcal{U}_j$ 被分配索引 $j$。
+    计算
+    $\bar{d}_i = d_i \cdot \bar{u}_{iii} \cdot
+    \prod_{\mathcal{U}_j \in \mathbb{L}_n \setminus \{\mathcal{U}_i\}}
+    \bar{u}_{jji} u_{ji}^{-1}$，
+    并设置
+    ${\sf dk}_{\mathbb{L}_n, i} = (\mathbb{L}_{n}, i, \bar{d}_i)$。
+
+    \item 设置 $M = \beta$；对于 $l \in [M]$，设置 $\mathbb{L}'_l = \mathbb{L}_l$；
+    设置
+    ${\sf dk}_{\mathbb{L}'_n, i} = {\sf dk}_{\mathbb{L}_n, i}$，${\sf ek}_{\mathbb{L}'_l} = {\sf ek}_{\mathbb{L}_l}$。
+    最终输出
+    $\{\mathbb{L}'_l\}_{l\in[M]}$、$n$、${\sf dk}_{\mathbb{L}'_n, i}$，
+    以及
+    $\mathbb{PK}'_{l \in [M]} =
+    (\{\{{\sf upk}_{x\eta}\}_{\mathcal{U}_x \in \mathbb{L}'_l}\}_{l\in[M]}, \newline
+    \{{\sf ek}_{\mathbb{L}'_l}\}_{l\in[M]})$，
+    其中 ${\sf upk}_{x\eta}$ 为用户 $\mathcal{U}_x$ 的标准形式部分公钥。
+  \end{enumerate}
+
+  标准模式基于如下关键观察：合并后群组的数量由合并前各群组中具有相同索引位置的用户数量所共同限制。
+  步骤~\ref{merge_standard_loop} 实质上是在尝试逐步将群组 $\mathbb{L}_{\beta}$ 中的用户迁移至其他群组；一旦不存在可继续迁移的用户，则进一步合并将无法减少群组数量，算法随即终止。
+  
+  \smallskip
+  \emph{扩展模式。}
+  在该模式下，${\sf upk}_{x\eta}$ 表示用户 $\mathcal{U}_x$ 的扩展形式部分公钥，即 ${\sf upk}_{x\eta} = {\sf upk}_{x\eta}^{F}$。
+  在扩展模式中，${\sf Merge}$ 算法通过反复调用子过程 {\sf MergeTwo}（见算法~\ref{merge_two_groups}）逐步完成多个群组的合并。
+  该模式下 ${\sf Merge}$ 算法的执行流程如下：
+
+  \begin{algorithm}
+    \caption{MergeTwo}\label{merge_two_groups}
+    \KwIn{$\Omega_{\eta}, {\sf ek}_{\mathbb{L}_{\alpha}}, {\sf ek}_{\mathbb{L}_{\beta}},
+    \mathbb{L}_{\alpha}, \mathbb{L}_{\beta},
+    \{{\sf upk}_{x\eta}\}_{\mathcal{U}_x \in \mathbb{L}_\alpha \cup \mathbb{L}_{\beta}}$
+    （假设每个 $\mathcal{U}_x \in \mathbb{L}_{\beta}$ 被分配索引 $x$）}
+
+    \KwOut{$({\sf ek}_{\mathbb{L}'_{\alpha}}, {\sf ek}_{\mathbb{L}'_{\beta}})$，
+    表示合并后的群组加密密钥}
+
+    令 $\mathbb{L}_{\beta,0} = \emptyset,\ \mathbb{L}_{\beta,1} = \mathbb{L}_{\beta}$\
+
+    \tcc{尝试在保持原有索引不变的同时将 $\mathbb{L}_{\beta}$ 中的用户迁移至 $\mathbb{L}_{\alpha}$。}
+
+    \For{$\mathcal{U}_x$ in $\mathbb{L}_{\beta,1}$}{
+      \If{$| \mathbb{L}_{\beta,0} | + | \mathbb{L}_{\alpha} | = \eta$}{
+        break
+      }
+      \If{$x$ 在 $\mathbb{L}_\alpha$ 中为空闲索引}{
+        令 $\mathbb{L}_{\beta,0} = \mathbb{L}_{\beta,0} \cup \{\mathcal{U}_x\}$\
+
+        令 $\mathbb{L}_{\beta,1} = \mathbb{L}_{\beta,1} \setminus \{\mathcal{U}_x\}$
+      }
+    }
+
+    令
+    $\bar{a}_{\beta, 0} = \bar{a}_\beta \cdot
+        \prod_{\mathcal{U}_j \in \mathbb{L}_{\beta, 1}} (\bar{u}_{jj}^{-1} u_j)$，
+    $\bar{a}_{\beta, 1} = \bar{a}_\beta \cdot \bar{a}_{\beta, 0}^{-1} \cdot a$\
+
+    令
+    $\bar{b}_{\beta, 0} = \bar{b}_\beta \cdot
+        \prod_{\mathcal{U}_j \in \mathbb{L}_{\beta, 1}} (\bar{w}_{jj}^{-1} \tilde{w}_j)$，
+    $\bar{b}_{\beta, 1} = \bar{b}_\beta \cdot \bar{b}_{\beta, 0}^{-1}\cdot b$，
+    其中当 $j=N$ 时取 $\tilde{w}_j = b$，否则取 $\tilde{w}_j = g_0^0$\
+
+    \tcc{若 $\mathbb{L}_{\alpha}$ 中尚存空闲索引，则对 $\mathbb{L}_{\beta}$ 中剩余用户重新分配索引并继续迁移。}
+
+    \While{$| \mathbb{L}_{\beta, 0} | + | \mathbb{L}_{\alpha} | < \eta \;\&\&\; | \mathbb{L}_{\beta, 1} |>0$}{
+      选择 $\mathcal{U}_j \in \mathbb{L}_{\beta, 1}$，并为其分配 $\mathbb{L}_{\alpha}$ 中最小的空闲索引 $j'$\
+
+      令
+      $\bar{a}_{\beta, 0} = \bar{a}_{\beta, 0} \cdot \bar{u}_{jj'} \cdot u_{j'}^{-1}$，
+      $\bar{a}_{\beta, 1} = \bar{a}_{\beta, 1} \cdot \bar{u}_{jj}^{-1} \cdot u_j$\
+
+      令
+      $\bar{b}_{\beta, 0} = \bar{b}_{\beta, 0} \cdot \bar{w}_{jj'} \cdot \tilde{w}_{j'}^{-1}$，
+      $\bar{b}_{\beta, 1} = \bar{b}_{\beta, 1} \cdot \bar{w}_{jj}^{-1} \cdot \tilde{w}_j$\
+
+      令
+      $\mathbb{L}_{\beta, 0} = \mathbb{L}_{\beta, 0} \cup \{\mathcal{U}_{j}\}$，
+      $\mathbb{L}_{\beta, 1} = \mathbb{L}_{\beta, 1} \setminus \{\mathcal{U}_{j}\}$\
+    }
+
+    \tcc{更新群组成员集合及对应的加密密钥。}
+
+    令
+    $\mathbb{L}'_{\alpha} = \mathbb{L}_{\alpha} \cup \mathbb{L}_{\beta,0}$，
+    $\bar{a}'_{\alpha} = \bar{a}_{\alpha} \cdot \bar{a}_{\beta, 0} \cdot a^{-1}$，
+    $\bar{b}'_{\alpha} = \bar{b}_{\alpha} \cdot \bar{b}_{\beta, 0} \cdot b^{-1}$\
+
+    令
+    ${\sf ek}_{\mathbb{L}'_{\alpha}} = (\mathbb{L}'_{\alpha}, \bar{a}'_{\alpha}, \bar{b}'_{\alpha})$\
+
+    \eIf{$\mathbb{L}_{\beta,1} \neq \emptyset$}{
+      令
+      $\mathbb{L}'_{\beta} = \mathbb{L}_{\beta,1}$，
+      ${\sf ek}_{\mathbb{L}'_{\beta}} = (\mathbb{L}'_{\beta}, \bar{a}_{\beta, 1}, \bar{b}_{\beta, 1})$
+    }{
+      令
+      $\mathbb{L}'_{\beta} = \emptyset$，
+      ${\sf ek}_{\mathbb{L}'_{\beta}} = \perp$
+    }
+
+    \KwRet{
+      $({\sf ek}_{\mathbb{L}'_{\alpha}}, {\sf ek}_{\mathbb{L}'_{\beta}})$
+    }
+  \end{algorithm}
+
+  \begin{enumerate}
+    \item 初始化变量：$\alpha = 1,\ \beta = L,\ n = k,\ M = 0$。
+    \item 执行如下循环：
+    \begin{enumerate}
+      \item\label{merge_extend_loop_check_break}
+      若 $\alpha \ge \beta$，则终止循环并转至步骤~\ref{merge_extend_compute_dk}；否则继续；
+
+      \item 调用
+      ${\sf MergeTwo}(\Omega_{\eta}, {\sf ek}_{\mathbb{L}_{\alpha}}, {\sf ek}_{\mathbb{L}_{\beta}},
+      \mathbb{L}_{\alpha}, \mathbb{L}_{\beta},
+      \{{\sf upk}_{x\eta}\}_{\mathcal{U}_x \in \mathbb{L}_\alpha \cup \mathbb{L}_{\beta}})$，
+      输出
+      $(\textsf{ek}_{\mathbb{L}'_{\alpha}}, \linebreak \textsf{ek}_{\mathbb{L}'_{\beta}})$。
+      若 $\mathcal{U}_i \in \mathbb{L}'_{\alpha}$，则令 $n = \alpha$。
+      随后根据以下两种情况更新 $\alpha$ 与 $\beta$：
+      \begin{itemize}
+        \item 若 $\textsf{ek}_{\mathbb{L}'_{\beta}} = \perp$，
+        则令 $\beta = \beta -1$，并进一步：
+        \begin{itemize}
+          \item 若 $|\mathbb{L}'_{\alpha}| = \eta$，则令 $\alpha = \alpha+1$；
+
+          \item 否则令 $\mathbb{L}_\alpha = \mathbb{L}'_\alpha$，${\sf ek}_{\mathbb{L}_\alpha} = {\sf ek}_{\mathbb{L}'_\alpha}$。
+        \end{itemize}
+
+        \item 若 $\textsf{ek}_{\mathbb{L}'_{\beta}} \neq \perp$，
+        则令 $\alpha = \alpha+1$，并设
+        $\mathbb{L}_\beta = \mathbb{L}'_\beta$，${\sf ek}_{\mathbb{L}_\beta} = {\sf ek}_{\mathbb{L}'_\beta}$。
+      \end{itemize}
+
+      \item 跳转至步骤~\ref{merge_extend_loop_check_break}。
+    \end{enumerate}
+
+    \item\label{merge_extend_compute_dk}
+    不是一般性，假设群组 $\mathbb{L}'_n$ 中的每个用户 $\mathcal{U}_j$ 被分配索引 $j$，计算
+    $\bar{d}_i = d_i \cdot \bar{u}_{iii} \cdot
+    \prod_{\mathcal{U}_j \in \mathbb{L}'_n \setminus \{\mathcal{U}_i\}}
+    \bar{u}_{jji} u_{ji}^{-1}$，
+    并设置
+    ${\sf dk}_{\mathbb{L}'_n, i} = (\mathbb{L}'_{n}, i, \bar{d}_i)$；
+
+    \item 令 $M=\beta$，输出
+    $\{\mathbb{L}'_l\}_{l\in [M]}$、$n$、${\sf dk}_{\mathbb{L}'_n, i}$，
+    以及
+    $\mathbb{PK}'_{l \in [M]} =
+    (\{\{{\sf upk}_{x\eta}\}_{\mathcal{U}_x \in \mathbb{L}'_l}\}_{l \in [M]}, \linebreak
+      \{{\sf ek}_{\mathbb{L}'_l}\}_{l\in [M]})$，
+    其中 ${\sf upk}_{x\eta}$ 为用户 $\mathcal{U}_x$ 的扩展形式部分公钥。
+    我们注意到在该模式下
+    $M = \left \lceil \left (\sum_{l \in [L]} |\mathbb{L}_l| \right )/\eta \right \rceil$。
+  \end{enumerate}
+
+  需要指出的是，标准模式通常涉及较少的用户迁移操作，因而计算开销更低，但合并后可能产生较多群组；
+  相比之下，扩展模式能够在更大程度上压缩群组数量，但要求系统事先具备所有参与用户的扩展形式部分公钥，从而带来更高的存储开销与更强的公钥可获得性假设。
+  因此，在实际部署中，应根据系统资源条件与应用需求在两种模式之间进行权衡选择。
+
+  \item ${\sf Expand}(\Omega_{\eta}, \mathcal{U}_i, \mathbb{L}, \eta, \delta) \to (\Omega_{\eta+\delta}, \{{\sf upk}_{l(\eta+\delta)}\}_{\mathcal{U}_l \in \mathbb{L}})$：
+  该算法用于将当前参数规模从 $\eta$ 扩展至 $\eta+\delta$。
+  首先，算法获取新参数规模对应的参数子集
+  \(
+  \Omega_{\eta+\delta}
+  = ({\sf pp}, \{u_j\}_{j \in [\eta+\delta]}, \{u_{jk}\}_{j \in [\eta+\delta], k \in [N]}^{j \neq k},
+  \{d_k\}_{k \in [\eta+\delta]}, a, b),
+  \)
+  其中各参数元素根据用户 $\mathcal{U}_i$ 的本地存储情况从本地获取，或在必要时从公钥目录下载。
+  随后，对于每个用户 $\mathcal{U}_l \in \mathbb{L}$，算法获取其在新参数规模 $\eta+\delta$ 下的部分公钥
+  $\{{\sf upk}_{l(\eta+\delta)}\}_{\mathcal{U}_l \in \mathbb{L}}$，
+  其获取方式同样结合本地存储与公钥目录下载，且其结构遵循 {\sf UserGen} 算法中的定义。
+  最后，算法更新 $\eta = \eta + \delta$，
+  并输出新的参数子集 $\Omega_{\eta}$ 及对应的用户部分公钥集合
+  $(\Omega_{\eta}, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}})$。
+
+  \item ${\sf ComputeEK}(\Omega_{\eta}, \mathbb{L}, \eta, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}}) \to {\sf ek}_{\mathbb{L}}$：
+  该算法可由群组外部任意实体调用。不失一般性，假设群组中每个用户 $\mathcal{U}_l \in \mathbb{L}$ 被分配索引 $l$。
+  算法首先计算
+  \(
+  \bar{a} = a \prod_{l=1}^{|\mathbb{L}|} \bar{u}_{ll} u_l^{-1},
+  \)
+  以及
+  \(
+  \bar{b} = \tilde{b} \prod_{l=1}^{|\mathbb{L}|} \bar{w}_{ll},
+  \)
+  其中，当 $l = N$ 时取 $\tilde{b} = g_0^{0}$，否则取 $\tilde{b} = b$。
+  最后，算法输出群组加密密钥
+  \(
+  {\sf ek}_{\mathbb{L}} = (\mathbb{L}, \bar{a}, \bar{b})
+  \)。
+
+  \item ${\sf Encap}(\Omega_{\eta}, {\sf ek}_{\mathbb{L}}, \mathbb{L}, \mathbb{R}) \to (K, ct)$：
+  不失一般性，假设群组 $\mathbb{L}$ 中的每个用户 $\mathcal{U}_l$ 被分配索引 $l$，且 ${\sf ek}_{\mathbb{L}} = (\mathbb{L}, \bar{a}, \bar{b})$。
+  若 $\mathbb{R} \nsubseteq \mathbb{L}$，该算法直接中止；否则其执行如下步骤：
+  \begin{enumerate}
+    \item 令 $\overline{\mathbb{R}} = \mathbb{L} \setminus \mathbb{R}$，并计算
+    \(
+    \hat{a} = \bar{a} \prod_{\mathcal{U}_j \in \overline{\mathbb{R}}} u_j,
+    \hat{b} = \bar{b} \cdot \tilde{b}
+    \)，
+    其中，当 $\mathcal{U}_N \in \overline{\mathbb{R}}$ 时取 $\tilde{b} = b$，否则取 $\tilde{b} = g_0^{0}$；
+
+    \item 随机选取 $\zeta \in \mathbb{Z}_q^{*}$，并计算会话密钥 \(K = \hat{e}(h, \hat{b})^{\zeta}\)，
+    以及 \(c_1 = g_0^{\zeta}\)，\(c_2 = \hat{a}^{\zeta}\)；
+
+    \item 输出 $(K, ct)$，其中 $ct = (c_1, c_2)$。
+  \end{enumerate}
+
+  \item ${\sf Decap}(\Omega_{\eta}, \mathcal{U}_i, {\sf dk}_{\mathbb{L}, i}, \mathbb{L}, \mathbb{R}, ct) \to K/\perp$：
+  不失一般性，假设群组 $\mathbb{L}$ 中的每个用户 $\mathcal{U}_l$ 被分配索引 $l$，且 ${\sf dk}_{\mathbb{L}, i} = (\mathbb{L}, i, \bar{d}_i)$，$ct = (c_1, c_2)$。
+  若 $\mathcal{U}_i \notin \mathbb{R}$，该算法输出 $\perp$；否则执行如下步骤：
+  \begin{enumerate}
+    \item 令 $\overline{\mathbb{R}} = \mathbb{L} \setminus \mathbb{R}$，并计算
+    \(
+    \hat{d}_i = \bar{d}_i \prod_{\mathcal{U}_j \in \overline{\mathbb{R}}} u_{ji}
+    \)；
+
+    \item 输出
+    \(
+    K = \hat{e}(\hat{d}_i, c_1)\cdot \hat{e}(c_2, g_i)^{-1}
+    \)。
+  \end{enumerate}
+\end{itemize}
+
+\subsection{形式化安全性分析}\label{fniagka_security}
+
+在本节中，我们基于~\ref{fniagka_security_model} 节中定义的安全模型，对~\ref{fniagka_construction} 节中提出的 FNIAGKA 协议实例进行形式化安全性分析。
+
+\begin{theorem}\label{fniagka_security_theorem}
+在判定性 $\kappa$-BDHE 困难性假设下，本文提出的 FNIAGKA 方案是半自适应安全的。
+具体而言，设 $\mathcal{A}$ 为一个概率多项式时间敌手，其最多发起 $q_{\sf HR}$ 次 ${\sf HKReg}$ 查询、$q_{\sf PR}$ 次 ${\sf PNReg}$ 查询以及 $q_{\sf DC}$ 次 ${\sf Decap}$ 查询。
+若敌手 $\mathcal{A}$ 以优势 $\epsilon$ 赢得安全性游戏，则存在一个算法 $\mathcal{C}$，其能够以至少
+\[
+\frac{(q_{\sf PR}-1)\bigl(1-q_{\sf DC}\cdot 2^{S-q_{\sf HR}}\bigr)}{4 q_{\sf PR}} \,\epsilon
+\]
+的优势解决 $\kappa$-BDHE 问题，其中 $S = |\mathbb{S}^*|$ 表示 $\mathcal{A}$ 所提交的目标用户集合的大小。
+\end{theorem}
+
+\begin{proof}
+  假设 $\mathcal{C}$ 为一个挑战者，其目标是解决一个判定性 $\kappa$-BDHE（$\kappa \ge N$）实例
+  \[
+  (BG, x, \{y_i\}_{i\in[2\kappa] \setminus [\kappa+1]}, Z),
+  \]
+  其中 $BG = (q, \mathbb{G}, \mathbb{G}_T, g_0, \hat{e})$，$x = g_0^{\beta}$, 对于 $i\in [2\kappa] \setminus [\kappa+1]$ 有 $y_i = g_0^{\alpha^i}$，且 $Z$ 为 $(T_0, T_1)$ 中二者之一，具体定义见 \ref{hard_assumption} 节。
+  同时，假设 $\mathcal{A}$ 为一个概率多项式时间的敌手，其能够以不可忽略的优势 $\epsilon$ 赢得~\ref{fniagka_security_model} 节中定义的半自适应安全性游戏。
+  我们将说明挑战者 $\mathcal{C}$ 如何利用敌手 $\mathcal{A}$ 来解决 $\kappa$-BDHE 问题。
+
+  \noindent
+  \emph{初始化阶段}：
+  在该阶段中，挑战者 $\mathcal{C}$ 随机选取 $r_1,\ldots,r_N \in \mathbb{Z}_q^{*}$，
+  并设置 $h = y_{\kappa}$；对 $k \in [N]$ 设置 $g_k = g_0^{r_k} y_k$。
+  随后，$\mathcal{C}$ 构造公共参数 ${\sf pp} = (BG, N, h, g_1, \ldots, g_N)$，并将 ${\sf pp}$ 发送给敌手 $\mathcal{A}$。
+  在此之后，敌手 $\mathcal{A}$ 提交其选定的目标用户集合 $\mathbb{S}^*$。
+
+  \noindent
+  \emph{询问阶段}：
+  挑战者 $\mathcal{C}$ 随机选取 $\vartheta \in [q_{\sf PR}]$，并按如下方式响应敌手 $\mathcal{A}$ 的各类询问。
+
+  \begin{itemize}
+    \item ${\sf PNReg}(\mathcal{P}_i)$：
+    $\mathcal{C}$ 维护一个初始为空的列表 $\mathbf{L}_{\rm PN}$。对于输入 $\mathcal{P}_i$，$\mathcal{C}$ 随机选取
+    $\nu_i, \mu_{i1}, \ldots, \mu_{iN} \in \mathbb{Z}_q^{*}$，并按如下方式回复敌手：
+    \begin{itemize}
+      \item 若 $i \neq \vartheta$，则令 ${\sf psk}_i = (\nu_i, \{\mu_{ij}\}_{j \in [N]})$，
+      并按照真实方案生成 ${\sf ppk}_i$。
+      随后，将 $(\mathcal{P}_i, {\sf ppk}_i, {\sf psk}_i)$ 记录至 $\mathbf{L}_{\rm PN}$ 中，并返回 ${\sf ppk}_i$。
+
+      \item 否则（即 $i = \vartheta$），按如下方式生成 ${\sf ppk}_i$：
+      \begin{enumerate}
+        \item 设置
+        $p_i = g_0^{\nu_i} y_1$，以及对 $1 \leq j \leq N-1$，设置 $p_{ij0} = g_0^{\mu_{ij}} y_{\kappa - j + 1}$；
+
+        \item 对于 $1 \leq j \leq N-1$，$1 \leq k \leq N$ 且 $j \neq k$，
+        设置
+        \(
+        p_{ijk} = p_{ij0}^{r_k} y_k^{\mu_{ij}} y_{\kappa - j + k + 1}
+        \)；
+
+        \item 对于 $j = N$，$1 \leq k \leq N$ 且 $k \neq j$，
+        设置
+        \(
+        p_{ij0} = g_0^{\mu_{ij}} \prod_{\lambda=1,\, \lambda \neq j}^{N}
+        y_{\kappa - \lambda + 1}^{-1}
+        \)
+        以及
+        \(
+        p_{ijk}
+        = p_{ij0}^{r_k} \cdot y_k^{\mu_{ij}} y_{\kappa}^{\nu_i}
+        \prod_{\lambda=1,\, \lambda \notin \{j, k\}}^{N}
+        y_{\kappa - \lambda + k + 1}^{-1}
+        \)；
+
+        \item 设置
+        \(
+        {\sf ppk}_i =
+        \bigl(
+        p_i,
+        \{p_{ij0}\}_{j \in [N]},
+        \{p_{ijk}\}_{j \in [N],\, k \in [N]}^{j \neq k}
+        \bigr)
+        \)，
+        将 $(\mathcal{P}_i, {\sf ppk}_i, \perp)$ 记录至 $\mathbf{L}_{\rm PN}$ 中，并返回 ${\sf ppk}_i$。
+      \end{enumerate}
+    \end{itemize}
+
+    \item ${\sf Neg}(\mathbb{P})$：
+    若 $\mathcal{P}_\vartheta \notin \mathbb{P}$，则挑战者 $\mathcal{C}$ 终止安全性游戏（\event{fniagka_proof_abort_Neg}）。
+    否则，$\mathcal{C}$ 调用 ${\sf Negotiate}({\sf pp}, {\sf PPK})$ 以计算 $\Omega$，
+    其中 ${\sf PPK} = \{{\sf ppk}_i\}_{\mathcal{P}_i \in [\mathbb{P}]}$。随后，$\mathcal{C}$ 返回 $\Omega$。
+
+    \item ${\sf HKReg}(\mathcal{U}_i)$：
+    $\mathcal{C}$ 维护一个初始为空的列表 $\mathbf{L}_{\rm U}$。
+    对于输入 $\mathcal{U}_i$ 后，若 $\mathbf{L}_{\rm U}$ 中已存在元组 $(\mathcal{U}_i, {\sf upk}_i, {\sf usk}_i)$，则 $\mathcal{C}$ 直接返回 ${\sf upk}_i$。
+    否则，其按如下方式进行处理：
+    \begin{itemize}
+      \item 若 $\mathcal{U}_i \notin \mathbb{S}^*$，则按照真实方案调用 ${\sf UserGen}({\sf pp}, \mathcal{U}_i)$ 为 $\mathcal{U}_i$ 生成密钥对 $({\sf upk}_i, {\sf usk}_i)$。
+      随后，将 $(\mathcal{U}_i, {\sf upk}_i, {\sf usk}_i)$ 记录至 $\mathbf{L}_{\rm U}$ 中，并返回 ${\sf upk}_i$。
+
+      \item 否则（即 $\mathcal{U}_i \in \mathbb{S}^*$），
+      随机选取
+      $\bar{\mu}_{i1},\ldots,\bar{\mu}_{iN},
+      \bar{\nu}_{i1},\ldots,\bar{\nu}_{iN} \in \mathbb{Z}_q^*$，
+      并按如下步骤执行：
+
+      \begin{enumerate}
+        \item 对于 $1 \leq j \leq N-1$，设置
+        $\bar{u}_{ij} = g_0^{\bar{\mu}_{ij}} y_{\kappa-j+1}$，
+        $\bar{w}_{ij} = g_0^{\bar{\nu}_{ij}}$；
+        对于 $j = N$，计算
+        $\bar{u}_{ij} = g_0^{\bar{\mu}_{ij}}
+        \prod_{\lambda=1}^{N,\, \lambda \neq j} y_{\kappa-\lambda+1}^{-1}$，
+        $\bar{w}_{ij} = g_0^{\bar{\nu}_{ij}} y_1$； 
+
+        \item 对 $1 \leq j \leq N-1$，$1 \leq k \leq N$ 且 $j \neq k$，
+        令
+        $\bar{u}_{ijk}
+        = \bar{u}_{ij}^{r_k}
+        y_k^{\bar{\mu}_{ij}}
+        h^{\bar{\nu}_{ij}}
+        y_{\kappa-j+k+1}$； 
+
+        \item 设置
+        $\bar{u}_{ijk}
+        = \bar{u}_{ij}^{r_k}
+        y_k^{\bar{\mu}_{ij}}
+        h^{\bar{\nu}_{ij}}
+        \prod_{\lambda=1}^{N,\, \lambda \notin \{j, k\}}
+        y_{\kappa-\lambda+k+1}^{-1}$，
+        对于 $j = N$，$1 \leq k \leq N$，$j \neq k$
+        ；
+
+        \item 设置
+        ${\sf upk}_i =
+        ( \{\bar{u}_{ij}\}_{j \in [N]},
+          \{\bar{w}_{ij}\}_{j \in [N]},
+          \{\bar{u}_{ijk}\}_{j \in [N],\, k \in [N]}^{j \neq k} )$，
+        将 $(\mathcal{U}_i, {\sf upk}_i, \perp)$ 记录至 $\mathbf{L}_{\rm U}$ 中，并返回 ${\sf upk}_i$。
+        \end{enumerate}
+    \end{itemize}
+
+    \item ${\sf PExt}(\mathcal{P}_i)$：
+    对于输入 $\mathcal{P}_i$，若 $i = \vartheta$，则 $\mathcal{C}$ 终止游戏（\event{fniagka_proof_abort_PExt}）；
+    否则，$\mathcal{C}$ 在 $\mathbf{L}_{\rm PN}$ 中查找 $(\mathcal{P}_i, {\sf ppk}_i, {\sf psk}_i)$，并返回 ${\sf psk}_i$。
+
+    \item ${\sf UExt}(\mathcal{U}_i)$：
+    对于输入 $\mathcal{U}_i$，若 $\mathcal{U}_i \in \mathbb{S}^*$，则 $\mathcal{C}$ 终止游戏；
+    否则，$\mathcal{C}$ 在 $\mathbf{L}_{\rm U}$ 中查找 $(\mathcal{U}_i, {\sf upk}_i, {\sf usk}_i)$，并返回 ${\sf usk}_i$。
+
+    \item ${\sf Agree}(\mathcal{U}_i, \mathbb{L}, \eta)$：
+    $\mathcal{C}$ 为 $\mathcal{U}_i$ 初始化一个新的群组会话 $\Pi_{\mathcal{U}_i}^s$，设置其时刻为 \(t=1\)，并设置
+    \(\Pi_{\mathcal{U}_i}^s[t].\mathsf{pid} = \mathbb{L}\)，
+    \(\Pi_{\mathcal{U}_i}^s[t].\eta = \eta\)。
+    随后，其按如下方式进行处理：
+    \begin{itemize}
+      \item 若 \(\mathcal{U}_i \in \mathbb{S}^*\)，
+      则调用算法
+      \({\sf ComputeEK}(\Omega_{\eta}, \mathbb{L}, \eta,
+      \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}})\)
+      以计算 \({\sf ek}_{\mathbb{L}}\)，
+      并设置
+      \(\Pi_{\mathcal{U}_i}^s[t].{\sf ek} = {\sf ek}_{\mathbb{L}}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t].{\sf dk} = \perp\)。
+
+      \item 否则，
+      调用算法
+      \({\sf Agreement}(\mathcal{U}_i, \mathbb{L}, \eta, {\sf usk}_i,
+      \Omega_{\eta}, \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}})\)
+      以计算群组密钥对
+      \(({\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i})\)，
+      并设置
+      \(\Pi_{\mathcal{U}_i}^s[t].{\sf ek} = {\sf ek}_{\mathbb{L}}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t].{\sf dk} = {\sf dk}_{\mathbb{L}, i}\)。
+    \end{itemize}
+
+    \item ${\sf Add}(\Pi_{\mathcal{U}_i}^s, \mathcal{U}_j)$：
+    设
+    $t$ 为会话 $\Pi_{\mathcal{U}_i}^s$ 的最新时刻，$\eta = \Pi_{\mathcal{U}_i}^s[t].\eta$，$\mathbb{L} = \Pi_{\mathcal{U}_i}^s[t].\mathsf{pid}$，以及 ${\sf ek}_{\mathbb{L}} = \Pi_{\mathcal{U}_i}^s[t].{\sf ek}$。
+    $\mathcal{C}$ 设置
+    \(\Pi_{\mathcal{U}_i}^s[t+1].\mathsf{pid} = \mathbb{L} \cup \{\mathcal{U}_j\}\)，
+    \(\Pi_{\mathcal{U}_i}^s[t+1].\eta = \eta\)，
+    并按如下方式进行处理：
+    \begin{itemize}
+      \item 若 ${\sf usk}_{i} \neq \perp$，
+      则调用算法
+      \({\sf Add}(\eta, \Omega_{\eta}, \mathcal{U}_i, \mathcal{U}_j,
+      \mathbb{L}, {\sf ek}_{\mathbb{L}}, {\sf sk}_{ij}, {\sf upk}_{j\eta})\)
+      以得到输出
+      \((\mathbb{L}', {\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})\)，
+      其中当 $\mathcal{U}_i \neq \mathcal{U}_j$ 时，${\sf sk}_{ij} = \Pi_{\mathcal{U}_i}^s[t].{\sf dk}$，否则 ${\sf sk}_{ij} = {\sf usk}_{i}$。
+      最后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}'}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = {\sf dk}_{\mathbb{L}', i}\)，
+      并让 $t$ 自增； 
+
+      \item 否则，
+      运行算法 ${\sf Add}$ 的步骤（2）以得到 ${\sf ek}_{\mathbb{L}'}$。
+      随后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}'}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = \perp\)，
+      并让 $t$ 自增。
+    \end{itemize}
+
+    \item ${\sf Rem}(\Pi_{\mathcal{U}_i}^s, \mathcal{U}_j)$：
+    设
+    $t$ 为会话 $\Pi_{\mathcal{U}_i}^s$ 的最新时刻，$\eta = \Pi_{\mathcal{U}_i}^s[t].\eta$，$\mathbb{L} = \Pi_{\mathcal{U}_i}^s[t].\mathsf{pid}$，以及 ${\sf ek}_{\mathbb{L}} = \Pi_{\mathcal{U}_i}^s[t].{\sf ek}$。
+    $\mathcal{C}$ 设置
+    \(\Pi_{\mathcal{U}_i}^s[t+1].\mathsf{pid} = \mathbb{L} \setminus \{\mathcal{U}_j\}\)，
+    \(\Pi_{\mathcal{U}_i}^s[t+1].\eta = \eta\)，
+    并按如下方式进行处理：
+    \begin{itemize}
+      \item 若 ${\sf usk}_{i} \neq \perp$，
+      则调用算法
+      \({\sf Remove}(\Omega_{\eta}, \mathcal{U}_i, \mathcal{U}_j,
+      \mathbb{L}, {\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i},
+      {\sf upk}_{j\eta})\)
+      以得到
+      \((\mathbb{L}', {\sf ek}_{\mathbb{L}'}, {\sf dk}_{\mathbb{L}', i})\)，
+      其中
+      ${\sf dk}_{\mathbb{L}, i} = \Pi_{\mathcal{U}_i}^s[t].{\sf dk}$。
+      最后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}'}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = {\sf dk}_{\mathbb{L}', i}\)，
+      并让 $t$ 自增； 
+
+      \item 否则，
+      运行算法 ${\sf Remove}$ 的步骤（2）以得到 ${\sf ek}_{\mathbb{L}'}$。
+      随后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}'}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = \perp\)，
+      并让 $t$ 自增。
+    \end{itemize}
+
+    \item ${\sf Split}(\Pi_{\mathcal{U}_i}^s, \{\mathbb{L}_j\}_{j \in [L]}, k)$：
+    设
+    $t$ 为会话 $\Pi_{\mathcal{U}_i}^s$ 的最新时刻，$\eta = \Pi_{\mathcal{U}_i}^s[t].\eta$，$\mathbb{L} = \Pi_{\mathcal{U}_i}^s[t].\mathsf{pid}$，以及 ${\sf ek}_{\mathbb{L}} = \Pi_{\mathcal{U}_i}^s[t].{\sf ek}$。
+    $\mathcal{C}$ 设置
+    \(\Pi_{\mathcal{U}_i}^s[t+1].\mathsf{pid} = \mathbb{L}_k\)，
+    \(\Pi_{\mathcal{U}_i}^s[t+1].\eta = \eta\)，
+    并按如下方式进行处理：
+    \begin{itemize}
+      \item 若 ${\sf usk}_{i} \neq \perp$，
+      则调用算法
+      \({\sf Split}(\Omega_{\eta}, \mathcal{U}_i, {\sf usk}_i,
+      {\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, i},
+      \mathbb{L}, k, \{\mathbb{L}_{l}\}_{l \in [L]})\)
+      以得到
+      \(({\sf ek}_{\mathbb{L}_k}, {\sf dk}_{\mathbb{L}_k, i})\)，
+      其中
+      ${\sf dk}_{\mathbb{L}, i} = \Pi_{\mathcal{U}_i}^s[t].{\sf dk}$。
+      最后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}_k}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = {\sf dk}_{\mathbb{L}_k, i}\)，
+      并让 $t$ 自增； 
+
+      \item 否则，
+      运行算法 ${\sf Split}$ 的步骤（1）以得到 ${\sf ek}_{\mathbb{L}_k}$。
+      随后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}_k}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = \perp\)，
+      并让 $t$ 自增。
+    \end{itemize}
+
+    \item ${\sf Merge}(\Pi_{\mathcal{U}_i}^s, \{\mathbb{L}_l\}_{l \in [L]}, k)$：
+    设
+    $t$ 为会话 $\Pi_{\mathcal{U}_i}^s$ 的最新时刻，$\eta = \Pi_{\mathcal{U}_i}^s[t].\eta$，$\mathbb{L} = \Pi_{\mathcal{U}_i}^s[t].\mathsf{pid}$，以及 ${\sf ek}_{\mathbb{L}} = \Pi_{\mathcal{U}_i}^s[t].{\sf ek}$。
+    $\mathcal{C}$ 首先对所有 $l \in [L]$ 调用
+    \({\sf ComputeEK}(\Omega_{\eta}, \mathbb{L}_l, \linebreak \eta,
+    \{{\sf upk}_{j\eta}\}_{\mathcal{U}_j \in \mathbb{L}_l})\)
+    以得到 ${\sf ek}_{\mathbb{L}_l}$，并设置 \(\Pi_{\mathcal{U}_i}^s[t+1].\eta = \eta\)，
+    随后按如下方式进行处理：
+    \begin{itemize}
+      \item 若 ${\sf usk}_{i} \neq \perp$，
+      则调用算法
+      \({\sf Merge}(\Omega_{\eta}, \mathcal{U}_i, {\sf usk}_i,
+      \{\mathbb{L}_l\}_{l \in [L]}, \mathbb{PK}_{l \in [L]},
+      k, {\sf dk}_{\mathbb{L}_k, i})\)
+      以得到
+      \((\{\mathbb{L}'_l\}_{l \in [M]}, n,
+      \mathbb{PK}'_{l \in [M]}, {\sf dk}_{\mathbb{L}'_n, i})\)，
+      其中
+      ${\sf dk}_{\mathbb{L}_k, i} = \Pi_{\mathcal{U}_i}^s[t].{\sf dk}$，
+      \(\mathbb{PK}_{l \in [L]} =
+      (\{\{{\sf upk}_{x\eta}\}_{\mathcal{U}_x \in \mathbb{L}_l}\}_{l \in [L]},
+      \{{\sf ek}_{\mathbb{L}_l}\}_{l \in [L]})\)，
+      输出中
+      \(\mathbb{PK}'_{l \in [M]} =
+      (\{\{{\sf upk}_{x\eta}\}_{\mathcal{U}_x \in \mathbb{L}'_l}\}_{l \in [M]}, \linebreak
+      \{{\sf ek}_{\mathbb{L}'_l}\}_{l \in [M]})\)。
+      最后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].\mathsf{pid} = \mathbb{L}'_n\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}'_n}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = {\sf dk}_{\mathbb{L}'_n, i}\)，
+      并让 $t$ 自增； 
+
+      \item 否则，
+      运行算法 ${\sf Merge}$ 的步骤（1--2）以得到
+      \((\{\mathbb{L}'_l\}_{l \in [M]}, n, \mathbb{PK}'_{l \in [M]})\)，
+      其中
+      \(\mathbb{PK}'_{l \in [M]} =
+      (\{\{{\sf upk}_{x\eta}\}_{\mathcal{U}_x \in \mathbb{L}'_l}\}_{l \in [M]},
+      \{{\sf ek}_{\mathbb{L}'_l}\}_{l \in [M]})\)。
+      随后，设置
+      \(\Pi_{\mathcal{U}_i}^s[t+1].\mathsf{pid} = \mathbb{L}'_n\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf ek} = {\sf ek}_{\mathbb{L}'_n}\)，
+      \(\Pi_{\mathcal{U}_i}^s[t+1].{\sf dk} = \perp\)，
+      并让 $t$ 自增。
+    \end{itemize}
+
+    \item ${\sf Expand}(\Pi_{\mathcal{U}_i}^s, \delta)$：
+    设
+    $t$ 为会话 $\Pi_{\mathcal{U}_i}^s$ 的最新轮次，$\mathbb{L} = \Pi_{\mathcal{U}_i}^s.\mathsf{pid}$，以及 $\eta = \Pi_{\mathcal{U}_i}^s[t].\eta$。
+    $\mathcal{C}$ 调用算法 ${\sf Expand}(\Omega_{\eta}, \mathcal{U}_i, \mathbb{L}, \eta, \delta)$，并设置 $\Pi_{\mathcal{U}_i}^s[t].\eta = \eta + \delta$。
+
+    \item ${\sf RevEK}(\Pi_{\mathcal{U}_i}^s, t)$：
+    $\mathcal{C}$ 返回 $\Pi_{\mathcal{U}_i}^s[t].{\sf ek}$。由于群组加密密钥是可公开计算的，因此该询问的返回值在模拟过程中始终与敌手的视角保持一致。
+
+    \item ${\sf RevDK}(\Pi_{\mathcal{U}_i}^s, t)$：
+    若 $\Pi_{\mathcal{U}_i}^s[t].{\sf dk} \neq \perp$（即 $\mathcal{U}_i \notin \mathbb{S}^*$），则 $\mathcal{C}$ 返回 $\Pi_{\mathcal{U}_i}^s[t].{\sf dk}$；
+    否则，其终止安全游戏。
+
+    \item ${\sf Encap}(\Pi_{\mathcal{U}_i}^s, t, \mathbb{R})$：
+    $\mathcal{C}$ 调用算法 ${\sf Encap}(\Omega_{\eta}, {\sf ek}_{\mathbb{L}}, \mathbb{L}, \mathbb{R})$
+    并返回生成的封装密文 $ct$，其中
+    $\eta = \Pi_{\mathcal{U}_i}^s[t].\eta$，
+    $\mathbb{L} = \Pi_{\mathcal{U}_i}^s[t].\mathsf{pid}$，
+    ${\sf ek}_{\mathbb{L}} = \Pi_{\mathcal{U}_i}^s[t].{\sf ek}$。
+
+    \item ${\sf Decap}(\Pi_{\mathcal{U}_i}^s, t, ct, \mathbb{R})$：
+    令 $\eta = \Pi_{\mathcal{U}_i}^s[t].\eta$，
+    $\mathbb{L} = \Pi_{\mathcal{U}_i}^s[t].\mathsf{pid}$，
+    以及 ${\sf ek}_{\mathbb{L}} = \Pi_{\mathcal{U}_i}^s[t].{\sf ek}$。
+    $\mathcal{C}$ 按如下方式回复敌手：
+    \begin{itemize}
+      \item 若 $\Pi_{\mathcal{U}_i}^s[t].{\sf dk} \neq \perp$，
+      则调用算法
+      ${\sf Decap}(\Omega_{\eta}, {\sf dk}_{\mathbb{L}, i}, \mathbb{L}, \mathbb{R}, ct)$
+      并返回其输出结果，
+      其中 ${\sf dk}_{\mathbb{L}, i} = \Pi_{\mathcal{U}_i}^s[t].{\sf dk}$。
+
+      \item 否则，若存在用户 $\mathcal{U}_j \in \mathbb{R} \setminus \mathbb{S}^*$，
+      则调用算法
+      ${\sf Agreement}(\mathcal{U}_j, \mathbb{L}, \eta, {\sf usk}_j,
+      \Omega_{\eta}, \linebreak \{{\sf upk}_{l\eta}\}_{\mathcal{U}_l \in \mathbb{L}})$
+      以得到
+      $({\sf ek}_{\mathbb{L}}, {\sf dk}_{\mathbb{L}, j})$。
+      随后调用算法
+      ${\sf Decap}(\Omega_{\eta}, {\sf dk}_{\mathbb{L}, j}, \mathbb{L}, \mathbb{R}, ct)$
+      并返回其输出结果。
+
+      \item 否则，终止安全性游戏（\event{fniagka_proof_abort_Decap}）。
+    \end{itemize}
+
+    \item ${\sf Chal}(\Pi_{\mathcal{U}_i^*}^{s^*}, t^*, \mathbb{R}^*)$：
+    不失一般性，假设 \(\Pi_{\mathcal{U}_i^*}^{s^*}[t^*].\mathsf{pid} = \{\mathcal{U}_1, \ldots, \mathcal{U}_L\}\)，且每个 \(\mathcal{U}_l\)（\(l \in [L]\)）被分配索引 \(l\)。
+    \(\mathcal{C}\) 令
+    \(\mathbb{L}^* = \{\mathcal{U}_1, \ldots, \mathcal{U}_L\}\)，
+    \(\overline{\mathbb{R}}^* = \mathbb{L}^* \setminus \mathbb{R}^*\)，
+    并按如下方式回复敌手：
+    \begin{enumerate}
+      \item 设置
+      \(\varphi
+      = \bigl(\sum_{\mathcal{U}_l \in \mathbb{L}^*} \bar{\mu}_{ll}\bigr)
+      + \bigl(\sum_{l=L+1}^{N} \mu_l\bigr)
+      + \bigl(\sum_{\mathcal{U}_l \in \overline{\mathbb{R}}^*} \mu_l\bigr)\)，
+      其中 \(\mu_l = \sum_{\mathcal{P}_i \in \mathbb{P}} \mu_{il}\)； 
+
+      \item 设置
+      \(\xi
+      = \bigl(\sum_{\mathcal{U}_l \in \mathbb{L}^*} \bar{\nu}_{ll}\bigr)
+      + \bigl(\sum_{l=L+1}^{N} \tilde{\nu}_l\bigr)
+      + \bigl(\sum_{\mathcal{U}_l \in \overline{\mathbb{R}}^*} \tilde{\nu}_l\bigr)\)，
+      其中当 \(l = N\) 时 \(\tilde{\nu}_l = \sum_{\mathcal{P}_i \in \mathbb{P}} \nu_i\)，否则 \(\tilde{\nu}_l = 0\)； 
+
+      \item 随机选择 \(b \in \{0,1\}\) 以及 \(K_{1-b} \in \mathbb{G}_T\)，
+      并设置
+      \(K_b = \hat{e}(y_{\kappa}, x^{\xi}) \cdot Z\)，
+      \(ct^* = (x, x^{\varphi})\)。
+      最后返回 \((K_0, K_1, ct^*)\)。
+      注意到，若 \(Z = \hat{e}(y_{\kappa+1}, x)\)，
+      则
+      \(K_b
+      = \hat{e}(y_{\kappa}, x^{\xi}) \cdot \hat{e}(y_{\kappa+1}, x)
+      = \hat{e}(y_{\kappa}, g_0^{\xi \cdot \beta}) \cdot \hat{e}(y_{\kappa}, y_1^{\beta})
+      = \hat{e}(y_{\kappa}, g_0^{\xi} y_1)^{\beta}
+      = \hat{e}(h, \hat{b})^{\beta}\)，
+      其中 \(\beta\) 为 \(x\) 关于 \(g_0\) 的离散对数；
+      否则，\(K_b\) 为群 \(\mathbb{G}_T\) 中的一个随机元素。
+    \end{enumerate}
+  \end{itemize}
+
+  \noindent
+  \emph{响应阶段}：敌手 $\mathcal{A}$ 输出一比特 $b' \in \{0,1\}$。
+
+  在 $\mathcal{A}$ 给出其判定之后，若 $b = b'$，则挑战者 $\mathcal{C}$ 以 $0$ 作为其对 $\kappa$-BDHE 实例的猜测并返回；
+  否则，其返回 $1$。
+  注意到，若 $Z = \hat{e}(y_{\kappa+1}, x)$，则上述模拟与方案的真实执行保持一致，因此 $\mathcal{C}$ 可获得与敌手 $\mathcal{A}$ 相同的优势；
+  反之，若 $Z$ 为随机值，则该模拟与随机实验不可区分，此时敌手 $\mathcal{A}$ 的优势为 $0$。
+
+  接下来，我们对概率归约进行分析。我们将事件 ${\tt abort}$ 定义为：由于敌手 $\mathcal{A}$ 的查询导致安全性游戏被迫终止。
+  不难看出，若事件 ${\tt abort}$ 未发生，则挑战者 $\mathcal{C}$ 在区分 $Z$ 时可获得 $\frac{1}{2}\epsilon$ 的优势，其中 $\epsilon$ 表示敌手 $\mathcal{A}$ 在上述安全游戏中的优势。
+  此外，由于 {\tt 事件}~\ref{fniagka_proof_abort_Neg}--\ref{fniagka_proof_abort_Decap} 相互独立，有
+  \[
+  \Pr[\overline{\texttt{abort}}]
+  =
+  \Pr[\overline{\texttt{事件}\ref{fniagka_proof_abort_Neg}}]
+  \cdot
+  \Pr[\overline{\texttt{事件}\ref{fniagka_proof_abort_PExt}}]
+  \cdot
+  \Pr[\overline{\texttt{事件}\ref{fniagka_proof_abort_Decap}}].
+  \]
+  下面分别对各事件的发生概率进行分析：
+  (1) 显然，
+  \(\Pr[\texttt{事件}\ref{fniagka_proof_abort_Neg}]
+  =
+  \Pr[\overline{\texttt{事件}\ref{fniagka_proof_abort_Neg}}]
+  =
+  \frac{1}{2}\)；
+  (2) 对于事件 {\tt 事件}~\ref{fniagka_proof_abort_PExt}，有
+  \(\Pr[\overline{\texttt{事件}\ref{fniagka_proof_abort_PExt}}]
+  =
+  1-\Pr[\texttt{事件}\ref{fniagka_proof_abort_PExt}]
+  =
+  1-\frac{1}{q_{\sf PR}}\)；
+  (3) \(\Pr[\overline{\texttt{事件}\ref{fniagka_proof_abort_Decap}}]\)
+  可约束为以下事件的概率：敌手 $\mathcal{A}$ 发起的所有 ${\sf Decap}$ 查询中，均不存在满足
+  \(\Pi_{\mathcal{U}_i}^s[t].\mathsf{pid} \subseteq \mathbb{S}^*\) 的情况。
+  由于系统中共存在至多 $q_{\sf HR}$ 个用户，可得
+  \[
+  \Pr[\overline{\texttt{事件}\ref{fniagka_proof_abort_Decap}}]
+  =
+  \left(1-\frac{2^S}{2^{q_{\sf HR}}}\right)^{q_{\sf DC}}
+  \ge
+  1-q_{\sf DC}\cdot 2^{S-q_{\sf HR}},
+  \]
+  其中 $S = |\mathbb{S}^*|$。
+  综上所述，挑战者 $\mathcal{C}$ 解决 $\kappa$-BDHE 问题的总体优势至少为
+  \begin{align*}
+    \frac{1}{2}\epsilon \cdot \Pr[\overline{\texttt{abort}}]
+    &\ge
+    \frac{1}{2}\epsilon
+    \cdot \frac{1}{2}
+    \cdot \frac{q_{\sf PR}-1}{q_{\sf PR}}
+    \cdot (1-q_{\sf DC}\cdot 2^{S-q_{\sf HR}})\\
+    &=
+    \frac{(q_{\sf PR}-1)(1-q_{\sf DC}\cdot 2^{S-q_{\sf HR}})}{4 q_{\sf PR}}
+    \epsilon.
+  \end{align*}
+  至此，定理 \ref{fniagka_security_theorem} 得证。
+\end{proof}
+
+\section{FNIAGKA 协议实例性能评估}
+在本节中，我们从多个维度对本文提出的协议实例进行了系统评估。
+首先，在~\ref{fniagka_comparison} 节中，我们将该协议与具有代表性的相关工作在功能特性与安全性质方面进行了对比分析。
+随后，在~\ref{fniagka_experiment} 节中，我们从理论分析与实验测试两个层面对协议实例的计算开销进行了评估。
+评估结果表明，所提协议在保证安全性的同时，具备良好的效率表现与实际可行性。
+
+\subsection{协议对比}\label{fniagka_comparison}
+
+\begin{table}[ht]
+\centering
+\caption{FNIAGKA 协议与相关协议性质对比表}
+\label{fniagka_table_property_comparison}
+\begin{tabular}{cccccccc}
+\toprule
+\textbf{协议} & \textbf{P1} & \textbf{P2} & \textbf{P3} & \textbf{P4} & \textbf{P5} & \textbf{P6} & \textbf{P7} \\
+\midrule
+\cite{BS03} & \checkmark & $\times$ & $\times$ & \checkmark & $\times$ & \checkmark & -- \\
+\cite{BGKL+20} & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark & \checkmark & -- \\
+\cite{BZ17} & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark & \checkmark & -- \\
+\cite{KWZ22} & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark & \checkmark & -- \\
+\cite{KRS15} & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark & \checkmark & -- \\
+
+本文协议 & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+我们选取学界具有代表性的非交互 GKA 协议~\cite{BS03,BGKL+20,BZ17,KWZ22,KRS15} 与本文所提协议进行对比分析。
+具体而言，\cite{BS03} 提出了早期基于多线性映射的经典非交互 GKA 构造；
+\cite{BZ17} 给出了基于不可区分混淆（iO）的非交互 GKA 方案；
+\cite{KRS15} 构造了支持任意数量参与方的非交互 GKA 协议；
+\cite{KWZ22} 提出了具备自适应安全性的非交互 GKA 方案；
+\cite{BGKL+20} 设计了基于椭圆曲线同源的非交互 GKA 协议。
+
+我们依据~\ref{fniagka_goals} 节提出的设计目标对上述方案进行系统评估，对比结果如表~\ref{fniagka_table_property_comparison} 所示。
+表中符号含义如下：P1 表示动态性，P2 表示高效性，P3 表示参数与公钥尺寸的灵活性，P4 表示正确性，P5 表示认证性，P6 表示密钥保密性，P7 表示前后向保密性；$\checkmark$ 表示满足该性质，$\times$ 表示不满足。
+从功能性角度看，现有代表性非交互 GKA 协议普遍不支持成员动态性，且在效率与参数、公钥尺寸灵活性方面存在一定限制。
+相比之下，本文所提协议支持高效的动态密钥更新与群组动态操作，整体结构轻量，计算与通信开销较低，并能够灵活选择系统参数与公钥规模，具有更好的扩展性与部署适应性。
+从安全性角度看，由于对比协议未考虑成员动态机制，其前后向保密性（P7）无法直接比较，表中以“--”表示。除该项外，本文协议在其他核心安全性质上与对比方案基本相当。
+需要指出的是，相较于~\cite{BZ17,KWZ22} 所采用的半静态或自适应安全模型，本文安全模型相对较弱，因此在理论安全强度上略有差异。
+然而，本文方案无需依赖复杂密码原语，在保证核心安全性的同时实现了更高效率与更强工程可实现性。
+
+\subsection{开销分析与实验评估}\label{fniagka_experiment}
+
+由于上述选取的对比协议大多依赖多线性映射或不可区分混淆（iO）等结构复杂、实现成本高昂的密码原语，其工程实现难度较大，现有实现方案亦相对受限，实际部署可行性有待进一步验证。
+相比之下，本文协议基于标准双线性映射与常规群运算构造，密码原语成熟稳定，工程实现路径清晰，具有更强的可实现性与可落地性。
+与此同时，从理论复杂度分析可以明显看出，本文协议在计算开销方面整体优于上述对比方案，尤其在在线执行阶段具有更低的时间复杂度与更稳定的扩展表现。
+基于此，本节重点围绕本文协议实例展开理论与实验两方面的效率评估。
+
+表~\ref{fniagka_table_computation} 给出了本文协议各算法的理论渐进复杂度。
+其中，$N$ 表示系统所支持的单个群组的最大规模，$\delta$ 表示 PN 的数量，$|\mathbb{L}|$ 表示当前群组成员数，$n$ 表示群组数量。
+可以看到，计算开销相对较大的算法包括 {\sf PNGen}、{\sf Negotiate} 和 {\sf UserGen}，其复杂度达到 $O(N^2)$ 或更高。
+然而，这些算法主要在系统初始化或离线阶段执行，不参与实时通信流程，因此不会对协议在线运行时的性能产生显著影响。
+相比之下，与在线执行密切相关的核心算法 {\sf Add}、{\sf Remove}、{\sf Encap} 和 {\sf Decap} 的时间复杂度均为 $O(1)$，这意味着即便群组规模持续扩大，这些关键操作的执行效率仍保持常数级，不会因规模增长而产生额外性能负担，从而体现出良好的可扩展性与实时性保障。
+对于群组级别的动态操作，{\sf Split} 与 {\sf Merge} 的复杂度为 $O(n|\mathbb{L}|)$。
+考虑到此类操作通常在群组结构发生重大调整时才触发，执行频率相对较低，因此其计算开销在实际系统运行中是可接受的。
+此外，{\sf ComputeEK} 的计算复杂度与 {\sf Agreement} 相当，仅涉及群元素乘法运算，无需执行指数运算或双线性对运算，在避免高成本密码运算的同时保持协议安全性，进一步提升了整体执行效率。
+总的来说，本协议将高复杂度运算前移至离线阶段、将在线阶段复杂度压缩至常数级，在理论复杂度与实际运行效率之间实现了良好的平衡。
+
+\begin{table}[ht]
+\centering
+\caption{FNIAGKA 协议各算法渐进计算复杂度表}
+\label{fniagka_table_computation}
+\scalebox{0.67}{\begin{tabular}{cccccccccccccc}
+\toprule
+\textbf{协议算法} & \textsf{Setup} & \textsf{PNGen} & \textsf{Negotiate} & \textsf{UserGen} & \textsf{Agree} & \textsf{Add} & \textsf{Remove} & \textsf{Split} & \textsf{Merge} & \textsf{ComputeEK} & \textsf{Encap} & \textsf{Decap} \\
+
+\textbf{复杂度} & $\mathcal{O}(1)$ & $\mathcal{O}(N^2)$ & $\mathcal{O}(\delta N^2)$ & $\mathcal{O}(N^2)$ & $\mathcal{O}(|\mathbb{L}|)$ & $\mathcal{O}(1)$ & $\mathcal{O}(1)$ & $\mathcal{O}(n|\mathbb{L}|)$ & $\mathcal{O}(n|\mathbb{L}|)$ & $\mathcal{O}(|\mathbb{L}|)$ & $\mathcal{O}(1)$ & $\mathcal{O}(1)$ \\
+
+\bottomrule
+\end{tabular}}
+\end{table}
+
+我们进一步对本文协议实例中各核心算法进行了系统性的实验评估，以验证其在真实运行环境下的性能表现。
+所有实验均在一台运行 macOS 操作系统、搭载 Apple Silicon 处理器（ARM64 架构）并配备 24~GB 内存的计算平台上完成。
+协议采用 C++ 语言实现，底层密码学运算基于 MIRACL 库构建。
+在实验设置方面，我们分别在 80 比特与 128 比特安全等级下对各算法进行多次独立运行，PN 数量固定为 3。文中报告的数据均为多次实验结果的平均值，以减小偶然误差对测量结果的影响。
+实验结果如图~\ref{fniagka_fig_computation_cost} 所示，其中 $N$ 表示系统参数，$n$ 表示群组成员数量，$L$ 表示群组数量；图~(a) 至 (l) 分别展示了各算法执行时间与 $N$、$n$ 或 $L$ 的关系。
+
+对于离线执行的算法 {\sf Setup}、{\sf PNGen}、{\sf Negotiate} 与 {\sf UserGen}，由于其计算复杂度与群组规模 $n$ 无关，因此在实验评估中我们重点分析其运行时间随系统参数 $N$ 的变化情况。
+总体而言，这些算法的执行时间与 $N$ 呈线性或二次增长趋势，符合理论复杂度分析结果。尽管 {\sf UserGen} 的计算开销相对较高，但在 128 比特安全等级且 $N=50$ 时，其执行时间约为 14~s。
+考虑到该算法仅在系统初始化或离线阶段执行，这一开销在实际部署中是完全可接受的。
+对于需要在协议在线阶段执行的核心算法，我们重点评估其与群组规模 $n$ 的关系。值得注意的是，这些算法的计算开销均不依赖于系统参数 $N$，体现出良好的参数独立性与结构稳定性。
+其中，{\sf Agreement} 算法仅涉及群元素乘法运算，不包含指数运算或双线性对运算，因此具有极高的计算效率。
+实验结果表明，其执行时间虽随群组成员数量 $n$ 线性增长，但整体仍保持在毫秒级范围内，可在极短时间内完成群组密钥推导。
+{\sf Add} 与 {\sf Remove} 算法分别用于群组成员的动态加入与移除，仅涉及少量群元素乘法运算，因此执行时间保持常数级，并可在 1~ms 内完成。
+这表明协议在成员动态变更场景下具有极高的响应效率，能够满足高动态网络环境的实时性需求。
+特别地，对于 {\sf Add} 算法中的新加入成员而言，其执行时间与 {\sf Agreement} 相当。这是因为新成员在加入时尚未知晓当前群组密钥，需要获取其他成员公钥并从头推导群组密钥。然而，该过程依然保持在毫秒级范围内，体现了协议结构设计的高效性。
+{\sf Split} 与 {\sf Merge} 算法用于支持群组的动态分裂与合并，其执行时间随群组规模及群组数量增加而递增。但即便在较大规模参数下，其运行时间仍控制在数毫秒范围内，说明协议在复杂群组重构场景下依然具备良好的执行效率。
+特别地，我们对 {\sf Merge} 算法的两种执行模式均进行了测试，扩展模式在效率上略低于标准模式，但其合并能力强于标准模式，合并后群组数量更少。
+{\sf Encap} 与 {\sf Decap} 算法的执行时间同样呈常数级，且均可在 20~ms 内完成。这意味着在完成群组密钥建立之后，后续的加解密操作不会成为系统性能瓶颈。
+总体而言，相较于现有依赖多线性映射或其他高级密码原语、实现复杂且工程可行性受限的非交互 GKA 协议，本文所提出的 FNIAGKA 协议在计算效率方面展现出显著优势。
+其在线阶段计算开销低、动态操作响应迅速、参数扩展性良好，尤其适用于无人机自组织网络等通信不稳定、拓扑频繁变化的实际应用场景，具有较强的工程部署潜力与现实应用价值。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=1.0\linewidth]{fniagka_evaluate.pdf}
+  \caption{FNIAGKA 协议各算法计算开销评估图}
+  \label{fniagka_fig_computation_cost}
+\end{figure}
+
+
+我们进一步从比特长度的角度对协议的存储开销进行了评估。
+根据实验测量结果，在 80/128 比特安全等级下，$\mathbb{G}_1$ 群元素的大小分别为 192/576~bytes，$\mathbb{G}_T$ 群元素的大小分别为 128/384~bytes。
+基于上述基础数据，我们对系统参数、用户公钥以及群组加解密密钥的存储尺寸进行了推算，结果如图~\ref{fniagka_fig_store_overhead} 所示。其中，$N$ 表示系统所支持的单个群组的最大规模。
+
+分析结果表明，用户公钥与系统参数的存储开销为 $\mathcal{O}(N^2)$。
+当 $N=100$ 时，在 80/128 比特安全等级下，其总存储尺寸分别约为 1.9/5.8~MB。对于现代移动设备或无人机平台而言，该规模处于完全可接受范围之内，不会对存储资源造成实质性压力。
+同时，对于存储资源较为受限的嵌入式设备，本协议支持通过调节系统参数规模 $\eta$ 实现存储开销的线性或二次级缩减，从而在安全性与资源占用之间实现灵活权衡，体现出较强的工程适应能力。
+相比之下，群组加解密密钥的存储开销为 $\mathcal{O}(1)$，与群组规模无关。
+在不同安全等级下，其尺寸始终维持在 0.2--1.2~KB 的量级，整体开销极小。这意味着协议在在线阶段所需维护的核心密钥信息极为轻量，不会随着群组规模扩大而增加额外存储负担，进一步增强了系统的可扩展性与实用性。
+总体而言，尽管系统初始化阶段需要存储一定规模的公共参数与用户公钥信息，但其开销可控且可调；
+而在线阶段所涉及的关键密钥数据保持常数级规模，具有良好的轻量性与部署友好性。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{store_overhead.pdf}
+  \caption{FNIAGKA 协议存储开销评估图}
+  \label{fniagka_fig_store_overhead}
+\end{figure}
+
+
+\section{FNIAGKA 协议应用讨论}
+
+\subsection{应用场景阐述}
+
+近年来，无人机（Unmanned Aerial Vehicle，UAV）技术得到了迅猛发展，并已广泛应用于灾害救援、资源勘探、包裹投递以及军事任务等诸多场景。
+在这些应用中，无人机通常通过自组织的方式构成无人机自组网（UAV ad hoc networks，UANETs），并依托无线群组通信机制开展协同作业，以共享任务相关信息，从而实现高效的任务执行。
+此外，无人机网络的部署在提升作业效能以及支撑智慧城市建设方面同样发挥着重要作用。
+
+UANETs 是一种自组织的多跳网络，具有若干显著特征。其中最突出的特征之一是高度动态性。为了充分发挥无人机的作业能力，UAV 往往被组织成动态编队以执行任务。当需要额外资源时，新的无人机可能加入编队，而空闲的无人机则可能离开以执行其他任务。
+此外，还可能发生诸如编队合并与分裂等复杂操作，从而导致频繁而剧烈的成员变化；例如，在协同导航场景中，无人机编队会动态地进行合并与分裂，以缓解拥塞并减少感知盲区 \cite{ZCCW26}。
+UANETs 的另一项关键特征是连接的不稳定性。由于无人机具有高机动性、网络拓扑变化迅速以及无线环境恶劣等因素，无人机之间的直接通信链路往往是间歇性甚至暂时不可用的。在实际部署中，无人机可能因超出通信范围、遭受严重信道衰落，或受到障碍物与干扰的影响，从而导致通信链路频繁中断。
+
+由于无线通信信道的开放性，UANETs 中传输的消息极易遭受窃听、拦截和篡改等攻击。为抵御上述威胁，在无人机之间进行信息交互之前，必须先建立安全的群组通信信道，以保障通信的机密性，即确保传输内容仅对发送方指定的合法接收者可见。
+然而，受限于 UANETs 所具有的上述特性，安全群组信道的建立并非易事。
+其中，一个核心挑战在于应对 UANETs 的高度动态性。具体而言，群组通信信道需要随着成员关系的变化而及时更新，以确保新加入的无人机无法获取历史通信内容，而已离开的无人机也无法继续访问后续通信内容。
+此外，连接不稳定性进一步加剧了安全群组信道建立与维护的难度。尤其是那些依赖于群组成员之间可靠或频繁交互的安全机制，在 UANET 环境中往往难以正常运行，或会引入难以承受的通信开销。
+因此，面向 UANETs 设计的安全群组通信方案应尽量减少甚至避免对持续或同步交互的依赖，从而在间歇性连接条件下仍能保持良好的鲁棒性。
+
+除满足机密性并应对上述挑战外，适用于 UANETs 的安全群组信道建立方案还应具备若干其他重要特性，包括参数规模可扩展性、去中心化（无可信分发者）、无密钥托管、身份认证以及对被攻陷节点的可撤销性等。
+此外，该类方案还应具备入侵容忍能力。具体而言，即便攻击者成功入侵某一无人机并在短时间内获得其控制权，其所造成的安全影响也应被限制在一个有限的时间窗口内，而历史通信与未来通信的安全性仍应得到保障。
+这一需求源于无人机通常部署于开放的户外环境，天然面临被物理捕获的风险。因此，单个无人机的物理失陷不应危及整个系统的长期安全性，这一点在 UANET 安全设计中尤为关键。
+
+\subsubsection{系统模型}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{UANETs.pdf}
+  \caption{无人机自组织网络 UANETs 系统模型图}
+  \label{fig_UANETs}
+\end{figure}
+
+图~\ref{fig_UANETs} 展示了本节所考虑的 UANETs 系统模型，该模型由以下三类实体构成：
+\begin{itemize}
+  \item \emph{可信机构 TA。}
+  TA 负责为其他实体签发证书以认证其公钥，并参与本方案的系统初始化过程。
+  
+  \item \emph{地面控制站（Ground Control Station，GCS）。}
+  GCS 作为协调实体，负责调度无人机组建通信群组、分配任务以及召回空闲无人机。
+  它决定并维护所有无人机通信群组的成员关系，同时维护包括群组标识、群组成员信息以及任务相关数据在内的公开信息，并在需要时将这些信息下发给无人机。
+  需要指出的是，GCS 无法访问无人机的秘密密钥，因此不被假设为可信实体。
+
+  \item \emph{无人机（UAVs）。}
+  无人机在 GCS 的协调下建立并更新安全群组通信信道，且彼此之间无需进行任何直接交互。
+  在群组信道建立完成后，无人机可在任意时刻动态地加入或退出群组。
+  此外，群组还可能被拆分为多个子群，或与其他群组合并形成更大的群组。
+\end{itemize}
+
+\subsection{应用方案简述}
+
+为了解决上述 UANETs 场景中安全群组信道建立的挑战，我们在本节中简要说明如何将所提 FNIAGKA 协议应用于 UANETs 场景，以在网络环境不稳定且节点动态变化的情况下，实现高效而安全的群组通信。
+本方案包含四个阶段：\emph{全局初始化}、\emph{注册}、\emph{群组建立与维护} 与 \emph{会话密钥建立}。
+各阶段的具体流程将在下文详细说明。
+
+\subsubsection{全局初始化阶段}
+在该阶段中，TA 与 GCS 共同生成系统参数，具体过程如下：
+
+\begin{enumerate}
+    \item TA 根据实际的安全性与效率需求选择安全参数 $\ell$ 以及最大群组规模 $N$，
+    并执行 $\Pi_{\rm FNIAGKA}.{\sf Setup}(\ell, N)$ 以生成并发布公共参数 $\mathsf{pp}$； 
+
+    \item TA 与 GCS 均担任 PN，执行 $\Pi_{\rm FNIAGKA}.{\sf PNGen}(\mathsf{pp})$
+    以生成并发布各自的公钥 ${\sf ppk}_t$ 与 ${\sf ppk}_{g}$； 
+
+    \item TA 运行
+    $\Pi_{\rm FNIAGKA}.{\sf Negotiate}(\mathsf{pp}, \{{\sf ppk}_t, {\sf ppk}_{g}\})$
+    以生成完整的系统参数 $\Omega$；
+    随后，TA 选择一套数字签名方案 $\Pi_{\rm Sig}$（见 \ref{definition_signature} 节定义），并将 $(\Omega, \Pi_{\rm Sig})$ 发布至一个公告板。
+\end{enumerate}
+
+\subsubsection{注册阶段}
+在该阶段中，各无人机与 GCS 向 TA 完成注册过程。
+对于 GCS，其运行 $\Pi_{\rm Sig}.{\sf KeyGen}$ 生成长期使用的签名–验证密钥对
+$({\sf gsk}, {\sf gvk})$，并将验证密钥 ${\sf gvk}$ 注册至 TA。
+对于每一架无人机 $\mathcal{U}_i$，其执行 $\Pi_{\rm FNIAGKA}.{\sf UserGen}(\mathsf{pp}, \mathcal{U}_i)$，以生成公私钥对 $({\sf upk}_i, {\sf usk}_i)$。
+随后 $\mathcal{U}_i$ 将公钥 ${\sf upk}_i$ 注册至 TA，并获得一个由 TA 签发的证书 $\sigma_i$。证书 $\sigma_i$ 中包含 ${\sf upk}_i$ 的过期时间 $t_i$。
+此外，$\mathcal{U}_i$ 还运行 $\Pi_{\rm Sig}.{\sf KeyGen}$，生成一对长期使用的签名–验证密钥对 $({\sf sk}_i, {\sf vk}_i)$。
+
+在本方案中，只有未过期的无人机公钥 ${\sf upk}_i$ 才被视为有效。
+当 ${\sf upk}_i$ 接近其过期时间时，$\mathcal{U}_i$ 重新执行 $\Pi_{\rm FNIAGKA}.{\sf UserGen}(\mathsf{pp}, \mathcal{U}_i)$，
+以生成一对新的、具有更新过期时间的认证密钥对 $({\sf upk}'_i, {\sf usk}'_i)$。
+随后，$\mathcal{U}_i$ 以新的公钥 ${\sf upk}'_i$ 替换公告板上的旧公钥 ${\sf upk}_i$。
+需要指出的是，周期性的密钥轮换在一定程度上会带来额外的计算与通信开销，但能够显著增强方案的入侵容忍性。
+具体而言，该机制可以有效防止由于无人机被物理捕获而引发的长期身份冒充攻击，而这类攻击在 UANETs 场景中被认为是一种严重的安全威胁。
+
+\subsubsection{群组建立与维护阶段}
+在该阶段中，无人机建立并持续维护群组。
+需要注意的是，GCS 作为协调节点，负责发起并决定所有群组建立及动态操作事件。
+具体而言，对于每一次群组建立或动态操作，GCS 都会向所有无人机广播一条\emph{指令消息}（instruction message），用于通知其即将执行的操作类型。
+各无人机在接收到该指令消息后，通过执行 FNIAGKA 协议中的相应算法，派生或更新群组加密密钥和/或解密密钥。
+此外，对于每一个群组（会话），其相关信息都会同时由 GCS 与群组内的无人机进行维护。
+我们将由 GCS 维护的信息称为\emph{群组信息}（group information），而将由无人机本地维护的信息称为\emph{群组状态}（group state）。
+这些信息在群组建立时被创建，并在该群组发生动态操作时相应地进行更新。
+
+\begin{itemize}
+  \item \textbf{群组建立。}
+  在无人机起飞执行任务之前，GCS 生成初始的群组信息 ${\bf I}$，并将其预加载至每一架无人机中。
+  假设系统中预期形成 $L$ 个群组，则
+  ${\bf I} = (info_1, \ldots, info_L)$，
+  其中 GCS 按如下方式为第 $i$ 个群组构造 $info_i$：
+  \begin{enumerate}
+      \item 确定参数规模 $\eta_i$、
+      群组成员集合
+      $\mathbb{L}_i = \{\mathcal{U}_{i_1}, \ldots, \mathcal{U}_{i_n}\}$，
+      以及唯一的群组标识 $gid_i$；
+
+      \item 从公告板下载参数规模 $\eta_i$ 对应的部分系统参数 $\Omega_{\eta_i}$，
+      以及部分公钥集合
+      $\{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i}$； 
+
+      \item 运行
+      $\Pi_{\rm FNIAGKA}.{\sf ComputeEK}(\Omega_{\eta_i}, \mathbb{L}_i, \eta_i,
+      \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$
+      以计算与 $\mathbb{L}_i$ 关联的群组加密密钥
+      $\widetilde{{\sf ek}}_{\mathbb{L}_i}$； 
+
+      \item 初始化计数器 $c_i = 0$，
+      并设置
+      $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i,
+      \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
+  \end{enumerate}
+
+  需要说明的是，为每个群组 $gid_i$ 维护计数器 $c_i$ 是为了保证指令消息的处理顺序一致。
+  由于网络连接的不稳定性，GCS 广播的指令消息可能以乱序方式到达无人机，这在非交互式方案中可能导致群组状态不一致甚至产生分叉。
+  因此，在每一次针对 $gid_i$ 的动态操作发生时，计数器 $c_i$ 都会递增，并被包含在对应的指令消息中。
+  当无人机接收到乱序消息时，其会暂存计数值不符合预期的消息，并仅在所有先前消息均被接收和处理后才对其进行处理。该机制能够有效解决消息乱序问题。
+  为简化表述，在下文中我们不失一般性地假设指令消息均按顺序被接收和处理。
+
+  在系统的整个生命周期内，GCS 始终维护群组信息 ${\bf I}$。当一架无人机 $\mathcal{U}_j$ 被部署后，
+  其从本地存储中读取 ${\bf I} = \{info_1, \ldots, info_L\}$，
+  其中每个 $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
+  随后，对于每个 $1 \leq i \leq L$，$\mathcal{U}_j$ 按如下方式执行：
+  \begin{enumerate}
+    \item 执行
+    $\Pi_{\rm FNIAGKA}.{\sf Expand}(\emptyset, \mathcal{U}_j,
+    \mathbb{L}_i, 0, \eta_i)$，
+    以获得参数规模 $\eta_i$ 对应的部分系统参数 $\Omega_{\eta_i}$ 以及部分公钥集合
+    $\{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i}$； 
+
+    \item 根据 $\mathcal{U}_j$ 是否属于群组 $\mathbb{L}_i$，
+    分别执行以下操作：
+    \begin{itemize}
+        \item 若 $\mathcal{U}_j \in \mathbb{L}_i$，
+        则执行算法
+        $\Pi_{\rm FNIAGKA}.{\sf Agreement}(\mathcal{U}_j, \mathbb{L}_i, \eta_i,
+        {\sf usk}_j, \Omega_{\eta_i}, \linebreak
+        \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$
+        以派生与 $\mathbb{L}_i$ 相关的群组加解密密钥对
+        $({\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$，
+        其中 ${\sf usk}_j$ 表示 $\mathcal{U}_j$ 的私钥； 
+
+        \item 否则，执行
+        $\Pi_{\rm FNIAGKA}.{\sf ComputeEK}(\Omega_{\eta_i}, \mathbb{L}_i, \eta_i,
+        \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$
+        以计算群组加密密钥 ${\sf ek}_{\mathbb{L}_i}$，
+        并设置 ${\sf dk}_{\mathbb{L}_i,j} = \perp$。
+    \end{itemize}
+
+    \item 若 ${\sf ek}_{\mathbb{L}_i} = \widetilde{{\sf ek}}_{\mathbb{L}_i}$，
+    则将
+    $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$
+    设为第 $i$ 个群组的状态，并将 $st_i$ 存储至本地；
+    否则，丢弃 $info_i$；
+  \end{enumerate}
+
+  在上述过程结束后，每一架无人机都能够派生其所属群组对应的群组解密密钥，以及系统中所有现存群组的群组加密密钥。
+  我们在本方案中规定 无人机 $\mathcal{U}_j$ 在群组 $\mathbb{L}_i$ 中的索引位置为其身份在 $\mathbb{L}_i$ 中按字典序排列的位置；为简化表述，后文中我们直接使用 $j$ 表示该索引。
+
+  \item \textbf{成员加入。}
+  一架不属于群组 $gid_i$\footnote{为便于描述，下文中我们直接使用群组标识符来指代对应的群组。}
+  的无人机 $\mathcal{U}_j$ 可以在任意时刻被 GCS 调度加入该群组。
+  设 $gid_i$ 当前对应的群组信息为
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
+  成员加入过程描述如下。
+
+  \emph{步骤 1：} GCS 执行以下操作：
+  \begin{enumerate}
+    \item 从公告板中下载 ${\sf upk}_{j\eta_i}$； 
+
+    \item 设置 $c'_i = c_i + 1$，$\mathbb{L}'_i = \mathbb{L}_i \cup \{\mathcal{U}_j\}$，
+    并基于 $\widetilde{{\sf ek}}_{\mathbb{L}_i}$ 运行 $\Pi_{\rm FNIAGKA}.{\sf Add}$ 的步骤（2），得到更新后的群组加密密钥
+    $\widetilde{{\sf ek}}_{\mathbb{L}'_i}$； 
+
+    \item 设置
+    $info'_i = (c'_i, \eta_i, gid_i, \mathbb{L}'_i,
+    \widetilde{{\sf ek}}_{\mathbb{L}'_i})$，
+    并构造一条指令消息
+    $m = (gid_i, {\tt Join}, \linebreak \mathcal{U}_j, info'_i)$； 
+
+    \item 调用
+    $\Pi_{\rm sig}.{\sf Sign}({\sf gsk}, m)$
+    对消息 $m$ 进行签名，生成签名 $\sigma$，随后将 $(m, \sigma)$ 广播至所有无人机。
+  \end{enumerate}
+
+  \emph{步骤 2：}
+  每一架无人机在从 GCS 接收到 $(m, \sigma)$（直接接收或经多跳转发）后，
+  均对其本地的群组状态 $st_i$ 进行更新。
+  设
+  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
+  其中
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
+  在接收到 $(m, \sigma)$ 后，无人机 $\mathcal{U}_k$ 首先通过运行
+  $\Pi_{\rm sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
+  对签名进行验证，随后按如下方式执行：
+
+  \begin{itemize}
+    \item 若 $\mathcal{U}_k \in \mathbb{L}'_i$，
+    则运行
+    $\Pi_{\rm FNIAGKA}.{\sf Add}(\eta_i, \Omega_{\eta_i}, \mathcal{U}_k, \mathcal{U}_j, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}, {\sf sk}_{kj}, {\sf upk}_{j\eta_i})$
+    以计算或更新群组加解密密钥对
+    $({\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$，
+    其中当 $\mathcal{U}_k \neq \mathcal{U}_j$ 时，
+    ${\sf sk}_{kj} = {\sf dk}_{\mathbb{L}_i, k}$，
+    否则 ${\sf sk}_{kj} = {\sf usk}_{j\eta_i}$。
+    若
+    ${\sf ek}_{\mathbb{L}'_i} = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
+    则更新 $st_i$ 为
+    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$；
+    否则，丢弃 $(m, \sigma)$； 
+
+    \item 否则，
+    运行 $\Pi_{\rm FNIAGKA}.{\sf Add}$ 的步骤（2），
+    由 ${\sf ek}_{\mathbb{L}_i}$ 计算得到更新后的群组加密密钥
+    ${\sf ek}_{\mathbb{L}'_i}$。
+    若
+    ${\sf ek}_{\mathbb{L}'_i} = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
+    则更新 $st_i$ 为
+    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, \perp)$；
+    否则，丢弃 $(m, \sigma)$；
+  \end{itemize}
+
+  \item \textbf{成员离开。}
+  群组 $gid_i$ 中的一架无人机 $\mathcal{U}_j$
+  可以在任意时刻被 GCS 调度离开该群组。
+  设 $gid_i$ 对应的当前群组信息为
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
+  成员离开过程描述如下。
+
+  \emph{步骤 1：} GCS 执行以下操作：
+  \begin{enumerate}
+      \item 设置 $c'_i = c_i + 1$，
+      $\mathbb{L}'_i = \mathbb{L}_i \setminus \{\mathcal{U}_j\}$，
+      并基于 $\widetilde{{\sf ek}}_{\mathbb{L}_i}$ 运行 $\Pi_{\rm FNIAGKA}.{\sf Remove}$ 的步骤（2），得到更新后的群组加密密钥
+      $\widetilde{{\sf ek}}_{\mathbb{L}'_i}$； 
+
+      \item 设置
+      $info'_i = (c'_i, \eta_i, gid_i, \mathbb{L}'_i,
+      \widetilde{{\sf ek}}_{\mathbb{L}'_i})$，
+      并构造
+      $m = (gid_i, {\tt Leave}, \mathcal{U}_j, info'_i)$； 
+
+      \item 调用
+      $\Pi_{\rm sig}.{\sf Sign}({\sf gsk}, m)$
+      对消息 $m$ 生成签名 $\sigma$，随后将 $(m, \sigma)$ 广播至所有无人机。
+  \end{enumerate}
+
+  \emph{步骤 2：}
+  在从 GCS 接收到 $(m, \sigma)$ 后，每一架无人机 $\mathcal{U}_k$ 对其本地的群组状态 $st_i$ 进行更新。
+  设
+  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
+  其中
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
+  无人机 $\mathcal{U}_k$ 首先通过运行
+  $\Pi_{\rm sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
+  对签名进行验证，随后按如下方式执行：
+
+  \begin{itemize}
+    \item 若 $\mathcal{U}_k \in \mathbb{L}'_i$，
+    则运行
+    $\Pi_{\rm FNIAGKA}.{\sf Remove}(\Omega_{\eta_i}, \mathcal{U}_k, \mathcal{U}_j, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i}, {\sf upk}_{j\eta_i})$
+    以获得更新后的群组加密密钥与解密密钥
+    $({\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$。
+    若
+    ${\sf ek}_{\mathbb{L}'_i}
+    = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
+    则更新 $st_i$ 为
+    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$；
+    否则，丢弃 $(m, \sigma)$； 
+
+    \item 否则，
+    运行 $\Pi_{\rm FNIAGKA}.{\sf Remove}$ 的步骤（2），
+    由 ${\sf ek}_{\mathbb{L}_i}$ 计算得到更新后的群组加密密钥
+    ${\sf ek}_{\mathbb{L}'_i}$。
+    若
+    ${\sf ek}_{\mathbb{L}'_i}
+    = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
+    则更新 $st_i$ 为
+    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, \perp)$；
+    否则，丢弃 $(m, \sigma)$。
+  \end{itemize}
+
+  \item \textbf{群组分裂。}
+  一个群组可能被拆分为多个规模更小的群组，从而提升资源分配的灵活性。
+  假设群组 $gid_i$ 需要被拆分为 $L$ 个群组，且与 $gid_i$ 对应的当前群组信息为
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
+  群组拆分过程描述如下。
+
+  \emph{步骤 1：} GCS 执行以下操作：
+  \begin{enumerate}
+    \item 确定 $L$ 个两两不相交的群组成员集合
+    $\mathbb{L}_{i1}, \ldots, \mathbb{L}_{iL}$，
+    使得 $\bigcup_{l=1}^L \mathbb{L}_{il} = \mathbb{L}_i$； 
+
+    \item 对于 $1 \leq l \leq L$，
+    执行 $\Pi_{\rm FNIAGKA}.{\sf Split}$ 的步骤（1），
+    由 $\widetilde{{\sf ek}}_{\mathbb{L}_i}$ 计算得到群组 $\mathbb{L}_{il}$ 对应的加密密钥
+    $\widetilde{{\sf ek}}_{\mathbb{L}_{il}}$； 
+
+    \item 对于 $1 \leq l \leq L$，
+    生成新的群组信息
+    $info_{il} = (0, \eta_i, gid_{il}, \mathbb{L}_{il}, \widetilde{{\sf ek}}_{\mathbb{L}_{il}})$，
+    其中 $gid_{il}$ 为一个新的群组标识符； 
+
+    \item 构造指令消息
+    $m = (gid_i, c_i, {\tt Split}, \{info_{il}\}_{l \in [L]})$，
+    并调用
+    $\Pi_{\rm sig}.{\sf Sig}({\sf gsk}, m)$
+    对消息 $m$ 生成签名 $\sigma$； 
+
+    \item 将 $(m, \sigma)$ 广播至所有无人机。
+  \end{enumerate}
+
+  \emph{步骤 2：}
+  每一架无人机 $\mathcal{U}_j$ 接收到 $(m, \sigma)$ 后，运行
+  $\Pi_{\rm sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
+  对签名进行验证，并读取其本地维护的群组状态
+  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$，
+  其中
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
+  随后，其按如下方式执行：
+
+  \begin{itemize}
+    \item 若 $\mathcal{U}_j \in \mathbb{L}_i$，设拆分后 $\mathcal{U}_j$ 所属的群组为 $\mathbb{L}_{ik}$，
+    则执行以下操作：
+    \begin{enumerate}
+      \item 执行协议算法
+      $\Pi_{\rm FNIAGKA}.{\sf Split}(\Omega_{\eta_i}, \mathcal{U}_j,
+      {\sf usk}_j, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j},
+      \mathbb{L}_i, k, \{\mathbb{L}_{il}\}_{l \in [L]})$
+      以得到
+      $({\sf ek}_{\mathbb{L}_{ik}}, {\sf dk}_{\mathbb{L}_{ik},j})$； 
+
+      \item 若
+      ${\sf ek}_{\mathbb{L}_{ik}} = \widetilde{{\sf ek}}_{\mathbb{L}_{ik}}$，
+      则设置
+      $st_{ik} = (info_{ik}, {\sf ek}_{\mathbb{L}_{ik}}, {\sf dk}_{\mathbb{L}_{ik},j})$，
+      并对所有 $1 \leq l \leq L,\, l \neq k$，
+      设置
+      $st_{il} = (info_{il}, {\sf ek}_{\mathbb{L}_{il}}, \perp)$；
+      否则，终止处理并丢弃 $(m, \sigma)$； 
+
+      \item 丢弃旧的群组状态 $st_i$。
+    \end{enumerate}
+
+    \item 否则，按如下方式执行：
+    \begin{enumerate}
+        \item 对于 $1 \leq l \leq L$，
+        执行 $\Pi_{\rm FNIAGKA}.{\sf Split}$ 的步骤（1），
+        由 ${\sf ek}_{\mathbb{L}_i}$ 计算得到 ${\sf ek}_{\mathbb{L}_{il}}$。
+        若对所有 $1 \leq l \leq L$ 均有
+        ${\sf ek}_{\mathbb{L}_{il}}
+        = \widetilde{{\sf ek}}_{\mathbb{L}_{il}}$，
+        则令
+        $st_{il} = (info_{il}, {\sf ek}_{\mathbb{L}_{il}}, \perp)$；
+        否则，终止处理并丢弃 $(m, \sigma)$； 
+
+        \item 丢弃旧的群组状态 $st_i$。
+    \end{enumerate}
+  \end{itemize}
+
+  \item \textbf{群组合并。}
+  多个群组可以被合并为规模更大的群组，从而提升通信效率。
+  假设由标识符 $gid_1, \ldots, gid_L$ 标识的 $L$ 个群组需要被合并。
+  对于每个群组 $gid_l$，其对应的群组信息为
+  $info_l = (c_l, \eta_l, gid_l, \mathbb{L}_l, \widetilde{{\sf ek}}_{\mathbb{L}_l})$。
+  群组合并过程描述如下。
+
+  \emph{步骤 1：} GCS 执行以下操作：
+  \begin{enumerate}
+    \item 令 $\eta_m = \max\{\eta_1, \ldots, \eta_L\}$，
+    并从公共公告板下载 $\Omega_{\eta_m}$，以及公钥集合
+    $\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}_l}\}_{l \in [L]}$； 
+
+    \item 运行 $\Pi_{\rm FNIAGKA}.{\sf Merge}$ 的步骤（1--2）与步骤（4），
+    得到 $(\{\mathbb{L}'_l\}_{l \in [M]}, \mathbb{PK}'_{l \in [M]})$，
+    其中 $\{\mathbb{L}'_l\}_{l \in [M]}$ 表示合并后的群组，
+    且
+    $\mathbb{PK}'_{l \in [M]} =
+    (\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}'_l}\}_{l \in [M]}, \linebreak
+    \{\widetilde{{\sf ek}}_{\mathbb{L}'_l}\}_{l \in [M]})$； 
+
+    \item 对 $1 \leq l \leq M$，
+    为 $\mathbb{L}'_l$ 生成新的群组信息
+    $info'_l =
+    (0, \eta_m, gid'_l, \mathbb{L}'_l,
+    \widetilde{{\sf ek}}_{\mathbb{L}'_l})$，
+    其中 $gid'_l$ 为新的群组标识符； 
+
+    \item 构造
+    $m =
+    (\{(gid_l, c_l)\}_{l \in [L]},
+    \texttt{Merge},
+    \{info'_l\}_{l \in [M]})$，
+    并调用
+    $\Pi_{\rm sig}.{\sf Sign}({\sf gsk}, m)$
+    对消息 $m$ 生成签名 $\sigma$； 
+
+    \item 将 $(m, \sigma)$ 广播至所有无人机。
+  \end{enumerate}
+
+  \emph{步骤 2：}
+  每一架无人机 $\mathcal{U}_j$ 在接收到 $(m, \sigma)$ 后运行
+  $\Pi_{\rm sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
+  对签名进行验证，并读取其本地维护的群组状态
+  $st_l = (info_l, {\sf ek}_{\mathbb{L}_l}, {\sf dk}_{\mathbb{L}_l,j})$
+  （$1 \leq l \leq L$），
+  其中
+  $info_l = (c_l, \eta_l, gid_l, \mathbb{L}_l, {\sf ek}_{\mathbb{L}_l})$。
+  随后，其按如下方式执行：
+
+  \begin{enumerate}
+    \item 对于 $1 \leq l \leq L$，若 $\eta_l < \eta_m$，
+    则执行
+    $\Pi_{\rm FNIAGKA}.{\sf Expand}
+    (\Omega_{\eta_l}, \mathcal{U}_j, \mathbb{L}_l,
+    \eta_l, \eta_m - \eta_l)$，
+    以获得
+    $(\Omega_{\eta_m}, \{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}_l})$； 
+
+    \item 根据以下情况分别处理：
+    \begin{itemize}
+      \item 若存在 $k \in [L]$
+      使得 $\mathcal{U}_j \in \mathbb{L}_k$，
+      则执行协议算法
+      $\Pi_{\rm FNIAGKA}.{\sf Merge}
+      (\Omega_{\eta_m},\linebreak \mathcal{U}_j, 
+      {\sf usk}_j, \{\mathbb{L}_l\}_{l \in [L]},
+      \mathbb{PK}_{l \in [L]},
+      {\sf dk}_{\mathbb{L}_k,j})$，
+      有
+      $\mathbb{PK}_{l \in [L]} =
+      (\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}_l}\}_{l \in [L]}, \linebreak
+      \{{\sf ek}_{\mathbb{L}_l}\}_{l \in [L]})$，
+      以获得
+      $(\{\mathbb{L}'_l\}_{l \in [M]},
+        n,
+        {\sf dk}_{\mathbb{L}'_n,j},
+        \mathbb{PK}'_{l \in [M]})$； 
+
+      \item 否则，
+      运行 $\Pi_{\rm FNIAGKA}.{\sf Merge}$ 的步骤（1--2）与步骤（4），
+      得到
+      $(\{\mathbb{L}'_l\}_{l \in [M]}, \linebreak
+        \mathbb{PK}'_{l \in [M]})$，
+      并令 $n = \perp$；
+    \end{itemize}
+
+    \item 对于 $1 \leq l \leq M$，
+    若 $\widetilde{{\sf ek}}_{\mathbb{L}'_l} \neq {\sf ek}_{\mathbb{L}'_l}$，
+    则终止处理并丢弃 $(m, \sigma)$；
+    否则，若 $l = n$，
+    则设置
+    $st'_l = (info'_l, {\sf ek}_{\mathbb{L}'_l},
+              {\sf dk}_{\mathbb{L}'_l,j})$；
+    否则，设置
+    $st'_l = (info'_l, {\sf ek}_{\mathbb{L}'_l}, \perp)$； 
+
+    \item 丢弃旧的群组状态 $st_1, \ldots, st_L$。
+  \end{enumerate}
+
+  \item \textbf{群组规模调整。}
+  本方案通过调整参数规模 $\eta$ 来支持群组规模的灵活扩展。假设需要对群组 $gid_i$ 进行参数规模调整，
+  其对应的群组信息为
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$，
+  且参数规模需由 $\eta_i$ 调整为 $\eta'_i$。群组规模调整过程描述如下。
+
+  \emph{步骤 1：} GCS 执行以下操作：
+  \begin{enumerate}
+    \item 从公告板中下载
+    $(\Omega_{\eta'_i},
+    \{{\sf upk}_{l\eta'_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$； 
+
+    \item 设置 $c'_i = c_i + 1$，
+    并将 $info_i$ 更新为
+    $info'_i = (c'_i, \eta'_i, gid_i, \mathbb{L}_i,
+    \widetilde{{\sf ek}}_{\mathbb{L}_i})$； 
+
+    \item 构造指令消息
+    $m = (gid_i, \texttt{Scale}, \eta'_i, info'_i)$，
+    并调用
+    $\Pi_{\rm sig}.{\sf Sig}({\sf gsk}, m)$
+    对消息 $m$ 生成签名 $\sigma$； 
+
+    \item 将 $(m, \sigma)$ 广播至所有无人机。
+  \end{enumerate}
+
+  \emph{步骤 2：}
+  每一架无人机 $\mathcal{U}_k$ 在接收到 $(m, \sigma)$ 后对其本地的状态 $st_i$ 进行更新。
+  设
+  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
+  其中
+  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
+  无人机 $\mathcal{U}_k$ 首先运行
+  $\Pi_{\rm sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
+  对签名进行验证。
+  随后，若 $\eta'_i > \eta_i$，
+  则执行
+  $\Pi_{\rm FNIAGKA}.{\sf Expand}
+  (\Omega_{\eta_i}, \mathcal{U}_k, \mathbb{L}_i,
+  \eta_i, \eta'_i - \eta_i)$，
+  以获得
+  $(\Omega_{\eta'_i},
+  \{{\sf upk}_{l\eta'_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$。
+  最后，
+  $\mathcal{U}_k$ 将本地状态更新为
+  $st_i = (info'_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$。
+\end{itemize}
+
+\subsubsection{会话密钥建立阶段}
+在本方案中，一旦群组以非交互方式完成建立，发送方即可利用非对称群组密钥向选定的群组成员共享一个对称会话密钥。
+注意，只要掌握对应的群组信息，任何实体均可作为发送方，而不要求其必须是群组成员。
+假设某发送方希望在群组 $gid_i$ 中，与一组群组成员子集 $\mathbb{R}_i \subseteq \mathbb{L}_i$ 共享一个会话密钥，
+且该群组对应的群组信息为
+$info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
+发送方执行以下操作：
+\begin{enumerate}
+  \item 执行
+  $\Pi_{\rm FNIAGKA}.{\sf Encap}
+  (\Omega_{\eta_i}, \widetilde{{\sf ek}}_{\mathbb{L}_i},
+   \mathbb{L}_i, \mathbb{R}_i)$
+  以获得 $(K, ct)$，
+  其中 $K$ 表示对称会话密钥，$ct$ 为其封装； 
+
+  \item 构造消息
+  $m = (gid_i, c_i, \mathbb{R}_i, ct)$，
+  并调用
+  $\Pi_{\rm sig}.{\sf Sig}({\sf sk}, m)$
+  对消息 $m$ 生成签名 $\sigma$； 
+
+  \item 将 $(m, \sigma)$ 广播至所有无人机；
+\end{enumerate}
+
+每一架无人机 $\mathcal{U}_k$ 在接收到 $(m, \sigma)$ 后，
+首先运行
+$\Pi_{\rm sig}.{\sf Verify}({\sf vk}, m, \sigma)$
+对签名进行验证。
+随后，其读取本地与 $gid_i$ 对应的群组状态
+$st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
+其中
+$info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i,
+{\sf ek}_{\mathbb{L}_i})$。
+若 $\mathcal{U}_k \in \mathbb{R}_i$，
+则其执行
+$\Pi_{\rm FNIAGKA}.{\sf Decap}
+(\Omega_{\eta_i}, {\sf dk}_{\mathbb{L}_i,k},
+ \mathbb{L}_i, \linebreak \mathbb{R}_i, ct)$
+对封装 $ct$ 进行解封装并派生出 $K$。
+若 $K \neq \perp$，则 $\mathcal{U}_k$ 接受 $K$，并将其作为对称密钥用于 $\mathbb{R}_i$ 内的安全通信。
+
+需要注意的是，允许任意实体作为发送方这一特性使得群组通信模式具有更高的灵活性。
+一方面，群组内成员可以利用上述过程建立共享会话密钥，以支持后续的高效通信；
+另一方面，尽管 GCS 并非群组成员，其同样可以作为发送方，向群组内无人机安全分发与任务相关的信息。
+此外，签名机制的引入保证了发送方的真实性，并有效防止未经认证的实体向无人机分发会话密钥。
+
+\subsubsection{公钥轮换}
+为增强方案的入侵容忍性，我们引入了一种公钥轮换机制。假设无人机 $\mathcal{U}_j$ 的公钥 ${\sf upk}_j$ 即将到期，
+且 $\mathcal{U}_j$ 当前属于群组 $gid_1, \ldots, gid_L$。公钥轮换过程如下。
+
+\emph{步骤 1：}
+对于 $\mathcal{U}_j$ 所属的每一个群组 $gid_i$，GCS 发起一次 \emph{成员离开} 流程，
+将 $\mathcal{U}_j$ 从群组 $gid_i$ 中移除。随后，$\mathcal{U}_j$ 被召回至 GCS。
+该步骤是必要的；否则，现有的群组加密密钥与解密密钥中可能仍然蕴含已过期的公钥 ${\sf upk}_j$，从而危及系统的整体安全性。
+
+\emph{步骤 2：}
+$\mathcal{U}_j$ 执行
+$\Pi_{\rm FNIAGKA}.{\sf UserGen}({\sf pp}, \mathcal{U}_j)$，
+生成一对新的密钥对 $({\sf upk}'_j, {\sf usk}'_j)$，并将其注册至 TA。
+随后，$\mathcal{U}_j$ 在公共公告板上 用新的公钥 ${\sf upk}'_j$ 替换原有的 ${\sf upk}_j$。
+新生成的密钥对将绑定一个更新后的过期时间，此后 $\mathcal{U}_j$ 可再次被调度参与 \textbf{群组建立与维护}。
+此外，该机制要求 GCS 跟踪无人机公钥的过期时间，并在适当的时机触发公钥轮换过程。
+这一过程给 GCS 带来的额外开销是可接受的，因为其主要涉及指令消息的分发，而无需执行大量的密码学计算。
+
+\subsubsection{应用方案安全性简述}
+我们已在第~\ref{fniagka_security} 节中对所提出的 FNIAGKA 协议实例进行了形式化安全性分析，证明了该协议能够有效抵御常见攻击，并满足密钥保密性、认证性等安全要求。
+尤其是在 UANET 场景中，我们进一步引入公钥轮换机制以增强系统的入侵容忍性。鉴于无人机设备长期暴露于开放环境，极易遭受物理劫持并导致随机数或私钥泄露，该机制能够显著缩短攻击者的可利用时间窗口，从而在一定程度上缓解非交互式协议的固有安全风险。
+此外，所提出的协议与 UANET 的高度动态特性高度契合，能够在群组频繁变化的条件下保障数据传输与任务分发过程中的安全通信，有效防止通信内容泄露。因此，该协议能够为 UANET 中的信息交换提供可靠的安全保障。
+
+\section{本章小结}
+本章面向连接不稳定且具有高度动态特征的网络环境，提出了一种灵活的非交互式非对称群组密钥协商协议 FNIAGKA。
+该协议使群组成员无需直接交互即可协商得到一致的群组密钥，并支持成员加入与退出、群组分裂与合并以及群组规模扩展等多种动态操作。
+本章对 FNIAGKA 协议进行了形式化定义与安全性分析，并给出了一个具体的协议实例。
+通过将该实例的安全性规约至 $\kappa$-BDHE 假设，证明其满足密钥保密性等关键安全性质。
+理论分析与实验评估结果表明，该协议在计算与存储开销方面均具有较高效率，适用于无人机自组织网络等场景下的安全数据通信。
+
+
+\chapter{公钥可更新的灵活非交互非对称群组密钥协商 PKUFNIAGKA}
+
+\section{引言}
+FNIAGKA 使群组成员能够在无需直接交互的情况下协商得到一致的群组密钥。
+然而，该协议并不具备前向安全性：一旦某成员的长期私钥被泄露，攻击者即可利用该私钥恢复其过去参与协商得到的群组密钥。
+事实上，前向安全性是多数非交互式 GKA 协议难以实现的重要安全属性。这主要源于非交互协议在密钥协商过程中仅依赖长期公私钥信息，而未引入临时随机数或其他动态因素，从而无法在长期密钥泄露后有效隔离历史会话的安全性。
+然而，在实际部署环境中，用户私钥被腐败是一种现实且常见的攻击场景，因此前向安全性对于协议的实际应用具有至关重要的意义。
+针对上述问题，本文提出了一种公钥可更新的灵活非交互非对称群组密钥协商协议 PKUFNIAGKA。
+该协议在 FNIAGKA 的基础上引入了公钥更新机制，使群组成员能够高效地进行公钥更新。若攻击者在某一时刻腐败用户并获得其私钥，则在最近一次公钥更新之前所建立的群组会话仍然保持安全，攻击者无法恢复相应的群组解密密钥，从而实现对历史会话的安全隔离。
+同时，PKUFNIAGKA 仍然保持了高度动态性以及参数与公钥尺寸可灵活调节等优良特性，适用于成员结构高度动态的群组应用场景。
+本章首先介绍 PKUFNIAGKA 协议的设计目标、形式化定义与安全模型，随后给出协议的实例化构造及其形式化安全性分析，最后对协议的效率进行对比与评估。
+
+\section{PKUFNIAGKA 协议设计目标}\label{pkufniagka_goals}
+
+本节将阐述 PKUFNIAGKA 协议的设计目标。
+在功能性方面，协议需支持群组的高度动态性、公钥可更新、以及灵活可配置的系统参数与用户公钥尺寸等功能。
+在安全性方面，协议应满足认证性、密钥保密性、前向安全性等安全要求。
+下文将分别从功能目标与安全目标两个方面对 PKUFNIAGKA 协议的设计目标进行详细说明。
+
+\subsection{功能目标}
+
+\begin{itemize}
+  \item \emph{公钥可更新（Updatable Public Key）}：协议应支持群组成员进行公钥更新，并保证攻击者无法仅依据当前公钥信息推导出历史公钥，从而避免因密钥演化机制不安全而导致的历史会话泄露风险。
+  \item \emph{非交互性（Non-Interactive）}：协议无需参与方之间的在线交互即可完成群组密钥协商，从而显著降低对网络稳定性与消息可达性的依赖。
+  \item \emph{高效性（Efficiency）}：协议应基于高效且成熟的密码工具进行构造，避免依赖计算代价高昂或难以实例化的复杂密码原语，以保证实际部署中的计算与通信效率。
+  \item \emph{动态性（Dynamicity）}：协议需支持群组成员的动态加入与退出，以及群组层面的分裂与合并等动态操作，以适应群组结构频繁变化的应用场景。
+  \item \emph{灵活的参数与公钥尺寸（Flexible Parameter and Public Key Size）}：协议应允许参与方按需获取系统参数与用户公钥的全部或部分内容，以适配不同规模的群组。在群组规模较小时，参与方无需下载完整参数与公钥，从而降低通信与存储开销；当群组规模扩展时，仅需获取相应的增量信息即可。
+\end{itemize}
+
+\subsection{安全目标}
+
+\begin{itemize}
+  \item \emph{前向安全性（Forward Security）}：协议应保证即便某一时刻参与方的长期私钥被泄露，攻击者亦无法利用该私钥恢复其在最近一次公钥更新之前参与协商所得的群组密钥。
+  \item \emph{正确性（Correctness）}：协议应确保同一群组会话实例中的所有合法参与方在协议执行结束后能够推导出一致的群组密钥。
+  \item \emph{认证性（Authenticity）}：协议应保证密钥协商过程中参与方公钥的真实性，从而防止伪冒或冒充攻击。
+  \item \emph{密钥保密性（Key Confidentiality）}：协议应确保群组外部实体无法仅凭公开的系统参数与用户公钥推导出群组密钥，且仅有预期的群组成员能够获得该密钥。
+  \item \emph{前后向保密性（Forward and Backward Secrecy）}：在群组成员动态加入或退出的过程中，协议应及时更新群组密钥，以防止未授权实体获取不应知晓的密钥信息。例如，新加入的成员无法推导出历史群组密钥。
+\end{itemize}
+
+\section{PKUFNIAGKA 协议定义与模型}
+
+PKUFNIAGKA 协议的执行涉及以下四类实体：密钥维护者（Key Maintainer，KM）、参数协商者 PN 以及用户。
+KM 负责生成基础公共参数、维护完整系统参数、管理用户注册公钥，并在系统运行过程中发起公钥更新。
+KM 在职责上类似于注册基加密方案中的密钥馆长（Key Curator，KC）\cite{GKMR23}，其无需作为可信实体，不掌握任何与用户相关的秘密信息，我们假设其按照协议诚实运行且不会被敌手控制。
+PNs 负责在基础公共参数的基础上协商生成完整的系统参数。任何愿意参与参数协商过程的实体均可成为 PN。PNs 不要求完全可信，即其可能被攻击者攻破或腐化；但我们假设攻击者无法同时控制所有 PNs。当 PN 的数量足够大时，该假设在实际部署环境中是合理的。
+一组用户可通过执行 PKUFNIAGKA 协议协商生成一个公共的群组加密密钥，以及每个用户独有的群组解密密钥，从而建立安全的群组通信信道。
+当需要进行用户公钥更新时（例如距离上次更新超过预设时间间隔），KM 向用户广播更新通知，用户在接收到该通知后更新自己的公私钥对，并将新的公钥注册至 KM。
+
+\subsection{定义与符号}
+可伸缩认证非对称群组密钥协商协议 SAAGKA 定义为
+$\Pi_{\rm SAAGKA} = ($
+{\sf Setup}, {\sf KeyGen}, {\sf OTKeyGen}, {\sf Msg}, {\sf Agree}, {\sf Encrypt}, {\sf Decrypt}
+$)$，其中各算法描述如下：
+\begin{itemize}
+  \item ${\sf Setup}(1^\ell, L) \to \Omega$：该算法由 TA 执行。输入安全参数 $1^\ell$ 与系统所支持的最大群组规模 $L$，输出系统参数 $\Omega$。
+  
+  \item ${\sf KeyGen}(1^{\ell}) \to (ipk, isk)$：该算法由用户执行。输入安全参数 $1^\ell$，输出用户的长期身份公私钥对 $(ipk, isk)$。
+  
+  \item ${\sf OTKeyGen}(1^{\ell},isk) \to ({\bf pk}, {\bf sk})$：该算法由用户执行。
+  输入安全参数 $1^\ell$ 与用户的长期身份私钥 $isk$，输出用户的一对一次性临时公私钥对 $({\bf pk}, {\bf sk})$。
+
+  \item ${\sf Msg}(sid, {\bf pk}, {\bf sk}, i) \to (msg_i, z_{ii})$：
+  在本方案中，每个群组会话中的每个用户均被分配一个唯一的索引值，用于标识其在该会话中的位置。
+  我们将该索引值称为 \emph{槽位值（slot value）}。
+  若群组会话中存在槽位值为 $i$ 的用户，则称槽 $i$ 为 \emph{已占用}；否则称其为 \emph{空闲}。
+  每个群组会话还对应一个唯一的会话标识符 $sid$。
+  会话标识符 $sid$ 与槽位值 $i$ 不由协议本身生成，而是通过带外方式分配，例如由系统协调者或会话发起者预先确定。
+
+  该算法由群组会话中槽位值为 $i$ 的用户执行，
+  其输入包括群组会话标识符 $sid$、用户的一次性临时公私钥对 $(\mathbf{pk}, \mathbf{sk})$ 以及槽位值 $i$，
+  输出密钥协商消息 $msg_i$ 以及一个秘密值 $z_{ii}$。
+  该秘密值将在后续用于该用户计算其群组解密密钥。
+  
+  \item ${\sf Agree}(sid, \{msg_i\}_{1\leq i\leq \eta}, z_{kk}) \to ({\bf ek}, {\bf dk}_k)/\perp$：
+  该算法由群组会话中槽位值为 $k$ 的用户执行。
+  输入会话标识符 $sid$，一组密钥协商消息 $\{msg_i\}_{1\leq i\leq \eta}$，以及一个秘密值 $z_{kk}$，
+  若该算法顺利完成，则输出群组加密密钥 ${\bf ek}$ 以及该用户的解密密钥 ${\bf dk}_k$；否则输出 $\perp$ 表示协议执行失败。
+
+  \item ${\sf Encrypt}(m, \{{\bf ek}_i\}_{1\leq i\leq \delta}) \to {\bf c}$：
+  该算法由消息发送者执行。
+  输入明文 $m$ 以及一组群组加密密钥 $\{{\bf ek}_i\}_{1\leq i\leq \delta}$，
+  输出密文 ${\bf c}$。
+
+  \item ${\sf Decrypt}({\bf c}, {\bf dk}_k) \to m/\perp$：
+  该算法由一个群组成员执行。
+  输入密文 ${\bf c}$ 以及该用户的解密密钥 ${\bf dk}_k$，
+  若该算法顺利完成，则输出解密后得到的明文 $m$；否则输出 $\perp$ 表示解密失败。
+\end{itemize}
+
+需要注意的是，尽管 SAAGKA 协议并未像 FNIAGKA 协议那样显式定义 {\sf Add} 等成员动态操作算法（见第~\ref{fniagka_definition} 节），但该协议在设计上已隐式支持成员的动态加入。
+具体而言，{\sf Msg} 算法生成的密钥协商消息既可用于新群组会话初始化时的密钥贡献，也可作为新成员加入已有群组会话时所需广播的加入消息；
+相应地，{\sf Agree} 算法中的计算过程既可用于在会话初始化阶段推导群组密钥，也可用于在新成员加入后对群组密钥进行更新。
+因此，SAAGKA 协议无需额外的显式成员加入机制，即可实现对群组动态变化的支持，从而保证了协议的动态性。
+
+\subsection{安全模型}
+本节给出 SAAGKA 协议的安全模型，用以形式化刻画第~\ref{saagka_security_goals} 节中提出的各项安全目标。
+由于 SAAGKA 协议的执行结果是建立一个非对称安全信道，而非生成一个由所有参与方共享的对称会话密钥，因此，传统的密钥不可区分性并非该协议所需刻画的核心安全属性。
+相应地，我们采用选择明文攻击下的密文不可区分性（Indistinguishability under Chosen Plaintext Attack，IND-CPA）范式来定义和分析协议的安全性。
+
+\subsubsection{安全定义和符号}
+\begin{definition}[群组会话和群组会话实例]
+  群组会话（Group Session）是指一组用户（例如 $\mathcal{U}_1,\ldots,\mathcal{U}_n$）之间完整执行一次协议的过程，在该过程中，所有群组成员就一个公共的加密密钥达成一致，并各自派生出私有且一致的解密密钥。
+  不同的群组会话通过一个会话标识符 $sid$ 加以区分。
+  群组会话实例（Group Session Instance）指某个用户针对某一特定群组会话所进行的本地协议执行，简称为会话实例或实例。
+  我们用 $\Pi_{\mathcal{U}_i}^{s}$ 表示用户 $\mathcal{U}_i$ 的第 $s$ 个会话实例。
+  每个实例 $\Pi_{\mathcal{U}_i}^{s}$ 都关联一组局部变量；在实例初始化时（除非另有说明），这些变量均设为空（{\tt null}）。相关变量定义如下：
+
+  \begin{itemize}
+    \item $\Pi_{\mathcal{U}_i}^{s}.sid$：与实例 $\Pi_{\mathcal{U}_i}^{s}$ 对应的群组会话标识符。
+    \item $\Pi_{\mathcal{U}_i}^{s}.partner$：参与群组会话 $\Pi_{\mathcal{U}_i}^{s}.sid$ 的所有用户的身份集合。
+    由于 SAAGKA 协议提供身份隐私保护，用户不以真实身份参与群组会话，因此在本方案中，该变量具体表示参与该群组会话的所有用户的一次性假名集合。
+    \item $\Pi_{\mathcal{U}_i}^{s}.{\bf sk}$：用户 $\mathcal{U}_i$ 在该实例中使用的一次性签名密钥。
+    \item $\Pi_{\mathcal{U}_i}^{s}.{\bf pk}$：用户 $\mathcal{U}_i$ 在该实例中使用的一次性验证密钥。
+    \item $\Pi_{\mathcal{U}_i}^{s}.{\bf ek}$：用户 $\mathcal{U}_i$ 在该实例中持有的群组加密密钥。
+    \item $\Pi_{\mathcal{U}_i}^{s}.{\bf dk}$：用户 $\mathcal{U}_i$ 在该实例中持有的群组解密密钥。
+    \item $\Pi_{\mathcal{U}_i}^{s}.ms$：实例 $\Pi_{\mathcal{U}_i}^{s}$ 执行过程中发送与接收的所有消息。
+    \item $\Pi_{\mathcal{U}_i}^{s}.state$：实例 $\Pi_{\mathcal{U}_i}^{s}$ 的当前状态；若该实例的协议执行成功终止，则其取值为 {\tt accepted}。
+  \end{itemize}
+
+\end{definition}
+
+\subsubsection{安全模型}\label{saagka_security_model}
+下面给出 SAAGKA 的安全模型。SAAGKA 方案的形式化安全性通过如下在挑战者 $\mathcal{C}$ 与敌手 $\mathcal{A}$ 之间进行的安全游戏来刻画。
+该游戏分为三个阶段依次进行。
+
+\smallskip\noindent
+\emph{初始化（Initialization）阶段。}
+在该阶段，挑战者 $\mathcal{C}$ 计算生成系统参数 $\Omega$，并将 $\Omega$ 发送给敌手 $\mathcal{A}$。
+
+\smallskip\noindent
+\emph{询问（Query）阶段。}
+在该阶段中，敌手 $\mathcal{A}$ 可以调用如下询问来与挑战者 $\mathcal{C}$ 交互：
+\begin{itemize}
+  \item ${\sf Send}(\Pi_{\mathcal{U}_i}^s, \Delta)$：
+  该询问将消息 $\Delta$ 发送至实例 $\Pi_{\mathcal{U}_i}^s$ 作为其输入，驱动该实例执行相应算法并更新其本地状态，并返回实例 $\Pi_{\mathcal{U}_i}^s$ 生成的响应消息（该响应可能为 {\tt null}）。
+  我们特别指定如下情形：当 $\Delta = (sid, PID, \mathbb{P}, j)$ 时，该询问令用户 $\mathcal{U}_i$ 以假名 $PID$ 参与会话 $sid$，并占据第 $j$ 个槽位；
+  同时初始化一个新的会话实例 $\Pi_{\mathcal{U}_i}^s$，并设置
+  $\Pi_{\mathcal{U}_i}^s.sid = sid$、
+  $\Pi_{\mathcal{U}_i}^s.partner = \mathbb{P}$。
+
+  \item ${\sf Corrupt}(\mathcal{U}_i)$：
+  该询问返回用户 $\mathcal{U}_i$ 的长期私钥 $isk_i$。
+
+  \item ${\sf CorOTKey}({\bf pk})$：
+  该询问返回一次性公钥 ${\bf pk}$ 对应的一次性私钥 ${\bf sk}$。
+
+  \item ${\sf RevDK}(\Pi_{\mathcal{U}_i}^s)$：
+  该询问返回会话实例 $\Pi_{\mathcal{U}_i}^s$ 持有的群组解密密钥 $\Pi_{\mathcal{U}_i}^s.{\bf dk}$。
+
+  \item ${\sf Test}(\{\Pi_{\mathcal{U}_i^*}^{s_i^*}\}_{1\leq i\leq \delta^*}, m_0, m_1)$：
+  该询问至多只能被调用一次。
+  输入 $\delta^*$ 个 \emph{新鲜} 实例（见定义~\ref{saagka_security_model_freshness}）
+  $\{\Pi_{\mathcal{U}_i^*}^{s_i^*}\}_{1\leq i\leq \delta^*}$ 以及两条消息 $m_0, m_1$，
+  该询问随机选择一个比特 $b \in \{0,1\}$，并运行加密算法 ${\sf Encrypt}(\{{\bf ek}_i^*\}_{1\leq i\leq \delta^*}, m_b)$ 得到挑战密文 ${\bf c}^*$，
+  其中 ${\bf ek}_i^* = \Pi_{\mathcal{U}_i^*}^{s_i^*}.{\bf ek}$ 对于 $1\leq i\leq \delta^*$。
+  最终，该询问返回 ${\bf c}^*$。
+\end{itemize}
+
+\smallskip\noindent
+\emph{响应（Response）阶段。}
+在该阶段中，敌手 $\mathcal{A}$ 输出一个比特 $b'\in\{0,1\}$。
+
+敌手 $\mathcal{A}$ 在该安全游戏中的优势定义为
+\[
+\Adv_{\mathcal{A}}^{\rm SAAGKA} = \left | \Pr[b=b'] - \frac{1}{2} \right |.
+\]
+
+\begin{definition}[新鲜性 Freshness]\label{saagka_security_model_freshness}
+  当且仅当会话实例 $\Pi_{\mathcal{U}_i}^{s_i}$ 满足以下条件时，称其为新鲜的：
+  \begin{itemize}
+    \item $\Pi_{\mathcal{U}_i}^{s_i}.state = {\tt accept}$。
+
+    \item 敌手 $\mathcal{A}$ 未对 $\Pi_{\mathcal{U}_i}^{s_i}$ 发起 ${\sf RevDK}(\Pi_{\mathcal{U}_i}^{s_i})$ 询问，
+    也未对任何与 $\Pi_{\mathcal{U}_i}^{s_i}$ 互为伙伴的实例 $\Pi_{\mathcal{U}_j}^{s_j}$ 发起
+    ${\sf RevDK}(\Pi_{\mathcal{U}_j}^{s_j})$ 询问。
+    当且仅当满足以下条件时，称实例 $\Pi_{\mathcal{U}_j}^{s_j}$ 是 $\Pi_{\mathcal{U}_i}^{s_i}$ 的伙伴实例：
+    （1）$\Pi_{\mathcal{U}_i}^{s_i}.state = \Pi_{\mathcal{U}_j}^{s_j}.state = {\tt accept}$；
+    （2）$\Pi_{\mathcal{U}_i}^{s_i}.partner = \Pi_{\mathcal{U}_j}^{s_j}.partner$；
+    （3）$\Pi_{\mathcal{U}_i}^{s_i}.sid = \Pi_{\mathcal{U}_j}^{s_j}.sid$。
+
+    \item 对于任意 $PID \in \Pi_{\mathcal{U}_i}^{s_i}.partner$，
+    在 $\Pi_{\mathcal{U}_i}^{s_i}.state$ 被置为 {\tt accept} 之前，
+    敌手 $\mathcal{A}$ 既未发起 ${\sf Corrupt}(\mathcal{U}_j)$ 询问，
+    也未发起 ${\sf CorOTKey}({\bf pk}_j)$ 询问，
+    其中 $\mathcal{U}_j$ 表示在该会话中使用一次性密钥 $(PID, {\bf pk}_j)$ 的用户。
+  \end{itemize}
+\end{definition}
+
+\begin{definition}[选择明文攻击下的不可区分性 IND-CPA]
+    若在上述安全游戏中，对于任意概率多项式时间敌手 $\mathcal{A}$，其优势 $\Adv_{\mathcal{A}}^{\rm SAAGKA}$ 为可忽略函数，则称协议 $\Pi_{\rm SAAGKA}$ 满足 IND-CPA 安全性。
+\end{definition}
+
+\section{SAAGKA 协议实例}
+
+本节给出 SAAGKA 协议的具体实例化方案。该方案基于一种改进的一次性批量多签名协议（Modified One-Time Batch Multi-Signature，MOTBMS）构造而成。
+所提出的 MOTBMS 协议同样为本文原创的一种新型签名方案，其满足的强不可伪造性为 SAAGKA 协议的安全性提供了关键支撑。
+在下文中，我们首先介绍所提出的 MOTBMS 协议实例，随后给出 SAAGKA 协议的具体实现细节。
+
+\subsection{实例化构造}
+\subsubsection{MOTBMS 构造}\label{motbms_construction}
+我们的 MOTBMS 协议是在文献~\cite{Zhang17} 提出的改进型有状态一次性身份基批量多重签名（MSOTIBBMS）协议基础上进一步改进而来。
+两种协议在功能上具有相似性，但 MOTBMS 协议运行于公钥基础设施（PKI）体制下，从而有效避免了身份基密码体制中固有的密钥托管问题。
+MOTBMS 协议支持将一组签名者针对同一消息生成的多个\emph{批签名（Batch Signature）}进行聚合，从而得到一个\emph{批量多重签名（Batch Multi-signature）}；同时，该聚合后的批量多重签名还可以被反向分解为多个独立的批签名。
+此外，MOTBMS 是一种一次性签名协议，要求每个私钥至多只能用于生成一次签名。
+MOTBMS 协议定义为
+$\Pi_{\rm MOTBMS} = ($
+{\sf Setup}, {\sf KeyGen}, {\sf Sign}, {\sf Aggregate}, {\sf Verify}
+$)$，
+其中各算法的具体描述与实现如下。
+\begin{itemize}
+  \item ${\sf Setup}(1^\ell ,L) \to \Omega$：该算法由一个可信机构 TA 执行，用于生成公开的系统参数。
+  输入安全参数 $\ell$ 以及最大签名尺寸 $L$，
+  该算法选取一个~\ref{bilinear_group} 节定义的双线性群
+  $(q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g)$；
+  随机选取
+  $g_0, h_1, \ldots, h_L \in \mathbb{G}_1$；
+  选取一个哈希函数
+  $H_1 : \{0,1\}^* \rightarrow \mathbb{Z}_q^*$。
+  输出公共参数
+  \(
+  \Omega = (q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g, g_0, h_1, \ldots, h_L, H_1)
+  \)。
+
+  \item ${\sf KeyGen}(1^{\ell}) \to ({\bf pk}, {\bf sk})$：该算法由用户执行，用于生成用户的公私钥对。
+  输入安全参数 $\ell$，
+  该算法随机选取 $x_1, x_2 \in \mathbb{Z}_q^*$，
+  并输出密钥对
+  ${\bf sk}=(x_1, x_2)$ 与
+  ${\bf pk}=(g^{x_1}, g^{x_2})$。
+
+  \item ${\sf Sign}(m, {\bf pk}, {\bf sk}, \rho) \to \sigma$：该算法由一个签名者执行，用于生成对消息 $m$ 的签名。
+  输入消息 $m$、密钥对 $({\bf pk},{\bf sk})=((g^{x_1}, g^{x_2}),(x_1,x_2))$ 以及签名规模 $\rho \leq L$，算法按如下步骤执行：
+  \begin{enumerate}
+    \item 随机选取 $w \in \mathbb{Z}_q^*$，并计算 $u=g^w$，以及 $v=H_1(m, {\bf pk}, u)$；
+    
+    \item 对于 $1\leq j\leq \rho$，计算
+    $z_j = g_0^{x_1 + v\cdot x_2}\, h_j^{w}$；
+
+    \item 输出一个批签名 $\sigma = (u, \{z_j\}_{1\leq j\leq \rho})$。
+  \end{enumerate}
+
+  \item ${\sf Aggregate}(m, \{\sigma_i\}_{1\leq i\leq \eta}) \to \Theta$：该算法由一个聚合者执行，用于将多个批签名聚合为一个批量多重签名，任意实体均可担任聚合者。
+  输入消息 $m$ 以及一组批签名 $\{\sigma_i\}_{1\leq i\leq \eta}$，其中所有签名的尺寸均为 $\rho$，且 $\sigma_i = (u_i, \{z_{ij}\}_{1\leq j\leq \rho})$。
+  该算法输出聚合后的签名
+  $\Theta = (u_1,\ldots,u_\eta, z_1,\ldots,z_\rho)$，
+  其中
+  $z_j = \prod_{i=1}^{\eta} z_{ij}$ 对于 $1\leq j\leq \rho$。
+
+\item ${\sf Verify}(m, \Theta, \{{\bf pk}_{i}\}_{1\leq i\leq \eta}) \to {\tt All\ Valid}/\mathbb{I}$：该算法由一个验证者执行，用于验证一个批量多重签名是否合法。
+  输入消息 $m$、其对应的批量多重签名
+  $\Theta = (u_1,\ldots,u_\eta, z_1,\ldots,z_\rho)$，
+  以及验证密钥集合 $\{{\bf pk}_{i}\}_{1\leq i\leq \eta}$，
+  其中 ${\bf pk}_i = (y_{i1}, y_{i2})$。
+  该算法按如下步骤执行：
+  \begin{enumerate}
+    \item 计算 $r=\sum_{i=1}^{\eta} u_i$，
+    并对 $1\leq i\leq \eta$ 计算
+    $v_i = H_1(m, {\bf pk}_i, u_i)$；
+
+    \item 对于 $1\leq j\leq \rho$，检查下述等式是否成立：
+    \(
+    \hat{e}(z_j,g)
+    =
+    \hat{e}\!\left(\prod_{i=1}^{\eta} y_{i1} y_{i2}^{v_i},\, g_0\right)
+    \cdot
+    \hat{e}(h_j, r)
+    \)。
+    若该等式对所有 $j$ 均成立，则输出 {\tt All Valid}；
+    否则，输出一个索引集合 $\mathbb{I} \subset \{1,\ldots,\rho\}$，
+    其中每个元素 $j\in\mathbb{I}$ 对应一个成功通过验证的 $z_j$。
+  \end{enumerate}
+\end{itemize}
+
+\subsubsection{SAAGKA 构造}\label{saagka_construction}
+在本节中，我们基于~\ref{motbms_construction} 节提出的 MOTBMS 协议以及一个数字签名协议 $\Pi_{\rm Sig}$（见~\ref{definition_signature} 节定义）构造 SAAGKA 协议实例化方案。
+SAAGKA 协议运行于 PKI 体制下，所有用户的长期公钥与短期公钥均假定已由可信机构 TA 完成认证，并可被公开访问。
+
+\begin{itemize}
+  \item ${\sf Setup}(1^\ell, L) \to \Omega$：
+  该算法由 TA 执行。
+  输入安全参数 $\ell$ 以及系统所支持的最大群组规模 $L$，
+  该算法首先调用算法
+  $\Pi_{\rm MOTBMS}.{\sf Setup}(1^\ell, L)$
+  以获得
+  $\Omega'=(q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g, g_0, h_1,\ldots,h_L, H_1)$；
+  选取一个哈希函数
+  $H_2:\mathbb{G}_T\rightarrow\{0,1\}^*$；
+  并生成 $N$ 个矩阵 $\{{\bf A}_l\}_{1\leq l\leq N}$。
+  对于 $1\leq l\leq N$，
+  每个矩阵 ${\bf A}_l$ 的维度为 $T_l\times (T_l+3)$，其形式为
+  \[
+  \begin{pmatrix}
+  \emptyset & \tilde{z}_{l12} & \cdots & \tilde{z}_{l1T_l} & \tilde{u}_{l1} & \tilde{\bf k}_{l1} \\
+  \tilde{z}_{l21} & \emptyset & \cdots & \tilde{z}_{l2T_l} & \tilde{u}_{l2} & \tilde{\bf k}_{l2} \\
+  \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\
+  \tilde{z}_{lT_l1} & \tilde{z}_{lT_l2} & \cdots & \emptyset & \tilde{u}_{lT_l} & \tilde{\bf k}_{lT_l}
+  \end{pmatrix},
+  \]
+  其中，第 $i$ 行
+  $(\{\tilde{z}_{lij}\}_{j\neq i},\,\tilde{u}_{li},\,\tilde{\bf k}_{li})$
+  按如下方式生成：
+  \begin{enumerate}
+    \item 选取
+    $\tilde{x}_{li1}, \tilde{x}_{li2}, \tilde{w}_{li} \in \mathbb{Z}_q^*$，
+    并设置
+    $\tilde{\bf k}_{li}=(\tilde{y}_{li1},\tilde{y}_{li2})=(g^{\tilde{x}_{li1}}, g^{\tilde{x}_{li2}})$，
+    $\tilde{u}_{li}=g^{\tilde{w}_{li}}$，
+    以及
+    $\tilde{v}_{li}=H_1({\tt null}, \tilde{\bf k}_{li}, \tilde{u}_{li})$；
+
+    \item 对于 $1\leq j\leq T_l$ 且 $j\neq i$，设置
+    $\tilde{z}_{lij}
+    = g_0^{\tilde{x}_{li1}+\tilde{v}_{li}\cdot \tilde{x}_{li2}}\,
+      h_j^{\tilde{w}_{li}}$。
+  \end{enumerate}
+
+  需要注意的是，该算法生成多个矩阵 ${{\bf A}l}{1\leq l\leq N}$ 的目的在于支持群组规模的可伸缩性。
+  具体而言，在本协议实例中，每个群组会话均基于单个矩阵 ${\bf A}_l$ 进行实例化，其维度 $T_l$ 决定了该会话所能支持的最大群组规模。
+  为适配不同规模的群组需求，该算法生成了一系列维度不同的矩阵。
+  不失一般性地，我们假设这些矩阵的维度随索引递增，并令 $T_l = 10\cdot l$（$1\leq l\leq N$ 且 $T_l\leq L$），从而使协议能够灵活支持不同规模的群组。
+  最终，该算法输出系统参数
+  $\Omega=(\Omega', H_2, {\bf A}_1,\ldots,{\bf A}_N)$。
+
+  \item ${\sf KeyGen}(1^{\ell}) \to (ipk, isk)$：
+  输入安全参数 $\ell$，该算法调用 $\Pi_{\rm Sig}.{\sf KeyGen}(1^{\ell})$ 获得一对密钥对 $(ipk, isk)$，并将其作为用户的长期公私钥输出。
+  长期密钥并不直接参与密钥协商过程，而是用于与用户的真实身份进行绑定，并用于认证一次性密钥的生成过程。
+
+  \item ${\sf OTKeyGen}(1^{\ell}, isk) \to ({\bf pk}, {\bf sk})$：
+  输入安全参数 $\ell$ 以及用户的长期私钥 $isk$，该算法按如下步骤执行：
+  \begin{enumerate}
+    \item 调用
+    $\Pi_{\rm MOTBMS}.{\sf KeyGen}(1^{\ell})$
+    生成一对一次性公私钥
+    $({\bf pk}, {\bf sk})$；
+
+    \item 将 ${\bf pk}$ 注册至 TA。
+    在注册过程中，用户利用其长期私钥 $isk$ 提供对 ${\bf sk}$ 的持有性证明，
+    以保证该一次性密钥对的真实性与完整性。
+    注册成功后，TA 颁发一个假名证书，其将 ${\bf pk}$ 绑定至一个假名 $PID$，该假名可用于唯一标识公钥 ${\bf pk}$。
+  \end{enumerate}
+
+  \item ${\sf Msg}(sid, {\bf pk}, {\bf sk}, i) \to (msg_i, z_{ii})$：
+  假设当前会话使用的矩阵为 ${\bf A}_l$，其维度为 $T_l \times (T_l+3)$。
+  输入会话标识符 $sid$、一次性密钥对 $({\bf pk}, {\bf sk})$，以及槽位值 $i$，
+  该算法调用
+  $\Pi_{\rm MOTBMS}.{\sf Sign}(sid, {\bf pk}, {\bf sk}, T_l)$
+  生成一个一次性批签名
+  $\sigma_i=(u_i,\{z_{ij}\}_{1\leq j\leq T_l})$；
+  广播消息
+  $msg_i=(u_i,\{z_{ij}\}_{1\leq j\leq T_l,\, j\neq i})$，
+  并将 $z_{ii}$ 作为秘密值保存至本地。
+
+  \item ${\sf Agree}(sid, \{msg_i\}_{1\leq i\leq \eta}, z_{kk}) \to ({\bf ek}, {\bf dk}_k)/\perp$：
+  该算法由群组会话 $sid$ 中槽位值为 $k$ 的用户 $\mathcal{U}$ 执行。
+  假设当前会话使用的矩阵为 ${\bf A}_l$，其维度为 $T_l \times (T_l+3)$。
+  输入会话标识符 $sid$、来自 $\eta$ 个群组成员的消息集合 $\{msg_i\}_{1\leq i\leq \eta}$，
+  其中
+  $msg_i=(u_i,\{z_{ij}\}_{1\leq j\leq T_l,\,j\neq i})$
+  由槽位值为 $i$ 的成员广播，
+  以及用户 $\mathcal{U}$ 本地保留的秘密元素 $z_{kk}$。
+  算法执行过程如下：
+
+  \begin{enumerate}
+    \item 对 $1\leq i\leq \eta$，
+    计算 $v_i=H_1(sid,{\bf pk}_i,u_i)$，
+    其中 ${\bf pk}_i=(y_{i1},y_{i2})$ 为槽位值为 $i$ 的成员使用的一次性公钥。
+    对于 $\eta+1\leq i\leq T_l$，
+    计算
+    $\tilde v_{li}=H_1({\tt null},\tilde{\bf k}_{li},\tilde u_{li})$。
+
+    \item 计算
+    \(
+      \mu=\hat e(
+        (\prod_{i=1}^{\eta} y_{i1}y_{i2}^{v_i})
+        (\prod_{i=\eta+1}^{T_l}\tilde y_{li1}\tilde y_{li2}^{\tilde v_{li}}),
+        g_0
+      )
+    \)，
+    \(
+      \lambda=
+      (\prod_{i=1}^{\eta}u_i)
+      (\prod_{i=\eta+1}^{T_l}\tilde u_{li})
+    \)；
+
+    \item 计算
+    \(
+      d_k=z_{kk}
+      (\prod_{\substack{1\leq i\leq \eta\\ i\neq k}} z_{ik})
+      (\prod_{i=\eta+1}^{T_l}\tilde z_{lik}),
+    \)
+    并验证下述验证等式是否成立：
+    \(
+      \hat e(d_k,g)=\mu\cdot\hat e(h_k,\lambda).
+    \)
+    若验证失败则输出 $\perp$ 并终止；
+    否则输出群组加密密钥
+    ${\bf ek}=(\mu,\lambda)$，
+    以及用户 $\mathcal{U}$ 的群组解密密钥
+    ${\bf dk}_k=d_k$。
+  \end{enumerate}
+
+  需要注意的是，群组加密密钥 ${\bf ek}$ 可以被公开计算。
+  也就是说，任何实体（无论是否为群组成员）均可按照本算法的步骤（1--2）计算得到 ${\bf ek}=(\mu,\lambda)$。
+  ${\bf ek}$ 的正确性可由以下等式公开验证：
+  \(
+    \hat e(
+      (\prod_{i=1}^{\eta, i\neq k} z_{ik})
+      (\prod_{i=\eta+1}^{T_l}\tilde z_{lik}),
+      g
+    )
+    =
+    \hat e(
+      \mu\cdot(y_{k1}y_{k2}^{v_k})^{-1},
+      g_0
+    )
+    \cdot
+    \hat e(h_k,\lambda\cdot u_k^{-1}),
+  \)
+  对于 $1\leq k\leq \eta$。
+
+  \item ${\sf Encrypt}(m,\{{\bf ek}_i\}_{1\leq i\leq \delta}) \to {\bf c}$：
+  输入待加密消息 $m$ 以及一组群组加密密钥
+  $\{{\bf ek}_i\}_{1\leq i\leq \delta}$，
+  其中 ${\bf ek}_i=(\mu_i,\lambda_i)$。
+  该算法选取 $\omega\in\mathbb{Z}_q^*$，
+  并计算密文
+  ${\bf c}=(c_1,\{c_{2i},c_{3i}\}_{1\leq i\leq \delta})$，
+  其中
+  $c_1=g^{\omega}$ 以及
+  对 $1\leq i\leq \delta$，
+  $c_{2i}=\lambda_i^{\omega}$，
+  $c_{3i}=m\oplus H_2(\mu_i^{\omega})$。
+  该算法最终输出密文 ${\bf c}$。
+
+  \item ${\sf Decrypt}({\bf c},{\bf dk}_k)\to m/\perp$：
+  假设该算法的执行者为第 $j$ 个群组会话中槽位值为 $k$ 的群组成员 $\mathcal{U}$。
+  输入密文
+  ${\bf c}=(c_1,\{c_{2i},c_{3i}\}_{1\leq i\leq \delta})$
+  以及群组解密密钥 ${\bf dk}_k=d_k$。
+  该算法首先选取与第 $j$ 个群组会话对应的密文元组
+  $(c_1,c_{2j},c_{3j})$，
+  并计算
+  \(
+    m=c_{3j}\oplus
+    H_2(
+      \hat e(d_k,c_1)\,
+      \hat e(h_k^{-1},c_{2j})
+    )
+  \)。
+  若解密过程中出现任何错误，则输出 $\perp$；
+  否则输出解密得到的明文消息 $m$。
+\end{itemize}
+
+\subsection{形式化安全性分析}
+
+在本节中，我们对~\ref{saagka_construction} 节中提出的 SAAGKA 协议实例进行形式化安全性分析。
+由于 SAAGKA 协议实例的安全性基于所提的 MOTBMS 协议的安全性，在下文中我们首先对 MOTBMS 协议实例进行形式化安全性分析。
+然后，基于~\ref{saagka_security_model} 节中定义的安全模型，对 SAAGKA 协议实例进行形式化安全性分析。
+
+\subsubsection{MOTBMS 协议形式化安全性分析}
+我们首先给出 MOTBMS 协议的安全模型。
+MOTBMS 协议的形式化安全性通过一个运行在挑战者 $\mathcal{C}$ 和 攻击者 $\mathcal{A}$ 之间的安全游戏来刻画，该游戏建模了 MOTBMS 的\emph{强不可伪造性（Strong Unforgeability）}。
+该性质在直觉上描述为：即使攻击者已经获得了同一消息在其他密钥下生成的签名，也不应能够伪造出哪怕一个新的、有效的多签名的分量。
+该安全游戏由以下三个阶段组成。
+
+\smallskip
+\noindent\emph{初始化（Initialization）阶段。}
+在该阶段，挑战者 $\mathcal{C}$ 执行生成公共参数 $\Omega$，并将 $\Omega$ 提供给攻击者 $\mathcal{A}$。
+
+\smallskip
+\noindent\emph{询问（Query）阶段。}
+在该阶段中，敌手 $\mathcal{A}$ 可以调用如下询问来与挑战者 $\mathcal{C}$ 交互：
+\begin{itemize}
+  \item ${\sf KeyGen}()$：
+  对于敌手的第 $i$ 次询问，该询问生成一对 MOTBMS 密钥 $({\bf pk}_i, {\bf sk}_i)$，并返回 ${\bf pk}_i$。
+
+  \item ${\sf Corrupt}({\bf pk}_i)$：
+  该询问返回公钥 ${\bf pk}_i$ 对应的私钥 ${\bf sk}_i$。
+
+  \item ${\sf Sign}(m, {\bf pk}_i, \rho)$：
+  该询问返回消息 $m$ 在 ${\bf sk}_i$ 下的签名 $\sigma$，签名尺寸为 $\rho$，其中 ${\bf sk}_i$ 为公钥 ${\bf pk}_i$ 对应的私钥。
+\end{itemize}
+
+\smallskip
+\noindent\emph{伪造（Forgery）阶段。}
+在该阶段，敌手 $\mathcal{A}$ 输出一个元组 $(m^*, \Theta^*, \{{\bf pk}^*_{i}\}_{1\leq i\leq \eta^*}, I^*)$，
+其中 $\Theta^*$ 是声称在 $\eta^*$ 个签名密钥 $\{({\bf pk}^*_{i}, {\bf sk}^*_{i})\}_{1\leq i \leq \eta^*}$ 下、针对消息 $m^*$ 的一个有效的伪造，$I^* \leq L$ 表示挑战索引。
+
+若满足以下条件，则称敌手 $\mathcal{A}$ 在该安全游戏中\emph{获胜（wins）}：
+（1）$\mathcal{A}$ 从未重用任何签名密钥，即其未曾以同一公钥 ${\bf pk}$ 作为输入发起两次或以上的 ${\sf Sign}$ 询问。
+（2）对任意 ${\bf pk}_{i}^*$（$1\leq i \leq \eta^*$），$\mathcal{A}$ 从未发起过 ${\sf Corrupt}({\bf pk}_{i}^*)$ 询问。
+（3）$\sigma^*$ 不是通过调用 ${\sf Aggregate}(m^*, \{\sigma_i^*\}_{1\leq i\leq \eta^*})$ 获得，其中所有的 $\sigma_i^*$ 均来源于此前针对 $m^*$ 的某次 ${\sf Sign}$ 询问。
+（4）${\sf Verify}(m^*, \Theta^*, \{{\bf pk}_{i}^*\}_{1\leq i\leq \eta^*})$ 的输出为 {\tt All Valid}，或一个索引集合 $\mathbb{I}$，且满足 $I^*\in \mathbb{I}$。
+
+敌手 $\mathcal{A}$ 的优势定义为 $\Adv_{\mathcal{A}}^{\rm MOTBMS} = \left | \Pr[\mathcal{A} \textit{ wins}] \right |$。
+
+\begin{definition}[强不可伪造性 Strong Unforgeability]
+    若在上述安全游戏中，对于任意概率多项式时间的敌手 $\mathcal{A}$，其优势 $\Adv_{\mathcal{A}}^{\rm MOTBMS}$ 为可忽略函数，则称协议 $\Pi_{\rm MOTBMS}$ 是强不可伪造的。
+\end{definition}
+
+本文所提 MOTBMS 方案的安全性由以下定理给出。
+\begin{theorem}\label{motbms_security_theorem}
+在随机谕言机模型下，基于 CDH 困难性假设，我们提出的 MOTBMS 方案是强不可伪造的。
+具体而言，设 $H_1$ 被建模为随机预言机，且假定敌手 $\mathcal{A}$ 最多发起 $q_{\sf C}$ 次 {\sf Corrupt} 查询，并以优势 $\epsilon'$ 赢得该博弈，则存在一个算法 $\mathcal{C}$，其能够以至少 $\frac{\epsilon'}{e\eta^* (q_{\sf C} + \eta^*)}$ 的优势求解 CDH 问题。
+\end{theorem}
+
+\begin{proof}
+  假设 $\mathcal{C}$ 是一个挑战者，其目标是解决循环群 $\mathbb{G}_1$ 上的一个 CDH 问题实例 $(g, g^a, g^b)$（见~\ref{hard_assumption} 节定义），并假设 $\mathcal{A}$ 为能够攻破我们 MOTBMS 方案的敌手。
+  下面我们说明 $\mathcal{C}$ 如何利用 $\mathcal{A}$ 来计算 CDH 问题的解。
+
+  \noindent
+  \emph{初始化阶段}：
+  挑战者 $\mathcal{C}$ 令 $g_0 = g^a$，并随机选取 $\alpha_j \in \mathbb{Z}_q^*$，选定一个~\ref{bilinear_group} 节定义的双线性群 $(q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g)$，并对 $1 \le j \le L$ 计算 $h_j = g^{\alpha_j}$。
+  随后，$\mathcal{C}$ 设置公共参数 $\Omega = (q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g, g_0, h_1,\ldots, h_L, H_1)$，并将 $\Omega$ 发送给 $\mathcal{A}$。
+
+  \noindent
+  \emph{询问阶段}：挑战者 $\mathcal{C}$ 按如下方式响应敌手 $\mathcal{A}$ 的各类询问。
+  \begin{itemize}
+    \item ${\sf H}_1(m, {\bf pk}_i, u)$：
+    $\mathcal{C}$ 维护一个初始为空的列表 $\mathbb{L}_1$。
+    输入 $(m, {\bf pk}_i, u)$，$\mathcal{C}$ 执行如下操作：
+    \begin{itemize}
+      \item 若在 $\mathbb{L}_1$ 中已存在元组 $(m, {\bf pk}_i, u, v)$，则直接返回 $v$。
+      
+      \item 否则，从列表 $\mathbb{L}_{pk}$（定义见下文 {\sf KeyGen} 询问）中检索 ${\bf pk}_i$ 对应的元组 $({\bf pk}_i, x_{i,1}, x_{i,2}, x'_{i,1}, x'_{i,2}, coin_i)$。
+      随后随机选取 $v\in \mathbb{Z}_q^* \setminus \{-x'_{i,1} x'^{-1}_{i,2}\}$，将 $(m, {\bf pk}_i, u, v)$ 记录到 $\mathbb{L}_1$ 中，并返回 $v$。
+    \end{itemize}
+
+    \item ${\sf KeyGen}()$：
+    $\mathcal{C}$ 维护一个初始为空的列表 $\mathbb{L}_{pk}$。
+    对于 $\mathcal{A}$ 的第 $i$ 次 询问，$\mathcal{C}$ 按如下方式生成 ${\bf pk}_i$：
+    其首先抛掷一枚硬币 $coin_i \in \{0,1\}$，其中 $coin_i=0$ 的概率为 $\delta$，$coin_i=1$ 的概率为 $1-\delta$，随后按如下流程执行：
+    \begin{itemize}
+      \item 若 $coin_i = 0$，则随机选取 $x_{i,1}, x_{i,2} \in \mathbb{Z}_{q}^*$，并设置 $x'_{i,1}=0, x'_{i,2}=0$，设置 ${\bf pk}_i=(y_{i,1}, y_{i,2})=(g^{x_{i,1}}, g^{x_{i,2}})$，
+      将 $({\bf pk}_i, x_{i,1}, x_{i,2}, x'_{i,1}, x'_{i,2}, coin_i)$ 记录到 $\mathbb{L}_{pk}$ 中，并返回 ${\bf pk}_i$。
+
+      \item 否则，随机选取 $x_{i,1}, x_{i,2}, x'_{i,1}, x'_{i,2} \in \mathbb{Z}_q^*$，并设置 ${\bf pk}_i=(y_{i,1}, y_{i,2})=(g^{x_{i,1}} g^{b x'_{i,1}},\, g^{x_{i,2}} g^{b x'_{i,2}})$，
+      将 $({\bf pk}_i, x_{i,1}, x_{i,2}, x'_{i,1}, x'_{i,2}, coin_i)$ 记录到 $\mathbb{L}_{pk}$ 中，并返回 ${\bf pk}_i$。
+    \end{itemize}
+
+    \item ${\sf Corrupt}({\bf pk}_i)$：
+    $\mathcal{C}$ 在列表 $\mathbb{L}_{pk}$ 中查找对应的元组 $({\bf pk}_i, x_{i,1}, x_{i,2}, x'_{i,1}, x'_{i,2}, coin_i)$。
+    若 $coin_i = 0$，则 $\mathcal{C}$ 返回私钥 ${\bf sk}_i = (x_{i,1}, x_{i,2})$；否则，$\mathcal{C}$ 中止游戏（\event{motbms_proof_abort_Corrupt}）。
+
+    \item ${\sf Sign}(m, {\bf pk}_i, \rho)$：
+    $\mathcal{C}$ 维护一个初始为空的列表 $\mathbb{L}_s$。
+    输入 $(m, {\bf pk}_i, \rho)$ 后，$\mathcal{C}$ 首先在列表 $\mathbb{L}_{pk}$ 中查找元组 $({\bf pk}_i, x_{i,1}, x_{i,2}, x'_{i,1}, x'_{i,2}, coin_i)$，并按如下方式执行：
+    \begin{itemize}
+      \item 若在 $\mathbb{L}_s$ 中存在元组 $({\bf pk}_i, m', \rho', \sigma')$，则：
+      \begin{itemize}
+        \item 若 $m' = m$ 且 $\rho' = \rho$，则返回 $\sigma'$；
+        \item 否则，返回 {\tt null}。
+      \end{itemize}
+
+      \item 否则，若 $coin_i = 1$，则随机选取 $u \in \mathbb{G}_1$，并执行如下步骤：
+      \begin{enumerate}
+        \item 令 $v = -x'_{i,1} x'^{-1}_{i,2}$，并将 $(m, {\bf pk}_i, u, v)$ 记录到 $\mathbb{L}_1$ 中。
+        \item 对 $1\leq j\leq \rho$，计算 $z_{j} = g_0^{x_{i,1} + v\cdot x_{i,2}} u^{\alpha_j}$。
+        \item 设置 $\sigma = (u, \{z_{j}\}_{1\leq j\leq \rho})$，将 $({\bf pk}_i, m, \rho, \sigma)$ 记录到 $\mathbb{L}_s$ 中，并返回 $\sigma$。
+      \end{enumerate}
+
+      \item 否则，按照真实方案调用 ${\bf Sign}(m, {\bf pk}_i, {\bf sk}_i, \rho)$ 并得到签名 $\sigma$，其中 ${\bf sk}_i$ 为与 ${\bf pk}_i$ 对应的私钥（此时 $\mathcal{C}$ 知晓 ${\bf sk}_i$）。
+    \end{itemize}
+  \end{itemize}
+
+  \noindent
+  \emph{伪造阶段}：敌手 $\mathcal{A}$ 输出一条消息 $m^*$、
+  一组公钥 $\{{\bf pk}^*_{i}\}_{1\leq i\leq \eta^*}$、
+  一个声称有效的伪造结果 $\Theta^* = (u_1^*, \ldots, u_{\eta^*}^*, z^*_{1}, \ldots, z^*_{\rho^*})$，
+  以及一个满足 $I^* \leq \rho^* \leq L$ 的索引 $I^*$。
+
+  在 $\mathcal{A}$ 输出其伪造后，$\mathcal{C}$ 首先从列表 $\mathbb{L}_{pk}$ 和 $\mathbb{L}_1$ 中取出元组集合
+  $\{({\bf p}_i, {\bf h}_i)\}_{1\leq i\leq \eta^*}$，其中
+  ${\bf p}_i = ({\bf pk}^*_i, x^*_{i,1}, x^*_{i,2}, x'^*_{i,1}, x'^*_{i,2}, coin^*_i)$，
+  ${\bf h}_i = (state^*_i, {\bf pk}^*_i, u_i^*, v_i^*)$。
+  为求解 CDH 问题实例，$\mathcal{C}$ 将索引集合 $\{1,\ldots,\eta^*\}$ 划分为两个子集 $\mathbb{D}$ 及其补集
+  $\overline{\mathbb{D}} = \{1,\ldots,\eta^*\}\setminus \mathbb{D}$，划分规则如下：
+  对每个元组 $({\bf p}_i, {\bf h}_i)$，若 $coin^*_i = 1$ 且 $v_i^* \neq -x'^*_{i,1}(x'^*_{i,2})^{-1}$，则将 $i$ 归入 $\mathbb{D}$；否则，将 $i$ 归入 $\overline{\mathbb{D}}$。
+  若 $|\mathbb{D}|=0$，则 $\mathcal{C}$ 中止游戏（\event{motbms_proof_abort_final}）。
+  否则，若伪造结果 $\Theta^*$ 在索引 $I^*$ 处是有效的，则有
+  \begin{align*}
+      \hat{e}(z_{I^*}, g)
+      &= \hat{e}\!\left(\prod_{i\in \mathbb{D}} g_0^{b(x'^*_{i,1} + v_i^*\cdot x'^*_{i,2})}, g\right)
+        \cdot \hat{e}\!\left(\prod_{i=1}^{\eta^*} g_0^{x^*_{i,1} + v_i^*\cdot x_{i,2}^*}, g\right)
+        \cdot \hat{e}\!\left(h_{I^*}, \prod_{i=1}^{\eta^*} u_i^*\right)\\
+      &= \hat{e}\!\left(g^{ab\cdot \sum_{i\in \mathbb{D}} (x'^*_{i,1} + v_i^*\cdot x'^*_{i,2})}, g\right)
+        \cdot \hat{e}\!\left(\prod_{i=1}^{\eta^*} g_0^{x^*_{i,1} + v_i^*\cdot x_{i,2}^*}\cdot (u_i^*)^{\alpha_{I^*}}, g\right).
+  \end{align*}
+  此时，$\mathcal{C}$ 令
+  $\Gamma = \prod_{i=1}^{\eta^*} g_0^{x^*_{i,1} + v_i^*\cdot x_{i,2}^*}\cdot (u_i^*)^{\alpha_{I^*}}$，
+  以及
+  $\chi = \sum_{i\in \mathbb{D}} (x'^*_{i,1} + v_i^*\cdot x'^*_{i,2})$，
+  并输出 $(z_{I^*}\cdot \Gamma^{-1})^{\chi^{-1}}$ 作为该 CDH 问题实例的解。
+
+  下面我们进行概率规约。当且仅当以下三个事件同时发生时，$\mathcal{C}$ 能够成功求解 CDH 实例：
+  （1）$\mathcal{E}_1$：安全游戏没有因 $\mathcal{A}$ 发起的询问而中止；
+  （2）$\mathcal{E}_2$：$\mathcal{A}$ 输出一个非平凡的伪造值 $z_{I^*}$；
+  （3）$\mathcal{E}_3$：在 $\mathcal{E}_1$ 与 $\mathcal{E}_2$ 发生的前提下，{\tt 事件}~\ref{motbms_proof_abort_final} 不发生。
+  因此，我们有
+  \(
+  \Adv_{\mathcal{C}}^{\sf CDH}
+  = \Pr[\mathcal{E}_1 \wedge \mathcal{E}_2 \wedge \mathcal{E}_3]
+  = \Pr[\mathcal{E}_1]\cdot \Pr[\mathcal{E}_2 \mid \mathcal{E}_1]\cdot \Pr[\mathcal{E}_3 \mid \mathcal{E}_1 \wedge \mathcal{E}_2]
+  \)。
+  显然有
+  $\Pr[\mathcal{E}_1] = \Pr[\overline{\texttt{事件~}\ref{motbms_proof_abort_Corrupt}}] \ge \delta^{q_{\sf C}}$，
+  其中 $q_{\sf C}$ 表示 $\mathcal{A}$ 发起的 ${\sf Corrupt}$ 询问的次数。
+  由定理~\ref{motbms_security_theorem} 的假设可知，
+  $\Pr[\mathcal{E}_2 \mid \mathcal{E}_1] = \epsilon'$。
+  此外，注意到 $\overline{\texttt{事件~}\ref{motbms_proof_abort_final}}$ 意味着至少存在一个索引
+  $\xi \in \{1,\ldots,\eta^*\}$，
+  使得 $coin^*_{\xi} = 1$ 且
+  $v_{\xi}^* \neq -x'^*_{\xi,1}(x'^*_{\xi,2})^{-1}$。
+  因此，
+  $\Pr[\mathcal{E}_3 \mid \mathcal{E}_1 \wedge \mathcal{E}_2] \ge \frac{1}{\eta^*}\cdot (1-\delta)\cdot \delta^{\eta^*-1}$。
+  综上所述，可得
+  \[
+  {\sf Adv}_{\mathcal{C}}^{\sf CDH}
+  \ge \frac{\epsilon'(1-\delta)\delta^{q_{\sf C}+\eta^*-1}}{\eta^*}
+  \ge \frac{\epsilon'}{e\,\eta^*(q_{\sf C}+\eta^*)}.
+  \]
+  至此，定理~\ref{motbms_security_theorem} 得证。
+\end{proof}
+
+\subsubsection{SAAGKA 协议实例安全性证明}
+
+在本小节，我们基于~\ref{saagka_security_model} 节中定义的安全模型，对 SAAGKA 协议实例进行形式化安全性分析。
+本文所提 SAAGKA 协议实例的安全性由以下定理给出。
+\begin{theorem}\label{saagka_security_theorem}
+  在随机谕言机模型下，基于 $\kappa$-BDHE 困难性假设，我们提出的 SAAGKA 方案满足 IND-CPA 安全性。
+  具体而言，设 $H_2$ 被建模为随机预言机，且假定敌手 $\mathcal{A}$ 最多发起 $q_{{\sf H}_2}$ 次 ${\sf H}_2$ 查询和 $q_{\sf R}$ 次 {\sf RevDK} 查询，在 {\sf Test} 查询中提交 $\delta^*$ 个实例，并以优势 $\epsilon'$ 赢得该博弈，
+  则存在一个算法 $\mathcal{C}$，其能够以至少 $\frac{\epsilon'(1-\epsilon_1)}{e\,\delta^* q_{{\sf H}_2}(q_{\sf R}+1)}$ 的优势求解 $\kappa$-BDHE 问题，其中 $\epsilon_1 = {\sf Adv}_{\mathcal{A}}^{\rm MOTBMS}$。
+\end{theorem}
+
+\begin{proof}
+  设 $\mathcal{C}$ 为一个挑战者，其目标是解决一个~\ref{hard_assumption}节定义的计算性 $\kappa$-BDHE（$L \leq \kappa$）问题实例 $(BG,h,\{g_i\}_{1\leq i \leq 2\kappa}^{i\neq \kappa+1})$，
+  其中 $BG = (q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g)$，$h=g^{\beta}$，$g_i = g^{\alpha^i}$，并假设 $\mathcal{A}$ 为能够攻破我们 SAAGKA 方案的敌手。
+  下面我们说明挑战者 $\mathcal{C}$ 如何利用 $\mathcal{A}$ 来计算 $\kappa$-BDHE 问题的解。
+
+  \noindent
+  \emph{初始化阶段}：
+  挑战者 $\mathcal{C}$ 设置 $g_0 = g_1$，随机选取 $\alpha_j \in \mathbb{Z}_q^*$ 并对 $1\leq j\leq L$ 计算 $h_j = g_j g^{\alpha_j}$。
+  随后，其生成 $N$ 个矩阵 ${\bf A}_1,\ldots,{\bf A}_N$，其中 ${\bf A}_l$ 形式如下：
+  \[
+    \begin{pmatrix}
+    \emptyset & \tilde{z}_{l12} & ... & \tilde{z}_{l 1T_l} & \tilde{u}_{l1} & \tilde{\bf k}_{l1} \\
+    \tilde{z}_{l21} & \emptyset & ... & \tilde{z}_{l2T_l} & \tilde{u}_{l2} & \tilde{\bf k}_{l2} \\
+    \vdots & \vdots & \ddots & \vdots & \vdots & \vdots\\
+    \tilde{z}_{lT_l 1} & \tilde{z}_{lT_l 2} & ...  & \emptyset & \tilde{u}_{l T_l} & \tilde{\bf k}_{lT_l} 
+    \end{pmatrix}
+  \]
+  其生成过程如下：
+  \begin{itemize}
+    \item 对于 $1\leq i\leq T_l-1$：
+    \begin{enumerate}
+      \item 随机选取 $\tilde{x}_{li1}, \tilde{x}_{li2}, \tilde{w}_{li} \in \mathbb{Z}_q^*$，
+      并设置 $\tilde{\bf k}_{li} = (\tilde{y}_{li1}, \tilde{y}_{li2}) = (g^{\tilde{x}_{li1}}, g^{\tilde{x}_{li2}})$；
+
+      \item 设置 $\tilde{u}_{li} = g^{\tilde{w}_{li}} g_{\kappa-i+1}$，并设置 $\tilde{v}_{li} = H_1({\tt null}, \tilde{{\bf k}}_{li}, \tilde{u}_{li})$；
+
+      \item 对 $1\leq j\leq T_l$ 且 $j\neq i$，设置
+      $\tilde{z}_{lij} = g_1^{\tilde{x}_{li1} + \tilde{v}_{li} \tilde{x}_{li2}} \tilde{u}_{li}^{\alpha_j} g_j^{\tilde{w}_{li}} g_{\kappa-i+j+1}$。
+    \end{enumerate}
+
+    \item 对于 $i=T_l$：
+    \begin{enumerate}
+      \item 随机选取 $\tilde{x}_{li1}, \tilde{x}_{li2}, \tilde{w}_{li} \in \mathbb{Z}_q^*$，
+      并设置 $\tilde{\bf k}_{li} = (\tilde{y}_{li1}, \tilde{y}_{li2}) = (g_{\kappa} g^{\tilde{x}_{li1}}, g^{\tilde{x}_{li2}})$；
+
+      \item 设置 $\tilde{u}_{li} = g^{\tilde{w}_{li}} \prod_{r=1}^{T_l, r\neq i} g_{\kappa-r+1}^{-1}$，
+      并设置 $\tilde{v}_{li} = H_1({\tt null}, \tilde{{\bf k}}_{li}, \tilde{u}_{li})$；
+      
+      \item 对 $1\leq j\leq T_l$ 且 $j\neq i$，设置
+      $\tilde{z}_{lij} = g_1^{\tilde{x}_{li1} + \tilde{v}_{li} \tilde{x}_{li2}} \tilde{u}_{li}^{\alpha_j} g_j^{\tilde{w}_{li}} \prod_{r=1}^{T_l, r\notin \{i,j\}} g_{\kappa-r+j+1}^{-1}$。
+    \end{enumerate}
+  \end{itemize}
+
+  最后，$\mathcal{C}$ 设置 $\Omega = (q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g, g_0, h_1, \ldots, h_L, {\bf A}_1,\ldots, {\bf A}_N, H_1, H_2)$，并将 $\Omega$ 发送给 $\mathcal{A}$。
+
+  \noindent
+  \emph{询问阶段}：
+  假设系统中有 $\gamma$ 个用户 $\mathcal{U}_1,\ldots,\mathcal{U}_{\gamma}$。
+  $\mathcal{C}$ 维护一个初始为空的列表 $\mathbb{L}_{otk}$。
+  对每个用户 $\mathcal{U}_i$（$1\le i \le \gamma$），$\mathcal{C}$ 首先运行 ${\sf KeyGen}(1^{\ell})$ 生成其长期密钥对 $(ipk_i, isk_i)$。
+  随后，$\mathcal{C}$ 反复运行 ${\sf OTKeyGen}(1^{\ell}, isk_i)$ 为 $\mathcal{U}_i$ 填充一次性密钥池，每个一次性密钥都会在 TA 出注册并获得与之绑定的假名 $PID$。
+  对每个一次性密钥 $(PID, {\bf pk}, {\bf sk})$，其中 ${\bf sk}=(x_1,x_2)$，$\mathcal{C}$ 记录一条元组 $(PID, {\bf pk}, {\bf sk}, x_1, x_2)$ 至 $\mathbb{L}_{otk}$ 中。
+  我们假设每个用户的一次性密钥池规模都足够大，因此不会被耗尽，且所有公钥均可通过 PKI 访问。
+  完成上述设置后，$\mathcal{C}$ 按如下方式响应 $\mathcal{A}$ 发起的各类询问：
+  \begin{itemize}
+    \item ${\sf H}_2(\zeta)$：
+    $\mathcal{C}$ 维护一个初始为空的列表 $\mathbb{L}_2$。
+    对于输入 $\zeta \in \mathbb{G}_T$，若 $\mathbb{L}_2$ 中已存在元组 $(\zeta, \xi)$，则返回 $\xi$；
+    否则，随机选取 $\xi \in \{0,1\}^{*}$，将 $(\zeta, \xi)$ 记录到 $\mathbb{L}_2$ 中，并返回 $\xi$。
+
+    \item ${\sf Send}(\Pi_{\mathcal{U}_i}^s, \Delta)$：
+    假设当前群组应用使用的是 $T_l \times (T_l+3)$ 的矩阵 ${\bf A}_l$。
+    $\mathcal{C}$ 维护三个初始为空的列表 $\mathbb{L}_s$、$\mathbb{L}_{otk}$ 和 $\mathbb{L}_{sig}$。
+    输入消息 $\Delta$，$\mathcal{C}$ 按如下方式处理：
+    \begin{itemize}
+      \item 若 $\Delta \neq (sid, PID, \mathbb{P}, \iota)$，则返回 {\tt null} 并执行如下步骤：
+      检查实例 $\Pi_{\mathcal{U}_i}^s$ 是否已经从其所有伙伴 $\Pi_{\mathcal{U}_i}^s.{partner}$ 接收到密钥协商消息。
+      若是，则令 $\Pi_{\mathcal{U}_i}^s.{state}={\tt accept}$。。
+
+      \item 否则，$\mathcal{C}$ 在 $\mathbb{L}_s$ 中查找元组 $(sid, coin_{sid})$。
+      若该元组已存在，则令 $c=coin_{sid}$；否则，掷一枚硬币 $coin_{sid}\in\{0,1\}$，其中 $\Pr[coin_{sid}=1]=\delta$、$\Pr[coin_{sid}=0]=1-\delta$，并将 $(sid, coin_{sid})$ 记录到 $\mathbb{L}_s$ 中，同时令 $c=coin_{sid}$。
+      随后，$\mathcal{C}$ 初始化实例 $\Pi_{\mathcal{U}_i}^s$，令 $\Pi_{\mathcal{U}_i}^s.sid=sid$、$\Pi_{\mathcal{U}_i}^s.partner=\mathbb{P}$，并继续执行如下步骤：
+      \begin{itemize}
+        \item 若 $c=0$，则按真实方案计算并回复敌手，即：
+        \begin{enumerate}
+          \item 从用户 $\mathcal{U}_i$ 的一次性密钥池中取出一次性密钥对 $(PID, {\bf pk}, {\bf sk})$；
+
+          \item 运行算法 ${\sf Msg}(sid, {\bf pk}, {\bf sk}, \iota)$ 生成密钥协商消息 $(msg_{\iota}, z_{\iota\iota})$，
+          其中 $msg_{\iota}=(u_{\iota}, \{z_{\iota j}\}_{1\leq j\leq T_l, j\neq \iota})$；
+
+          \item 记录 $(PID, sid, u_{\iota}, z_{\iota\iota}, {\tt null})$ 至 $\mathbb{L}_{sig}$ 中，并返回 $msg_{\iota}$。
+        \end{enumerate}
+
+        \item 否则，
+        \begin{enumerate}
+          \item 从用户 $\mathcal{U}_i$ 的一次性密钥池中取出一次性密钥对 $(PID, {\bf pk}, {\bf sk})$，其中 ${\bf sk}=(x_1,x_2)$；
+
+          \item 随机选取 $w_{\iota}\in\mathbb{Z}_q^*$，并令 $u_{\iota}=g^{w_{\iota}}g_{\kappa-\iota+1}$、$v_{\iota}=H_1(sid, {\bf pk}, u_{\iota})$；
+
+          \item 对 $1\leq j\leq T_l$ 且 $j\neq \iota$，计算
+          $z_{\iota j}=g_1^{x_1+v_{\iota}x_2}u_{\iota}^{\alpha_j}g_j^{w_{\iota}}g_{\kappa-\iota+j+1}$；
+
+          \item 记录元组 $(PID, sid, u_{\iota}, {\tt null}, w_{\iota})$ 至 $\mathbb{L}_{sig}$ 中，
+          并返回消息 $msg_{\iota}=(u_{\iota}, \{z_{\iota j}\}_{1\leq j\leq T_l, j\neq \iota})$。
+        \end{enumerate}
+      \end{itemize}
+    \end{itemize}
+
+    \item ${\sf Corrupt}(\mathcal{U}_i)$：
+    $\mathcal{C}$ 在列表 $\mathbb{L}_u$ 中查找对应的 $isk_i$，并返回 $isk_i$。
+
+    \item ${\sf CorOTKey}({\bf pk})$：
+    $\mathcal{C}$ 从列表 $\mathbb{L}_{otk}$ 中查找对应的元组 $(PID, {\bf pk}, {\bf sk}, x_1, x_2)$，并返回 ${\bf sk}$。
+
+    \item ${\sf RevDK}(\Pi_{\mathcal{U}_i}^s)$：
+    假设当前群组应用使用的是 $T_l \times (T_l+3)$ 的矩阵 ${\bf A}_l$。
+    若 $\Pi_{\mathcal{U}_i}^s.{\bf dk}\neq{\tt null}$，则 $\mathcal{C}$ 直接返回 $\Pi_{\mathcal{U}_i}^s.{\bf dk}$。
+    否则，$\mathcal{C}$ 从列表 $\mathbb{L}_{s}$ 中取出 $coin_{sid}$，其中 $sid=\Pi_{\mathcal{U}_i}^s.sid$。
+    若 $coin_{sid}=1$，则 $\mathcal{C}$ 中止游戏（\event{saagka_proof_abort_RevDK}）；
+    否则，$\mathcal{C}$ 按如下方式继续执行：
+    \begin{itemize}
+      \item 若 $\Pi_{\mathcal{U}_i}^s.state \neq {\tt accept}$，则不返回任何结果。
+
+      \item 否则，假设 $\Pi_{\mathcal{U}_i}^s.partner=\{PID_1,\ldots,PID_{\eta}\}$，
+      该实例相关的消息集合 $\Pi_{\mathcal{U}_i}^s.ms=\{msg_1,\ldots,msg_{\eta}\}$，其中
+      $msg_{\iota}=(u_{\iota},\{z_{\iota j}\}_{1\le j\le T_l,\, j\neq \iota})$
+      为使用假名 $PID_{\iota}$ 的用户发送的消息。
+      假设 $\mathcal{U}_i$ 在该会话中槽位值为 $k$ 并使用假名 $PID_k$，则执行如下步骤：
+      \begin{enumerate}
+        \item 从 $\mathbb{L}_{sig}$ 中查找元组 $(PID_k, sid, u_k, z_{kk}, {\tt null})$，并运行算法
+        ${\sf Agree}(sid, \linebreak \{msg_{\iota}\}_{1\le \iota\le \eta}, z_{kk})$
+        得到 $({\bf ek}, {\bf dk}_k)$。
+
+        \item 设置 $\Pi_{\mathcal{U}_i}^s.{\bf ek}={\bf ek}$，
+        $\Pi_{\mathcal{U}_i}^s.{\bf dk}={\bf dk}_k$，并返回 ${\bf dk}_k$。
+      \end{enumerate}
+    \end{itemize}
+
+    \item ${\sf Test}(\{\Pi_{\mathcal{U}_i^*}^{s_i^*}\}_{1\leq i\leq \delta^*}, m_0, m_1)$：
+    $\mathcal{C}$ 随机选取一比特 $b\in\{0,1\}$，并按如下方式执行：
+    \begin{enumerate}
+      \item 对于 $1\leq i\leq \delta^*$，从 $\mathbb{L}_{s}$ 中查找元组 $(sid_i^*, coin_{sid_i^*})$，其中 $sid_i^*=\Pi_{\mathcal{U}_i^*}^{s_i^*}.sid$。
+      若对所有 $1\leq i\leq \delta^*$ 均有 $coin_{sid_i^*}=0$，则中止游戏（\event{saagka_proof_abort_Test}）；
+
+      \item 对每个 $1\leq i\leq \delta^*$，执行如下步骤（假设与会话 $\Pi_{\mathcal{U}_i^*}^{s_i^*}.sid$ 对应使用的矩阵为 ${\bf A}_{l_i}$）：
+      \begin{enumerate}
+        \item 将 $\Pi_{\mathcal{U}_i^*}^{s_i^*}.partner$ 解析为集合
+        $\{PID_{i1}^*,\ldots,PID_{i\eta_i^*}^*\}$，并对 $1\leq j\leq \eta_i^*$，
+        从 $\mathbb{L}_{sig}$ 中查找元组 $(PID_{ij}^*, sid_i^*, u_{ij}^*, {\tt null}, w_{ij}^*)$；
+
+        \item 随机选取 $\Lambda_i\in\{0,1\}^*$，并设置
+        $c_{2i}^* = h^{(\sum_{j=1}^{\eta_i^*} w_{ij}^*) + (\sum_{j=\eta_i^*+1}^{T_{l_i}} \tilde{w}_{l_i j})}$，
+        $c_{3i}^* = m_b \oplus \Lambda_i$。
+      \end{enumerate}
+
+      \item 令 $c_1^* = h$，并返回挑战密文
+      ${\bf c}^* = (c_1^*, \{c_{2i}^*, c_{3i}^*\}_{1\leq i\leq \delta^*})$。
+    \end{enumerate}
+  \end{itemize}
+
+  \noindent
+  \emph{响应阶段}：敌手 $\mathcal{A}$ 输出一比特 $b' \in \{0,1\}$。
+
+  当 $\mathcal{A}$ 输出其猜测比特后，$\mathcal{C}$ 随机选取 $\varphi \in \{1,\ldots,\delta^*\}$，并将
+  $\Pi_{\mathcal{U}_\varphi^*}^{s_\varphi^*}.ms$ 解析为 $(msg_1,\ldots,msg_{\eta_{\varphi}^*})$。
+  对 $1\leq j\leq \eta_{\varphi}^*$，$\mathcal{C}$ 从 $\mathbb{L}_{otk}$ 中查找元组
+  $(PID_{\varphi j}^*, {\bf pk}_j^*, {\bf sk}_j^*, x_{j1}^*, x_{j2}^*)$，
+  并计算 $v_{\varphi j}^* = H_1(sid_{\varphi}^*, {\bf pk}_j^*, u_{\varphi j}^*)$。
+  接着，$\mathcal{C}$ 进一步计算
+  $\Gamma = \sum_{j=1}^{\eta_{\varphi}^*}(x_{j1}^* + v_{\varphi j}^* x_{j2}^*)
+  + \sum_{j=\eta_{\varphi}^*+1}^{T_{l_{\varphi}}}(\tilde{x}_{l_{\varphi} j1} + \tilde{v}_{l_{\varphi} j}\tilde{x}_{l_{\varphi} j2})$，
+  并令 $\chi = \hat{e}(g^{\Gamma}, h)^{-1}$
+  （假设与 $\Pi_{\mathcal{U}_\varphi^*}^{s_\varphi^*}.sid$ 对应的矩阵为 ${\bf A}_{l_{\varphi}}$）。
+  最后，$\mathcal{C}$ 从列表 $\mathbb{L}_2$ 中随机选取一个元组 $(\zeta^*, \xi^*)$，
+  并输出 $\zeta^* \cdot \chi$ 作为该 $\kappa$-BDHE 实例的解。
+  我们注意到，若 $\mathcal{A}$ 从未发起包含 $\kappa$-BDHE 解的 ${\sf H}_2$ 查询，
+  则从 $\mathcal{A}$ 的视角来看，上述模拟是完美的，其优势为 $0$。
+  否则，$\mathcal{C}$ 以至少 $\frac{1}{\delta^* q_{{\sf H}_2}}$ 的概率成功求解 $\kappa$-BDHE 实例。
+
+  下面我们进行概率规约。当且仅当以下三个事件发生时，$\mathcal{C}$ 能够成功求解 $\kappa$-BDHE 实例：
+  （1）$\mathcal{E}_1$：该游戏中没有因 $\mathcal{A}$ 发起的任何查询而中止；
+  （2）$\mathcal{E}_2$：$\mathcal{A}$ 发起一次包含 $\kappa$-BDHE 解的 ${\sf H}_2$ 查询；
+  （3）$\mathcal{E}_3$：$\mathcal{C}$ 从 $\mathbb{L}_2$ 中选中了正确的元组。
+  由定理~\ref{saagka_security_theorem} 的假设可得：
+  \[
+  \Adv_{\mathcal{C}}^{\kappa\text{-}{\sf BDHE}}
+  = \Pr[\mathcal{E}_1 \wedge \mathcal{E}_2 \wedge \mathcal{E}_3]
+  = \Pr[\mathcal{E}_1]\cdot \Pr[\mathcal{E}_2 \mid \mathcal{E}_1]\cdot \Pr[\mathcal{E}_3 \mid \mathcal{E}_1 \wedge \mathcal{E}_2]
+  = \Pr[\mathcal{E}_1]\cdot \frac{\epsilon'}{\delta^* q_{{\sf H}_2}},
+  \]
+  其中 $\epsilon'$ 表示 $\mathcal{A}$ 在上述安全游戏中的优势。
+  容易看出 {\tt 事件}~\ref{saagka_proof_abort_RevDK} 与 {\tt 事件}~\ref{saagka_proof_abort_Test} 相互独立，因此有
+  \[
+  \begin{aligned}
+  \Pr[\mathcal{E}_1]
+  &= \Pr[\overline{\texttt{事件~}\ref{saagka_proof_abort_RevDK}}]\cdot
+    \Pr[\overline{\texttt{事件~}\ref{saagka_proof_abort_Test}}]\cdot
+    (1-\epsilon_1)\\
+  &\ge (1-\delta)^{q_{\sf R}}
+    \cdot \delta \cdot (1-\epsilon_1) \\
+  &\ge \frac{1-\epsilon_1}{(q_{\sf R}+1)e},
+  \end{aligned}
+  \]
+  其中 $q_{\sf R}$ 为 $\mathcal{A}$ 发起的 $\sf RevDK$ 询问次数，$\epsilon_1$ 表示 $\mathcal{A}$ 成功伪造一条有效密钥协商消息的概率——这等价于伪造一个 MOTBMS 签名。
+  综上所述，我们有
+  ${\sf Adv}_{\mathcal{C}}^{\kappa\text{-}{\sf BDHE}} \ge \frac{\epsilon'(1-\epsilon_1)}{e\,\delta^* q_{{\sf H}_2}(q_{\sf R}+1)}$。
+
+  至此，定理~\ref{saagka_security_theorem} 得证。
+\end{proof}
+
+\section{SAAGKA 协议实例性能评估}
+在本节中，我们从多个维度对所提 SAAGKA 协议实例进行评估。
+我们首先将其与具有代表性的相关工作进行功能的安全性的对比。
+然后，我们对其计算开销和通信开销进行理论分析和仿真实验，以验证所提方案的高效性和可行性。
+
+\subsection{协议对比}\label{saagka_properties_comparison}
+在本节中，我们选取若干具有代表性的 AGKA 协议~\cite{Zhang17,ZHZW+23,ZZCC21}，并将其与本文提出的 SAAGKA 协议进行系统对比。
+具体而言，\cite{Zhang17} 提出了一种一次性交互的 AGKA 协议，用于保障车联网环境中的车辆隐私；
+\cite{ZHZW+23} 构造了一个在通信轮数上达到最优的 AGKA 协议；
+\cite{ZZCC21} 则设计了一个同时具备发送者不可否认性与隐私保护特性的 AGKA 协议。
+这些方案在 AGKA 研究领域具有较强代表性，功能设计较为完善，安全性质较为丰富，并普遍以高效性及支持群组密钥动态更新为特点。
+
+我们依据第~\ref{saagka_goals} 节中给出的设计目标，对上述协议进行了系统评估，评估结果汇总于表~\ref{saagka_table_properties_comparison}。
+其中，P1–P11 分别表示：通信轮数最优（P1）、匿名性（P2）、动态性（P3）、可伸缩性（P4）、免密钥托管（P5）、正确性（P6）、认证性（P7）、密钥保密性（P8）、前向安全性（P9）、已知密钥安全（P10）以及抗密钥泄露冒充攻击（P11）。
+综合分析可知，\cite{Zhang17} 与 \cite{ZHZW+23} 中的协议均构造于身份基密码体制之上，因此无法满足免密钥托管（P5）这一设计目标；
+此外，\cite{ZHZW+23} 与 \cite{ZZCC21} 所提出的协议均未支持匿名性（P2），因而无法有效保障用户身份隐私。
+
+\begin{table}[t]
+\centering
+\caption{SAAGKA 协议与相关协议性质对比表}
+\label{saagka_table_properties_comparison}
+\begin{tabular}{cccccccccccc}
+\hline
+\textbf{协议} & P1 & P2 & P3 & P4 & P5 & P6 & P7 & P8 & P9 & P10 & P11 \\
+\hline
+
+\cite{Zhang17} & \checkmark & \checkmark & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\cite{ZHZW+23} & \checkmark & $\times$ & \checkmark & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\cite{ZZCC21} & \checkmark & $\times$ & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+本文协议 & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{开销分析}
+
+我们对所提协议的计算开销进行了系统对比分析，并选取若干具有代表性的协议（见第~\ref{saagka_properties_comparison} 节）作为参照对象。
+需要指出的是，系统初始化（{\sf Setup} 算法）以及用户注册阶段（{\sf KeyGen} 和 {\sf OTKeyGen} 算法）均可在离线环境下完成，不会引入在线执行过程中的计算负担。
+为确保不同协议之间计算开销对比的公平性，在本节分析中不计入上述离线阶段的计算成本，而仅比较协议在线执行过程中与群组会话建立及加解密操作相关的计算开销。
+
+表~\ref{saagka_table_computational_comparison} 汇总了各协议的计算复杂度对比结果。
+其中，$n$ 表示群组规模，$T$ 表示群组会话所使用的矩阵维度；$t_m$、$t_e$、$t_{\hat{e}}$ 和 $t_h$ 分别表示一次标量乘法、指数运算、双线性对运算以及 MapToPoint 哈希操作~\cite{ZWDQ+15} 的时间开销；
+$t_{se}/t_{sd}$ 表示对称加密方案中一次加密/解密操作的时间开销。对于诸如哈希函数、XOR 等轻量级运算，其时间消耗相较于上述核心密码运算可以忽略，因此未在表中单独列出。
+从渐近复杂度角度来看，本文协议在各算法阶段的时间复杂度均达到最优或与现有最优方案相当，表明该协议在群组规模增长时仍能保持良好的可扩展性，不会引入显著的计算负担。
+进一步地，由于本协议中的密钥协商消息在结构上可直接复用为群组成员加入消息，因此当新成员加入已建立的群组会话时，已有成员更新群组密钥所需的时间复杂度仅为 $\mathcal{O}(1)(t_m + t_{\hat{e}})$，显著降低了动态成员管理带来的额外计算成本。
+
+\begin{table}[t]
+\centering
+\caption{SAAGKA 与相关协议计算开销对比表}
+\label{saagka_table_computational_comparison}
+
+\scalebox{0.9}{\begin{threeparttable}
+\begin{tabular}{ccccc}
+\hline
+\textbf{协议} & 生成协商消息 & 群组密钥推导 & 加密 & 解密 \\
+
+\hline
+
+\cite{Zhang17}  & $\mathcal{O}(T)(t_m + t_e)+t_{\hat{e}}$         & $\mathcal{O}(n)(t_m+t_e) + t_{\hat{e}}$         & $4t_e$                                         & $2t_{\hat{e}} + t_m + t_e$ \\
+\cite{ZHZW+23}  & $\mathcal{O}(T)(t_m + t_e)+6t_{\hat{e}} + t_s$  & $\mathcal{O}(n)(t_m+t_e) + 3t_{\hat{e}}$        & $2t_{\hat{e}} + t_h + t_{se}$\tnote{$\dagger$} & $2t_{\hat{e}} + t_e + t_h + t_{sd}$\tnote{$\dagger$} \\
+\cite{ZZCC21}   & $\mathcal{O}(T)(t_m + t_e)+3t_{\hat{e}} + 2t_h$ & $\mathcal{O}(n)(t_m+t_e) + 3t_{\hat{e}}$        & $4t_e + t_h$                                   & $4t_{\hat{e}} + t_m + t_h$ \\
+本文协议         & $\mathcal{O}(T)(t_e + t_m)+t_{\hat{e}}$         & $\mathcal{O}(n)(t_m+t_e) + t_{\hat{e}}$         & $3t_e$                                         & $2t_{\hat{e}} + t_m$ \\
+\hline
+\end{tabular}
+
+\begin{tablenotes}
+\footnotesize
+\item $\dagger$: ~\cite{ZHZW+23} 所提协议支持接收方可控性，该性质会在加密/解密过程中引入 $\mathcal{O}(n-k)(t_m + t_e)$ 的计算开销，其中 $k$ 表示接收方集合的大小。本文不要求该性质，并令 $k=n$，因此该部分开销可忽略不计。
+\end{tablenotes}
+\end{threeparttable}}
+\end{table}
+
+我们进一步从通信开销的角度，将本文方案与所选代表性协议进行了对比分析。
+具体而言，我们分别评估了密钥协商消息以及密文的渐近比特长度，其对比结果汇总于表~\ref{saagka_table_communication_comparison}。
+其中，$n$ 表示群组规模；$l_{\mathbb{G}1}$、$l{\mathbb{G}_T}$、$l_k$ 和 $l_c$ 分别表示一个 $\mathbb{G}_1$ 群元素、一个 $\mathbb{G}_T$ 群元素、一个对称群组密钥以及由公钥加密（PKE）方案生成的密文的二进制比特长度。
+从渐近复杂度角度来看，本文协议的密钥协商消息长度与对比协议基本相当，均为 $\mathcal{O}(n)l_{\mathbb{G}_1}$。
+在密文长度方面，本文协议优于 \cite{Zhang17} 与 \cite{ZZCC21} 所提出的方案，略长于 \cite{ZHZW+23} 中的方案，但增加的比特开销较为有限。
+在 80/128 位安全等级下，密文长度仅增加几十至数百比特，在实际应用中影响较小。
+需要指出的是，尽管 \cite{ZHZW+23} 在密文长度方面略具优势，但其方案既不支持用户匿名性，也存在密钥托管问题；
+相比之下，本文协议在保障用户隐私与实现免密钥托管方面具有明显优势，因此在综合安全性与通信效率的权衡下更具实际应用价值。
+
+\begin{table}[t]
+\centering
+\caption{SAAGKA 与相关协议通信开销对比表}
+\label{saagka_table_communication_comparison}
+\begin{tabular}{ccc}
+\hline
+\textbf{协议} & \textbf{密钥协商消息} & \textbf{密文} \\
+\hline
+
+\cite{Zhang17} & $\mathcal{O}(n)l_{\mathbb{G}_1}$ & $2l_{\mathbb{G}_1} + l_{k}$ \\
+
+\cite{ZHZW+23} & $\mathcal{O}(n) l_{\mathbb{G}_1}$ & $2l_{\mathbb{G}_T} + l_k$ \\
+
+\cite{ZZCC21} & $\mathcal{O}(n)l_{\mathbb{G}_1}$ & $4l_{\mathbb{G}_1} + l_k$ \\
+ 
+本文协议 & $\mathcal{O}(n)l_{\mathbb{G}_1}$ & $2l_{\mathbb{G}_1} + l_{k}$ \\
+
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{实验评估}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\linewidth]{saagka_evaluate.pdf}
+    \caption{SAAGKA 协议各算法计算开销评估图}
+    \label{saagka_fig_algorithm_evaluate}
+\end{figure}
+
+我们进一步对本文协议实例中各核心算法进行了实验评估，以验证其在实际运行环境中的性能表现。
+所有实验均在一台运行 macOS 操作系统、搭载 Apple Silicon 处理器（ARM64 架构）并配备 24~GB 内存的计算平台上完成。
+协议采用 C++ 语言实现，底层密码学运算基于 MIRACL 库构建。
+在实验设置方面，我们分别在 80 比特和 128 比特安全等级下对各算法进行多次独立运行，文中所报告的数据均为多次实验结果的平均值，以减小偶然因素对测量结果的影响。
+实验结果如图~\ref{saagka_fig_algorithm_evaluate} 所示，其中，$N$ 表示所使用矩阵的维度，$n$ 表示群组成员数量。
+需要说明的是，本文协议实例并未对 ${\sf KeyGen}$ 算法给出具体实现方式，因此在实验评估中未对该算法的计算开销进行测量和比较。
+
+由于 {\sf Setup}、{\sf OTKeyGen} 与 {\sf Msg} 算法的计算复杂度与群组规模 $n$ 无关，因此在实验评估中，我们主要分析其运行时间随矩阵维度 $N$ 变化的情况。
+具体而言，图~\ref{saagka_fig_algorithm_evaluate}(a) 展示了 {\sf Setup} 算法中生成单个 $N \times (N+3)$ 矩阵所需的计算时间；
+图~\ref{saagka_fig_algorithm_evaluate}(b) 给出了 {\sf OTKeyGen} 算法生成单个一次性密钥对的运行时间。
+两者的总计算开销取决于系统初始化阶段所预生成的矩阵或密钥对数量，该数量可根据系统存储能力与实际灵活性需求进行合理配置。
+需要强调的是，上述算法均可在离线阶段执行，不会引入在线运行开销，因此对其总计算成本进行估算是合理且可接受的。
+图~\ref{saagka_fig_algorithm_evaluate}(c) 表明 {\sf Msg} 算法的执行时间随 $N$ 线性增长，但整体计算开销仍保持在较低水平。
+即便在 $N=100$ 且安全等级为 128 比特的情况下，用户仍可在 600~ms 内完成一次密钥协商消息的生成，表明该算法在较高参数规模下仍具备良好的可扩展性。
+另一方面，{\sf Agree}、{\sf Encrypt} 与 {\sf Decrypt} 算法的计算复杂度与矩阵维度 $N$ 无关，因此我们重点评估其运行时间随群组规模 $n$ 的变化情况。
+图~\ref{saagka_fig_algorithm_evaluate}(d) 显示，{\sf Agree} 算法的执行时间与 $n$ 呈线性关系，但整体开销依然较低。在 $N=100$ 且安全等级为 128 比特时，用户可在 300~ms 内完成群组密钥的推导。
+此外，图~\ref{saagka_fig_algorithm_evaluate}(e) 与 (f) 表明 {\sf Encrypt} 和 {\sf Decrypt} 算法的执行时间基本保持常量级，且均可在数十毫秒内完成，表现出较高的执行效率。
+
+\section{SAAGKA 协议应用讨论}
+\subsection{应用场景阐述}
+智能交通系统（Intelligent Transportation System, ITS）旨在提升道路安全性与交通运行效率，但在道路交叉口，由于交通参与主体复杂且事故发生率较高，其仍是其中最具挑战性的关键场景之一\cite{BDN24}。
+在交叉口环境中，车辆主要依赖车载传感器进行环境感知，但单车感知能力天然受限，在复杂或遮挡条件下易出现失效。
+为弥补这一不足，协作式路口管理（Cooperative Intersection Management, CIM）\cite{MH02}通过车联网使车辆与路侧单元共享感知信息，从而构建路口的全局视图，实现高效、协同的交通控制。
+该技术也被认为是未来面向网联与自动驾驶车辆的无信号灯路口的重要技术基础 \cite{CE15}。
+
+作为 CIM 的底层通信基础，车联网在提升协同感知能力的同时，也引入了显著的安全与隐私风险。
+在 CIM 场景中，车辆通过公开的车车通信（Vehicle to Vehicle, V2V）与车路通信（Vehicle to Infrastructure, V2I）信道交换实时感知数据，例如环境图像、位置信息与速度信息等。
+这类数据高度敏感，易受到网络攻击者的窃听与分析。攻击者可通过监听公开信道收集车辆信息，进而推断车辆身份或家庭住址等隐私信息\cite{FRFP+07}；
+更为严重的是，攻击者还可能篡改或伪造数据，误导车辆决策，对车辆及乘员安全构成严重威胁 \cite{TRC20}。
+
+针对车联网的安全与隐私问题，已有研究提出了多种防护机制，例如结合假名的数字签名方案 \cite{RH07, ZWDQ+16, BLAL+20}以及群签名方案\cite{CV91, ZWQD+15}。
+然而，这类方法通常难以满足 CIM 对安全性与隐私保护的更高要求，例如无法阻止攻击者持续收集包含丰富车辆信息的通信内容，从而仍可能导致隐私泄露。
+部分工作进一步探索了面向 CIM 的区块链安全机制\cite{BCGF+18, BCGF+20}或基于强化学习的安全方案\cite{DWLW25}，但前者往往由于计算与通信开销过高而难以实际部署，后者则普遍缺乏可解释性与严格的形式化安全保证。
+
+群组密钥协商（GKA）被广泛认为是保障车联网通信安全的一种高效手段\cite{Zhang17}。
+GKA 允许一组成员在开放网络中协商共享的群组密钥，从而建立抗窃听与抗伪造的安全群组通信信道。
+然而，传统 GKA 协议（如\cite{BD94}）在 CIM 场景中仍面临多方面挑战：
+一是对群组成员动态性的支持不足，难以高效应对车辆频繁进出路口所带来的成员变化，并保障前向安全性；
+二是信任假设过强，部分方案依赖集中式可信实体进行密钥分发，存在密钥托管与单点失效风险，且与基于 PKI 的车联网标准体系（如 IEEE~1609.2\cite{IEEE Standard 1609.2} 与 ETSI\cite{ETSI}）不兼容，从而限制了实际部署；
+三是通信开销较高，传统 GKA 通常需要多轮交互并假设所有成员持续在线，在连接间歇、车辆快速流动的 CIM 场景中，容易导致密钥协商失败。
+
+为应对上述挑战，CIM 场景亟需一种安全且高效的群组密钥建立方案。
+该方案应能够支持车辆的动态加入与退出，并实现快速的群组密钥更新以保障前向安全性。
+同时，方案应与基于 PKI 的车联网标准体系兼容，避免密钥托管问题与单点信任风险。
+此外，所提方案不应引入过高的通信轮数，亦不应对节点间的同步性作出过强假设，以确保其在 CIM 场景中的实际可行性与部署效率。
+
+\subsubsection{系统模型}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{Cooperative_Intersection.pdf}
+    \caption{协作式路口 CI 的系统模型图}
+    \label{fig_CI}
+\end{figure}
+
+图~\ref{fig_CI} 展示了协作式路口（Cooperative Intersection, CI）的系统模型。CI 中涉及的主要实体包括：
+\begin{itemize}
+    \item 可信机构 TA。TA 负责为车辆签发（假名）证书。本文假设车辆在参与任何通信之前，已从 TA 获取其对应的（假名）证书。
+    \item 路侧单元（Road Side Units, RSUs）。一个 CI 由多个 RSU 覆盖，这些 RSU 之间通过低时延的有线链路互联。其中，一个 RSU 作为主节点（例如通过选举或预先配置的方式），用于维护关键的公共信息，其余 RSU 作为备份与中继节点，以提升系统的鲁棒性与可用性。
+    \item 车辆（Vehicles）。车辆通过车载传感器感知周围环境，并借助车载单元（On-Board Units, OBUs）进行通信。本文假设 RSU 配置有更高的发射功率，因此其有效通信范围相较车辆更大。
+    \item 环境因素。环境因素包括行人、建筑物等（为简洁起见未在图~\ref{fig_CI} 中示出），车辆与 RSU 对这些环境信息进行感知，并据此影响车辆的驾驶决策。
+\end{itemize}
+
+\subsection{应用方案简述}
+为了解决上述 CIM 场景中安全群组信道建立的挑战，我们在本节中简要说明如何将所提 SAAGKA 协议应用于 CIM 场景，以在车辆节点动态加入的情况下，实现高效而安全的群组通信。
+我们将一个协作式路口划分为三个子区域：\emph{准备区（Preparation Zone）}、\emph{加入区（Joining Zone）}和 \emph{消息区（Messaging Zone）}。
+车辆在进入消息区之前需完成群组会话密钥的获取。
+具体而言，当车辆 $\mathcal{U}$ 进入准备区时，由于发射功率受限，其消息无法直接到达 RSU，但可以接收来自领导 RSU 的广播信息，包括系统参数、当前群组成员信息以及群组加密密钥等。
+当 $\mathcal{U}$ 进入加入区后，其向周围广播密钥协商消息以加入群组会话，并派生自身的加解密密钥对，从而获得群组会话密钥。
+最后，在通信最为频繁的消息区内，$\mathcal{U}$ 使用群组会话密钥对发送的消息进行加密，并对接收的消息进行解密。
+
+我们将本节所提方案称为\emph{协作路口安全群组通信（Cooperative Intersection-Secure Group Communication）}方案。
+该方案由三个阶段组成：\emph{全局初始化（Global Setup）}、\emph{注册（Enrollment）}和 \emph{密钥建立（Key Establishment）}。
+在第一阶段，由 TA 生成并发布可复用的系统参数列表。
+在第二阶段，车辆与 RSU 向 TA 完成注册流程，具体包括生成各自的公私钥对并获取相应证书。
+在本文方案中，每辆车同时拥有两类密钥对：一类是与其真实身份绑定的长期注册密钥对，另一类是若干一次性使用的假名密钥对。
+本文将 PKI 视为安全且可靠的系统组件，并假设其透明运行。换言之，不失一般性地假设车辆或 RSU 在生成新密钥对后均会向 CA 申请对应的（假名）证书，且在参与密钥协商时始终携带其公钥及对应证书以保证身份真实性。
+因此，本文不再显式描述证书的申请、获取与出示过程，而默认其在车辆或 RSU 参与密钥协商之前已自动完成。
+在最后的密钥建立阶段，车辆依次经过上述三个子区域，并在 RSU 的协调下建立安全的群组通信信道。
+各阶段的具体流程将在下文详细说明。
+
+\subsubsection{全局初始化}
+TA 执行 $\Pi_{\rm SAAGKA}.{\sf Setup}$ 算法，
+生成并公开系统参数
+$\Omega = (q, \mathbb{G}_1, \mathbb{G}_T, \hat{e}, g, g_0, \linebreak h_1,\ldots, h_L, H_1, H_2, {\bf A}_1, \ldots, {\bf A}_N)$。
+此外，TA 选择一个满足定义~\ref{definition_signature} 的数字签名方案 $\Pi_{\rm Sig}$。
+上述系统参数在系统生命周期内可被重复使用。
+
+\subsubsection{注册}
+车辆 $\mathcal{U}_i$ 首先将系统参数 $\Omega$ 预加载至本地存储中，
+随后执行如下步骤：
+\begin{enumerate}
+  \item 调用 $\Pi_{\sf SAAGKA}.{\sf KeyGen}$ 算法生成其长期密钥对
+  $(ipk_i, isk_i)$，该密钥对与车辆的真实身份 $id_{\mathcal{U}_i}$ 绑定；
+
+  \item 多次调用 $\Pi_{\sf SAAGKA}.{\sf OTKeyGen}$ 生成若干一次性密钥对
+  $\{(PID_{ij}, {\bf pk}_{ij}, {\bf sk}_{ij})\}$，
+  其中每个 ${PID}_{ij}$ 表示由 TA 分配的与 ${\bf pk}_{ij}$ 绑定的假名标识。
+\end{enumerate}
+
+类似地，每个 RSU $\mathcal{R}_i$ 也将系统参数 $\Omega$ 预加载至本地存储中，
+并调用算法 $\Pi_{\sf Sig}.{\sf KeyGen}$ 生成其长期密钥对 $(rpk_i, rsk_i)$，该密钥对与其身份 $id_{\mathcal{R}_i}$ 绑定。
+
+\subsubsection{密钥建立}
+在该阶段，在主 RSU 的协调下，车辆在 CI 内部建立动态的安全群组通信信道。
+该阶段由四个子协议组成：\emph{准备（Preparation）}、\emph{加入（Joining）}、\emph{会话密钥分发（Session Key Distribution）}和 \emph{会话密钥更新（Session Key Update）}。
+下面分别对各子协议进行详细说明。
+
+\smallskip\noindent
+\emph{准备}子协议。
+该子协议用于使车辆在进入准备区时获取当前正在使用的群组加密密钥。
+在本文方案中，一个 CI 内可能同时存在多个群组。
+对于每一个群组，主 RSU $\mathcal{R}$ 会维护一条记录
+$(sid_{\vartheta}, \eta_{\vartheta}, {\bf ek}_{\vartheta}, \widetilde{{\bf A}}_{\vartheta})$，其中：
+$sid_{\vartheta}$ 表示由 $\mathcal{R}$ 在群组会话初始化时分配的会话标识符
+（需要指出的是，$sid_{\vartheta}$ 编码了 $id_{\mathcal{R}}$、会话的过期时间，
+以及一个规模参数 $j$，用于指示该会话基于 $T_j \times (T_j+3)$ 的矩阵 ${\bf A}_j$ 生成）；
+$\eta_{\vartheta}$ 表示当前群组成员数量；
+${\bf ek}_{\vartheta}$ 表示当前的群组加密密钥；
+$\widetilde{{\bf A}}_{\vartheta}$ 为一个 $(T_j+1)\times(T_j+3)$ 的矩阵，其形式如下：
+\[
+    \begin{pmatrix}
+    \emptyset & \ldots & {z}_{{\vartheta} 1 \eta} & {z}_{{\vartheta} 1 (\eta+1)} & \ldots & {z}_{{\vartheta} 1T_j} & {u}_{{\vartheta}1} &{\bf pk}_{{\vartheta} 1} \\
+    \vdots & \ddots & \vdots & \vdots & \vdots & \vdots & \vdots & \vdots\\
+    {z}_{{\vartheta} \eta 1} & \ldots & \emptyset & {z}_{{\vartheta} \eta (\eta+1)} & \ldots & {z}_{{\vartheta} \eta T_j} & {u}_{{\vartheta} \eta} & {\bf pk}_{{\vartheta} \eta} \\
+    \tilde{z}_{j(\eta +1)1} & \ldots & \tilde{z}_{j(\eta+1)\eta} & \emptyset & \ldots & \tilde{z}_{j(\eta+1)T_j} & \tilde{u}_{j (\eta+1)} & \tilde{\bf k}_{j (\eta+1)} \\
+    \vdots & \vdots & \vdots & \vdots & \ddots & \vdots & \vdots & \vdots\\
+    \tilde{z}_{j T_j 1} & \ldots & \tilde{z}_{j T_j \eta} & \tilde{z}_{j T_j (\eta+1)} & \ldots  & \emptyset & \tilde{u}_{j T_j} & \tilde{\bf k}_{j T_j} \\
+    \tilde{d}_{{\vartheta} 1} & \ldots & \tilde{d}_{{\vartheta} \eta} & \tilde{d}_{{\vartheta}(\eta+1)} & \ldots & \tilde{d}_{{\vartheta} T_j} & \lambda_{\vartheta} & \mu_{\vartheta}
+    \end{pmatrix}
+\]
+其中，对于 $1\le i\le \eta$，
+$(\{z_{{\vartheta}ik}\}_{1\le k\le T_j,\,k\neq i}, u_{{\vartheta} i})$
+表示第 $i$ 个群组成员广播的密钥协商消息，
+该消息应为算法 $\Pi_{\rm SAAGKA}.{\sf Msg}$ 的输出，
+且 ${\bf pk}_{{\vartheta} i}=(y_{\vartheta i1},y_{\vartheta i2})$
+为其对应使用的一次性假名公钥；
+对于 $\eta+1\le i\le T_j$，
+$(\{\tilde{z}_{jik}\}_{1\le k\le T_j,\,k\neq i},\tilde{u}_{ji},\tilde{\bf k}_{ji})$
+为矩阵 ${\bf A}_j$ 的第 $i$ 行，其中
+$\tilde{\bf k}_{ji}=(\tilde{y}_{ji1},\tilde{y}_{ji2})$。
+此外，对于 $1\le k\le T_j$，有
+\(
+\tilde{d}_k=
+(\prod_{i=1,i\neq k}^{\eta} z_{\vartheta ik})
+(\prod_{i=\eta+1,i\neq k}^{T_j}\tilde{z}_{jik}),
+\)
+并定义变量
+\(
+\lambda_{\vartheta}=
+(\prod_{i=1}^{\eta} u_{\vartheta i})
+(\prod_{i=\eta+1}^{T_j}\tilde{u}_{ji})
+\)，\linebreak
+\(
+\mu_{\vartheta}=
+\hat{e}(
+(\prod_{i=1}^{\eta} y_{\vartheta i1}y_{\vartheta i2}^{v_{\vartheta i}})
+(\prod_{i=\eta+1}^{T_j}\tilde{y}_{ji1}\tilde{y}_{ji2}^{\tilde{v}_{ji}}),
+g_0
+),
+\)
+其中
+$v_{\vartheta i}=H_1(sid_{\vartheta},{\bf pk}_{\vartheta i},u_{\vartheta i})$
+$(1\le i\le \eta)$，
+$\tilde{v}_{ji}=H_1({\tt null},\tilde{\bf k}_{ji},\tilde{u}_{ji})$
+$(\eta+1\le i\le T_j)$。
+
+在 CI 内，主 RSU $\mathcal{R}$ 周期性地广播心跳消息，用于汇总并公布当前所有活跃群组的状态，从而保证系统中各实体的一致性。
+设 $\mathcal{R}$ 持有长期密钥对 $(rpk,rsk)$，且当前存在 $\delta$ 个活跃群组会话
+$sid_1,\ldots,sid_\delta$\footnote{为简化表述，下文直接以会话标识符 $sid$ 指代对应的群组会话。}。
+则 $\mathcal{R}$ 周期性广播心跳消息
+\(
+M=(sid_1,\eta_1,{\bf ek}_1)\parallel\cdots\parallel(sid_\delta,\eta_\delta,{\bf ek}_\delta)\parallel V,
+\)
+并附带签名 $\sigma_M$，
+其中 $V$ 为用于验证群组会话密钥正确性的\emph{（群组会话）密钥校验值}，
+$\sigma_M$ 为 $\Pi_{\rm Sig}.{\sf Sign}(rsk,M)$ 的输出。
+需要指出的是，上述记录将随着群组变化而动态更新。
+一方面，每个群组会话 $sid_{\vartheta}$ 均被分配一个过期时间；
+当会话过期时，$\mathcal{R}$ 删除对应记录
+$(sid_{\vartheta},\eta_{\vartheta},{\bf ek}_{\vartheta},\widetilde{{\bf A}}_{\vartheta})$，
+并在后续心跳消息中将其移除，此时该群组被视为已离开。
+另一方面，当现有群组的可用成员槽位即将耗尽、从而可能阻止新车辆加入时，
+$\mathcal{R}$ 将选择合适规模的矩阵 ${\bf A}_j$ 初始化新的群组会话，
+并创建新的记录
+$(sid_{\delta+1},\eta_{\delta+1},{\bf ek}_{\delta+1},\widetilde{{\bf A}}_{\delta+1})$。
+
+当车辆 $\mathcal{U}_i$ 进入准备区后，其接收来自 $\mathcal{R}$ 的广播消息 $(M,\sigma_M)$，
+随后调用
+$\Pi_{\rm Sig}.{\sf Verify}(rpk,M,\sigma_M)$
+验证签名的正确性。若验证通过，则 $\mathcal{U}_i$ 将 $M$ 存储于本地；
+否则直接丢弃该消息。
+
+\smallskip\noindent
+\emph{加入}子协议。
+该子协议用于使车辆 $\mathcal{U}_i$ 在加入区内加入某一群组会话。
+协议完成后，$\mathcal{U}_i$ 将获得其对应的加解密密钥对，而已有群组成员则相应地更新其加密密钥和/或解密密钥。
+假设 $\mathcal{U}_i$ 希望加入群组会话 $sid_{\vartheta}$，
+其对应的群组记录为
+$(sid_{\vartheta}, \eta_{\vartheta}, {\bf ek}_{\vartheta}, \widetilde{{\bf A}}_{\vartheta})$，
+其中 ${\bf ek}_{\vartheta}=(\lambda_{\vartheta},\mu_{\vartheta})$，
+且 $sid_{\vartheta}$ 中编码了规模参数 $j$。
+该子协议具体执行过程如下。
+
+\emph{步骤 1：}
+车辆 $\mathcal{U}_i$ 执行如下操作：
+\begin{enumerate}
+  \item 设置 $I=\eta_{\vartheta}+1$；
+
+  \item 调用
+  $\Pi_{\rm SAAGKA}.{\sf Msg}(sid_{\vartheta},{\bf pk},{\bf sk},I)$，
+  生成
+  \(
+  msg_I = (u_I,\{z_{Ik}\}_{1\le k\le T_j,\,k\neq I}),
+  \)
+  其中 $({\bf pk},{\bf sk})$ 为 $\mathcal{U}_i$ 尚未使用的一次性假名密钥对，
+  对应假名为 $PID$；
+
+  \item 广播消息 $(sid_{\vartheta},PID,msg_I)$ 并保留秘密值 $z_{II}$，该值将在后续用于派生其群组解密密钥。
+
+  \item 计算
+  \(
+  \tilde{\lambda}_{\vartheta}
+  =\lambda_{\vartheta}\cdot u_I\tilde{u}_{jI}^{-1}
+  \)以及
+  \(
+  \tilde{\mu}_{\vartheta}
+  =\mu_{\vartheta}\cdot
+  \hat{e}(
+  (y_1y_2^{v})\cdot(\tilde{y}_{jI1}\tilde{y}_{jI2}^{\tilde{v}_{jI}})^{-1}
+  g_0
+  )
+  \)，
+  其中 $v=H_1(sid_{\vartheta},{\bf pk},u_I)$，
+  $\tilde{v}_{jI}=H_1({\tt null},\tilde{\bf k}_{jI},\tilde{u}_{jI})$。
+\end{enumerate}
+
+\emph{步骤 2：}
+主 RSU $\mathcal{R}$ 在接收到 $msg_I$ 后，执行如下操作：
+\begin{enumerate}
+  \item 若会话 $sid_{\vartheta}$ 中槽位值 $I$ 已被占用，则中止协议。
+
+  \item 采用批量验证技术\cite{CY07}验证 $msg_I$ 的有效性。
+  具体而言，$\mathcal{R}$ 选取
+  $r_1,\ldots,r_{T_j} \in \mathbb{Z}_q^{*}$，
+  并检查
+  \(
+  \hat{e}(\prod_{k=1,\,k\neq I}^{T_j} z_{Ik}^{r_k},g)
+  =
+  \hat{e}(g_0^{\sum_{k=1,\,k\neq I}^{T_j} r_k},y_1y_2^{v})
+  \cdot
+  \hat{e}(\prod_{k=1,\,k\neq I}^{T_j} h_k^{r_k},u_I)
+  \)
+  是否成立
+  其中 $v=H_1(sid_{\vartheta},{\bf pk},u_I)$。
+  若验证通过，则将群组加密密钥更新为
+  ${\bf ek}'_{\vartheta}=(\lambda'_{\vartheta},\mu'_{\vartheta})$，
+  其中
+  \(
+  \lambda'_{\vartheta}
+  =\lambda_{\vartheta}\cdot u_I\tilde{u}_{jI}^{-1},
+  \mu'_{\vartheta}
+  =\mu_{\vartheta}\cdot
+  \hat{e}(
+  (y_1y_2^{v})\cdot(\tilde{y}_{jI1}\tilde{y}_{jI2}^{\tilde{v}_{jI}})^{-1},
+  g_0
+  )
+  \)；
+  否则中止协议。
+
+  \item 将 $\widetilde{{\bf A}}_{\vartheta}$ 的第 $I$ 行替换为
+  $(\{z_{Ik}\}_{1\le k\le T_j,\,k\neq I},u_I,{\bf pk})$，
+  并更新
+  \(
+  \tilde{d}'_{\vartheta k}
+  =\tilde{d}_{\vartheta k} z_{Ik}\tilde{z}_{jIk},
+  \)
+  记更新后的矩阵为 $\widetilde{{\bf A}}'_{\vartheta}$。
+
+  \item 将群组成员数更新为
+  $\eta'_{\vartheta}=\eta_{\vartheta}+1$，
+  并将群组记录更新为
+  $(sid_{\vartheta},\eta'_{\vartheta},{\bf ek}'_{\vartheta},\widetilde{{\bf A}}'_{\vartheta})$。
+
+  \item 广播响应消息
+  $R=(sid_{\vartheta},I,\tilde{d}'_{\vartheta I},{\bf ek}'_{\vartheta})$，
+  并附带签名 $\sigma_R$，
+  $\sigma_R$ 来自于调用算法 $\Pi_{\rm Sig}.{\sf Sign}(rsk,R)$ 的输出。
+\end{enumerate}
+
+\emph{步骤 3：}
+CI 车辆在接收到 $(R,\sigma_R)$ 后，首先调用 $\Pi_{\rm Sig}.{\sf Verify}$ 验证签名的正确性。
+若验证失败则中止；否则根据以下情形继续执行：
+\begin{itemize}
+  \item \emph{情形 1：}
+  对于加入车辆 $\mathcal{U}_i$，若满足 $\tilde{\lambda}_{\vartheta}=\lambda'_{\vartheta}$
+  且 $\tilde{\mu}_{\vartheta}=\mu'_{\vartheta}$，
+  则其设置群组解密密钥为
+  ${\bf dk}_{\vartheta I}=dk_{\vartheta I}=\tilde{d}'_{\vartheta I}z_{II}$，
+  并接受 ${\bf ek}'_{\vartheta}$ 作为会话 $sid_{\vartheta}$ 的最新群组加密密钥。
+
+  \item \emph{情形 2：}
+  对于 $sid_{\vartheta}$ 中槽位值为 $k$、
+  当前解密密钥为 ${\bf dk}_{\vartheta k}=d_{\vartheta k}$ 的车辆 $\mathcal{U}_k$：
+  \begin{enumerate}
+    \item 验证
+    \(
+    \lambda'_{\vartheta}
+    =\lambda_{\vartheta}\cdot u_I\tilde{u}_{jI}^{-1},
+    \mu'_{\vartheta}
+    =\mu_{\vartheta}\cdot
+    \hat{e}(
+    (y_1y_2^{v})\cdot(\tilde{y}_{jI1}\tilde{y}_{jI2}^{\tilde{v}_{jI}})^{-1},
+    g_0
+    )
+    \)，
+    其中 $v=H_1(sid_{\vartheta},{\bf pk},u_I)$，
+    $\tilde{v}_{jI}=H_1({\tt null},\tilde{\bf k}_{jI},\tilde{u}_{jI})$。
+    若验证失败则中止。
+
+    \item 计算
+    $d'_{\vartheta k}=d_{\vartheta k} z_{Ik}\tilde{z}_{jIk}^{-1}$，
+    并检查
+    $\hat{e}(d'_{\vartheta k},g)=\mu'_{\vartheta}\hat{e}(\lambda'_{\vartheta},h_k)$ 是否成立。
+    若验证通过，则设置
+    ${\bf dk}_{\vartheta k}=d'_{\vartheta k}$，
+    并接受 ${\bf ek}'_{\vartheta}$ 作为会话 $sid_{\vartheta}$ 的最新群组加密密钥；
+    否则中止。
+  \end{enumerate}
+
+  \item \emph{情形 3：}
+  对于不属于会话 $sid_{\vartheta}$ 的车辆，
+  其仅需接受 ${\bf ek}'_{\vartheta}$ 作为该会话更新后的加密密钥，
+  并据此更新本地存储状态。
+\end{itemize}
+
+我们注意到，\emph{加入}子协议本质上将 $\mathcal{R}$ 作为协调者，
+组织 CI 中的车辆执行
+$\Pi_{\rm SAAGKA}.{\sf Msg}$ 与 $\Pi_{\rm SAAGKA}.{\sf Agree}$ 算法，
+从而协同派生群组的加密密钥与解密密钥。
+
+\smallskip\noindent
+\emph{会话密钥分发}子协议。
+该子协议用于向 CI 内的所有车辆分发群组会话密钥。
+会话密钥的分发者可根据不同策略进行选取。本文规定：由会话标识符按字典序最小的群组中占据第一个槽位的成员
+负责会话密钥的封装与分发。
+假设当前存在 $\delta$ 个群组 $sid_1,\ldots,sid_\delta$，其中 $sid_{\vartheta}$ 为字典序最小的会话标识符，
+且 $sid_{\vartheta}$ 的第一个成员为车辆 $\mathcal{U}_i$。
+该子协议执行过程如下。
+
+\emph{步骤 1：}
+车辆 $\mathcal{U}_i$ 执行如下操作：
+\begin{enumerate}
+  \item 随机选择群组会话密钥
+  $K \in \{0,1\}^*$，
+  并生成会话密钥校验值
+  $V=(h_K,sid_{\vartheta}, \linebreak n,t,PID_{ij},\sigma_V)$，
+  其中 $h_K=H_1(K)$ 作为 $K$ 的验证信息，
+  $n$ 为密钥版本号（初始为 $1$），
+  $t$ 为时间戳，
+  $PID_{ij}$ 为 $\mathcal{U}_i$ 在加入 $sid_{\vartheta}$ 时所使用的一次性密钥对
+  $({\bf pk}_{ij},{\bf sk}_{ij})$ 对应的假名，
+  且 $\sigma_V$ 为调用
+  \(
+  \Pi_{\rm Sig}.{\sf Sign}
+  ({\bf sk}_{ij},(h_K,sid_{\vartheta},n,PID_{ij}))
+  \)
+  的输出结果；
+
+  \item 调用
+  \(
+  \Pi_{\rm SAAGKA}.{\sf Encrypt}
+  (K,\{{\bf ek}_k\}_{1\le k\le\delta})
+  \)
+  生成 ${\bf c}$，并向 CI 内广播消息 $({\bf c},V)$。
+\end{enumerate}
+
+\emph{步骤 2：}
+CI 内的车辆在接收到 $({\bf c},V)$ 后，其中 $V=(h_K,sid_{\vartheta},n,t,PID_{ij},\sigma_V)$，
+首先调用
+$\Pi_{\rm Sig}.{\sf Verify}$
+验证签名 $\sigma_V$ 的正确性。若验证失败，则中止协议；否则根据以下情形继续执行：
+\begin{itemize}
+  \item \emph{情形 1：}
+  对于主 RSU $\mathcal{R}$，其接受 $V$ 并更新本地存储的会话密钥校验值，随后将 $V$ 纳入后续广播的心跳消息 $M$ 中。
+
+  \item \emph{情形 2：}
+  对于已完成 \emph{加入} 子协议的车辆 $\mathcal{U}$，
+  假设其为会话 $sid_{\varpi}$ 中的第 $l$ 个成员，且已派生群组解密密钥 ${\bf dk}_{\varpi l}$，
+  则其计算
+  \(
+  \Pi_{\rm SAAGKA}.{\sf Decrypt}({\bf c},{\bf dk}_{\varpi l})
+  \)
+  获得 $K$。
+  若 $K=\perp$ 或 $H_1(K)\neq h_K$，
+  则中止协议；
+  否则接受 $K$ 作为群组会话密钥。
+  当 $\mathcal{U}$ 进入消息区后，
+  即使用 $K$ 进行安全通信。
+  需要指出的是，
+  $\mathcal{U}$ 可能由于通信范围受限而无法直接接收来自 $\mathcal{U}_i$ 的 ${\bf c}$。
+  在这种情况下，
+  $\mathcal{U}$ 可向附近已获得 $K$ 的车辆请求会话密钥，
+  由其计算
+  \(
+  \Pi_{\rm SAAGKA}.{\sf Encrypt}(K,{\bf ek}_{\varpi})
+  \)
+  生成 ${\bf c}'$，并将 ${\bf c}'$ 安全转发给 $\mathcal{U}$。
+\end{itemize}
+
+\smallskip\noindent
+\emph{会话密钥更新}子协议。
+该子协议用于处理群组会话密钥的更新。
+密钥更新既可以由主动触发（例如当前会话密钥发生泄露），也可以由被动触发（例如新车辆加入群组或会话达到生命周期末尾）。
+任意群组成员均可发起密钥更新，且可能存在多个成员同时尝试更新的情况，从而导致并发更新冲突或过于频繁的密钥更新。
+本子协议通过领导 RSU $\mathcal{R}$ 的协调机制解决上述问题。
+假设当前 CMIX 中存在 $\delta$ 个群组会话 $sid_1,\ldots,sid_{\delta}$，
+且 $\mathcal{R}$ 当前维护的会话密钥校验值为
+$V=(h_K,sid_{\vartheta},n,t,PID_{ij},\sigma_V)$。
+该子协议具体执行过程如下。
+
+\emph{步骤 1：}
+属于会话 $sid_{\vartheta'}$ 的车辆 $\mathcal{U}'_i$
+若希望更新群组会话密钥，则其首先按照\emph{会话密钥分发}的步骤~1选取新的会话密钥 $K'_i$ 并构造新的校验值 $V'_i$，随后广播更新消息 $({\bf c}'_i,V'_i)$。
+其中：
+密文 ${\bf c}'_i$ 由车辆运行
+$\Pi_{\rm SAAGKA}.{\sf Encrypt}(K'_i,\{{\bf ek}_k\}_{1\le k\le\delta})$
+生成；
+$V'_i=(h_{K'_i},sid_{\vartheta'},n'_i,t'_i,PID'_{ij},\sigma_{V'_i})$，
+其中 $h_{K'_i}=H_1(K'_i)$，
+$n'_i=n+1$ 为新的密钥版本号，
+$t'_i$ 为时间戳，
+$PID'_{ij}$ 为 $\mathcal{U}'_i$ 用于本次更新所使用一次性密钥对对应的假名标识，
+$\sigma_{V'_i}$ 由车辆运行
+$\Pi_{\rm Sig}.{\sf Sign}({\bf sk}'_{ij},(h_{K'_i},sid_{\vartheta'},n'_i,PID'_{ij}))$
+生成（其中 ${\bf sk}'_{ij}$ 为对应一次性私钥）。
+
+\emph{步骤 2：}
+为控制密钥更新频率，
+$\mathcal{R}$ 维护一个长度为 $T$ 的时间窗口，并可根据 CMIX 的实时车辆密度动态调整 $T$，保证任意长度为 $T$ 的时间窗口内至多只有一次密钥更新生效。
+当 $\mathcal{R}$ 接收到来自 $\mathcal{U}'_i$ 的消息 $({\bf c}'_i,V'_i)$ 后，执行如下操作：
+\begin{enumerate}
+  \item 若 $n'_i\neq n+1$ 或 $t'_i-t<T$，
+  则丢弃该消息并中止处理。
+
+  \item 运行
+  $\Pi_{\rm Sig}.{\sf Verify}(rpk,(h_{K'_i},sid_{\vartheta'},n'_i,PID'_{ij}),\sigma_{V'_i})$
+  验证 $\sigma_{V'_i}$ 的正确性。
+  若验证失败则中止；
+  否则接受 $V'_i$，
+  并用其替换当前存储的校验值 $V$。
+  随后，$\mathcal{R}$ 在后续心跳消息中使用 $V'_i$ 取代原有的 $V$。
+\end{enumerate}
+
+需要指出的是，
+上述过程隐式地保证 $\mathcal{R}$ 在同一时间窗口内仅接受一条有效的密钥更新请求，其余并发的更新请求将被忽略，从而避免并发密钥更新冲突。
+同时，$\mathcal{R}$ 全程仅充当协调者，无法获得任何关于群组会话密钥的信息，因此也无法访问群组通信内容。
+
+\emph{步骤 3：}
+CMIX 内的每一车辆 $\mathcal{U}$
+暂存所有已接收到且满足 $n'_i>n$ 的更新消息 $({\bf c}'_i,V'_i)$。
+当车辆 $\mathcal{U}$ 从 $\mathcal{R}$ 广播的心跳消息 $M$ 中获知会话密钥校验值已由 $V$ 更新为 $V'_i$ 后，
+其按照\emph{会话密钥分发}的步骤~2（情形~2）
+运行 $\Pi_{\rm SAAGKA}.{\sf Decrypt}$ 获得更新后的群组会话密钥，
+并丢弃所有冗余的密钥更新消息（即未被 $\mathcal{R}$ 接受的更新请求）。
+
+\subsubsection{应用方案安全性简述}
+本节对 CI-SGC 协议所提供的安全性与隐私保护能力进行简述。
+CI-SGC 包含两类安全信道：一类是通过执行 SAAGKA 建立的非对称安全信道，
+另一类是基于派生得到的群组会话密钥建立的对称安全信道。
+对称信道的安全性从根本上依赖于非对称信道的安全性，整体结构可视为一种密钥封装式的构造。
+SAAGKA 协议满足机密性、已知密钥安全性和前向安全性，从而防止攻击者破坏非对称信道的安全性，并进一步保障由群组会话密钥保护的对称通信内容的机密性。
+此外，所设计的密钥更新子协议能够持续增强对称信道的安全性与密钥新鲜性。
+
+CI-SGC 协议同时具备良好的隐私保护能力，这主要得益于假名机制的引入。
+在协议执行过程中，车辆以假名而非真实身份参与群组会话并穿越协作式路口，使攻击者难以从通信行为中推断假名背后的真实身份。
+更进一步地，本文协议中每个假名仅使用一次：
+车辆在离开 CI 后即丢弃当前假名并准备新的假名，从而有效防止假名链接攻击这一车联网场景中的常见隐私威胁。
+此外，由于所有 V2V 与 V2I 通信均经过加密，被动窃听者无法获取任何关于通信明文的信息。
+
+\subsubsection{应用方案效率说明}
+本节通过仿真实验对 CI-SGC 协议的效率进行评估。
+所有实验均在一台运行 macOS 系统、搭载 Apple Silicon 处理器（ARM64 架构）且配备 24~GB 内存的平台上完成。
+协议采用 C++ 实现，其中网络行为通过 NS-3 进行仿真，密码学运算基于 MIRACL 库实现。
+每组实验均重复执行多次，文中给出的结果为多次运行的平均值，且每次仿真持续 600~s。
+
+实验中采用 SSP 椭圆曲线，并分别在 80 比特与 128 比特两种安全等级下进行评估。
+无线信道带宽设置为 6~Mbps。
+为同时覆盖低速与高速交通场景，车辆速度在 1--20~m/s 范围内变化。
+RSU 的发射功率设置高于车辆，以保证更大的通信覆盖范围——RSU 通信半径约为 500~m，车辆通信半径约为 300~m，
+该设置与已有工作保持一致\cite{RH07}。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{key_estab.pdf}
+    \caption{CI-SGC 方案密钥建立阶段效率评估图}
+    \label{fig_CI_key_estab_timecost}
+\end{figure}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{join.pdf}
+    \caption{CI-SGC 方案加入子协议细粒度效率评估图}
+    \label{fig_CI_joining_timecost}
+\end{figure}
+
+由于 \emph{全局初始化} 阶段与 \emph{注册} 阶段均可在离线环境下完成，不会对系统的在线运行效率产生影响，因此本文不对这两个阶段进行效率评估。
+相较之下，\emph{密钥建立} 阶段属于协议的核心执行过程，也是整体时间复杂度的主要来源。
+因此，我们对该阶段的运行性能进行了重点分析与实验评估。具体而言，我们分别测量了该阶段中各子协议的执行时间。
+图~\ref{fig_CI_key_estab_timecost} 给出了群组规模与各子协议执行时间之间的关系。
+结果表明，\emph{准备}、\emph{会话密钥分发} 以及 \emph{会话密钥更新} 的执行时间均与群组规模无关，
+即使在 CI 内车辆密度较高的情况下仍能保持较高效率。
+其中，在 80 比特与 128 比特安全等级下，\emph{会话密钥分发} 与 \emph{会话密钥更新}
+的时间开销分别约为 7~ms 与 23~ms，表明车辆能够快速完成群组密钥的建立与更新。
+\emph{加入} 子协议同样具有较高效率：在 80 比特安全等级下，即使群组规模达到 100，车辆仍可在约 120~ms 内完成加入过程。
+
+由于 \emph{加入} 是最耗时、同时也是支持动态成员管理与已知密钥安全性的关键子协议，
+我们对其进行了更为细粒度的评估，结果如图~\ref{fig_CI_joining_timecost} 所示。
+具体而言，我们分别测量了加入车辆（Joining--Step~1）、
+主 RSU（Joining--Step~2）以及现有群组成员（Joining--Step~3）在不同群组规模下的计算开销。
+实验结果表明，仅加入车辆的计算开销随群组规模显著增长，而主 RSU 及现有群组成员（占绝大多数）的开销始终保持较低水平。
+尽管从理论上看 RSU 的时间复杂度为 $\mathcal{O}(n)$，
+但其实际执行时间仅随群组规模缓慢增长。
+在仿真中，现有群组成员的执行时间在 80/128 比特安全等级下通常低于 3/15~ms。
+这些结果表明，整体加入流程仍然高效，且现有群组成员仅需付出极小的计算代价即可完成非对称密钥的更新。
+
+\begin{table}[ht]
+\centering
+\caption{CI-SGC 方案带宽开销评估表}
+\label{table_bandwidth_cost}
+\begin{tabular}{ll}
+\toprule
+\textbf{消息类型} & \textbf{长度（80/128-bit）} \\
+\midrule
+心跳消息 & 386/1026 bytes \\
+加入消息 & $28+192n$/$28+576n$ bytes \\
+密钥分发 & 500/1268 bytes \\
+密钥更新 & 500/1268 bytes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+此外，我们还从消息比特长度的角度评估了 CI-SGC 协议的带宽开销，
+结果如表~\ref{table_bandwidth_cost} 所示，其中 $n$ 表示群组规模。
+为保证仿真结果的实际可行性，统计数据中已包含必要的协议头部开销。
+由于 \emph{全局初始化} 与 \emph{注册} 可离线完成，本节重点关注 \emph{密钥建立} 阶段的带宽消耗。
+在仿真中，$\mathbb{G}_1$ 群元素在 80/128 比特安全等级下的大小分别为 192/576~bytes，
+而 $\mathbb{G}_T$ 群元素的大小分别为 128/384~bytes。
+可以观察到，心跳消息、密钥分发消息与密钥更新消息的长度均与群组规模无关。
+相比之下，加入消息包含 $T_l$ 个 $\mathbb{G}_1$ 群元素，
+其长度随群组规模线性增长，因此不建议构造规模过大的群组（例如超过 100 个成员）。
+为模拟拥挤场景，我们仿真了超过 200 辆车辆穿越 CI 并使用 CI-SGC 协议建立群组密钥的过程，设置群组规模为 50，且最多同时存在 5 个并行群组。
+实验结果表明，在 80/128-bit 安全等级下，车辆完成一次加入操作分别需要约 63/387~ms，对应的加入消息大小约为 9.6/28.8~KB。
+
+\section{本章小结}
+本章针对能够保障消息单轮可达、但网络不可靠程度相对较轻的应用环境，提出了一种可伸缩的非对称群组密钥协商协议 SAAGKA。
+该协议允许一组用户仅通过单轮交互即可建立群组密钥，通信复杂度较低，并隐式支持群组成员的动态加入；
+同时，通过引入假名机制，在协议执行过程中有效保护用户身份隐私不被泄露。
+在理论方面，本文给出了 SAAGKA 的形式化安全定义与安全模型，并构造了具体的协议实例，在随机谕言机模型下基于椭圆曲线 CDH 假设与 $\kappa$-BDHE 假设完成安全性规约，证明协议满足密钥保密性、前向安全性等核心安全性质。
+此外，该协议在 PKI 体制下构造，从而避免了密钥托管问题。
+最后，通过效率评估与仿真实验对协议实例进行了验证，并以车联网协作路口管理为应用场景进行分析，结果表明所提协议具备较高的效率与良好的可部署性。
+
+\chapter{总结与展望}
+
+\section{总结}
+
+本文围绕不可靠网络环境中的动态群组密钥协商问题展开研究，系统分析了现有 GKA 协议在动态成员环境、通信稳定性受限以及成员频繁变更等条件下面临的性能瓶颈与安全挑战。
+在此基础上，本文从非交互式与非对称构造的角度出发，提出了两类高效的群组密钥协商协议，并对其安全性与效率进行了系统性的理论分析与实验评估。
+
+首先，本文提出了一种非交互式非对称群组密钥协商协议 FNIAGKA，并给出了相应的安全模型与协议实例。
+该协议允许成员在无需额外交互的前提下，仅依赖公开信息与自身私钥完成群组密钥的计算。
+同时，该协议支持在高度动态群组环境下的密钥更新操作，包括成员加入、成员退出以及群组分裂与合并等复杂群操作。
+此外，协议结构支持根据实际应用需求灵活调整系统参数规模，从而适配存储或计算资源受限的终端设备。
+本文在标准模型下，基于 $k$-BDHE 假设对协议实例进行了严格的安全性规约证明，证明其满足密钥保密性等核心安全性质，并进一步分析了 FNIAGKA 协议在无人机自组织网络场景中的实际应用可行性。
+理论分析与实验评估结果表明，所提方案在计算开销方面显著优于现有非交互式 GKA 协议。
+
+其次，针对网络不可靠程度相对较低且仍需支持成员动态加入的应用环境，本文设计了可伸缩的单轮非对称群组密钥协商协议 SAAGKA。
+该协议仅需群组成员单轮交互即可完成密钥协商，在保持低通信复杂度的同时支持成员的动态加入，并在 PKI 体系下有效避免了密钥托管问题。
+此外，协议借助假名机制对用户身份隐私进行保护。
+本文在随机谕言机模型下，基于 CDH 假设与 $k$-BDHE 假设对协议实例进行了安全性规约证明，证明其满足密钥保密性、前向安全性等核心安全性质，并讨论了 SAAGKA 协议在车联网协作路口管理场景中的应用潜力。
+理论分析与实验评估结果表明，该协议在计算开销与通信开销方面均具有良好的可行性与可扩展性。
+
+总体而言，本文面向不可靠网络环境，在认证群组密钥协商协议的设计思想、安全模型构建以及效率优化等方面进行了系统性的探索，为构建高效、可扩展的群组安全通信机制提供了新的技术路径。
+
+\section{展望}
+
+尽管本文的研究取得了一定进展，但在理论完善与工程优化方面仍存在值得进一步深入研究的方向。未来的研究可从以下几个方面展开。
+
+\textbf{自适应安全的高效非交互 GKA 构造。}
+本文所提 FNIAGKA 协议主要在半自适应模型下完成安全规约，且模型的强度相对较弱。
+实际开放网络环境中更为理想的候选是自适应安全的协议。
+未来研究可重点关注在自适应腐败模型下的非交互式群组密钥协商构造问题，包括：探索适用于自适应安全规约的技术路径；以及在较弱复杂性假设下实现高效可证明安全的协议设计。
+如何在效率与自适应安全之间取得平衡，是非交互 GKA 进一步发展的关键问题之一。
+
+\textbf{系统参数与公钥尺寸的进一步压缩。}
+当前的 FNIAGKA 构造存在系统参数规模随最大群规模增长、公钥由多个群元素组成而导致尺寸较大的问题。
+在大规模部署环境中，这将带来额外的存储与传输开销。
+未来可以从结构优化与密码工具融合的角度出发，研究常数尺寸或次线性增长的公钥结构设计方法；
+探索参数压缩技术以降低系统公共参数规模；
+并结合向量承诺、多项式承诺或后量子密码工具等机制，在保证安全性的同时进一步减小密钥与参数尺寸。
+轻量化构造对于资源受限环境中的实际应用具有重要意义。
+
+\textbf{协议内生的隐私保护技术。}
+本文 SAAGKA 协议的隐私保护机制主要基于假名机制实现。
+然而，假名方案本质上依赖于身份替换与管理策略，其安全性仍然依赖于外部基础设施的可信性。
+未来研究可以将匿名认证与隐私保护原语嵌入协议结构中，例如引入群签名、环签名或零知识证明机制，实现成员资格验证而不暴露真实身份；
+构造可追踪但不可关联的认证结构；或结合属性基密码技术实现更加细粒度的隐私控制。
+通过协议内生的隐私保护机制，可提升系统整体的安全鲁棒性与抗关联攻击能力。
+
+\backmatter
+
+%%%% ===== 参考文献 =====
+
+\linespread{1.1}\selectfont
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{参考文献}
+\thispagestyle{plain}
+
+% book
+
+\bibitem{BS20}
+\newblock D. Boneh and V. Shoup,
+\newblock \emph{A Graduate Course in Applied Cryptography},
+\newblock Draft 0.5, 2020.
+
+\bibitem{KL07}
+\newblock J. Katz and Y. Lindell,
+\newblock \emph{Introduction to Modern Cryptography: Principles and Protocols},
+\newblock Chapman and hall/CRC, 2007.
+
+\bibitem{Yang17}
+\newblock 杨波,
+\newblock \emph{现代密码学},
+\newblock 北京: 清华大学出版社, 2017.
+
+
+\bibitem{IEEE Standard 1609.2}
+\newblock IEEE,
+\newblock \emph{IEEE Standard for Wireless Access in Vehicular Environments—Security Services for Applications and Management Messages},
+\newblock 2016.
+
+\bibitem{ETSI}
+\newblock ETSI Standard TS 102-940,
+\newblock \emph{Intelligent Transport Systems (ITS); Security; ITS Communications Security Architecture and Security Management},
+\newblock 2016.
+
+
+% conference paper
+\bibitem{BD94}
+\newblock M. Burmester and Y. Desmedt,
+\newblock A secure and efficient conference key distribution system,
+\newblock in: \emph{Workshop on the Theory and Application of of Cryptographic Techniques}, 1994, pp. 275--286.
+
+\bibitem{MH02}
+\newblock R. Miller and Q. Huang,
+\newblock An adaptive peer-to-peer collision warning system,
+\newblock in: \emph{IEEE 55th Vehicular Technology Conference}, 2002, pp. 325--329.
+
+\bibitem{CV91}
+\newblock D. Chaum and E. Van Heyst,
+\newblock Group signatures,
+\newblock in: \emph{Workshop on the Theory and Application of of Cryptographic Techniques}, 1991, pp. 257--265.
+
+\bibitem{BCGF+18}
+\newblock A. Buzachis, A. Celesti, A. Galletta, M. Fazio and M. Villari
+\newblock A secure and dependable multi-agent autonomous intersection management (MA-AIM) system leveraging blockchain facilities,
+\newblock in: \emph{2018 IEEE/ACM International Conference on Utility and Cloud Computing Companion (UCC Companion)}, 2018.
+
+\bibitem{DWLW25}
+\newblock W. Duclos, J. Wang, Y. Liu, and H. Wang,
+\newblock Strategizing for Cyber Security Enhancement Autonomous Intersection Management (AIM),
+\newblock in: \emph{International Conference on Computer Communications and Networks (ICCCN)}, 2025.
+
+\bibitem{DB05}
+\newblock R. Dutta and R. Barua,
+\newblock Constant round dynamic group key agreement,
+\newblock in: \emph{International Conference on Information Security}, 2005.
+
+\bibitem{CHL04}
+\newblock K. Y. Choi, J. Y. Hwang, and D. H. Lee,
+\newblock Efficient ID-based group key agreement with bilinear maps,
+\newblock in: \emph{International Workshop on Public Key Cryptography}, 2004.
+
+\bibitem{BBR18}
+\newblock K. Bhargavan, R. Barnes, and E. Rescorla,
+\newblock TreeKEM: Asynchronous decentralized key management for large dynamic groups—A protocol proposal for messaging layer security (MLS),
+\newblock Technical Report, Inria Paris, 2018.
+
+\bibitem{CCGM+18}
+\newblock K. Cohn-Gordon, C. Cremers, L. Garratt, J. Millican, and K. Milner,
+\newblock On end-to-end encryption: Asynchronous group messaging with strong security guarantees,
+\newblock in: \emph{ACM SIGSAC Conference on Computer and Communications Security (CCS)}, 2018.
+
+\bibitem{KPWK+21}
+\newblock K. Klein, G. Pascual-Perez, M. Walter, C. Kamath, M. Capretto, and M. Cueto,
+\newblock Keep the dirt: Tainted TreeKEM, adaptively and actively secure continuous group key agreement,
+\newblock in: \emph{IEEE Symposium on Security and Privacy (SP)}, 2021.
+
+\bibitem{ACDT20}
+\newblock J. Alwen, S. Coretti, Y. Dodis, and Y. Tselekounis,
+\newblock Security analysis and improvements for the IETF MLS standard for group messaging,
+\newblock in: \emph{Annual International Cryptology Conference (CRYPTO)}, 2020.
+
+\bibitem{WMSQ+09}
+\newblock Q. Wu, Y. Mu, W. Susilo, B. Qin, and J. Domingo-Ferrer,
+\newblock Asymmetric group key agreement,
+\newblock in: \emph{Annual International Conference on the Theory and Applications of Cryptographic Techniques (EUROCRYPT)}, 2009.
+
+\bibitem{ZWQD10}
+\newblock L. Zhang, Q. Wu, B. Qin, and J. Domingo-Ferrer,
+\newblock Identity-based authenticated asymmetric group key agreement protocol,
+\newblock in: \emph{International Computing and Combinatorics Conference (COCOON)}, 2010.
+
+\bibitem{CY07}
+\newblock J. H. Cheon and J. H. Yi,
+\newblock Fast batch verification of multiple signatures,
+\newblock in: \emph{International Workshop on Public Key Cryptography (PKC)}, 2007, pp. 442--457.
+
+\bibitem{CHL25}
+\newblock S. Chakraborty, D. Hofheinz, and R. Langrehr,
+\newblock Non-interactive key exchange: New notions, new constructions, and forward security,
+\newblock in: \emph{IACR International Conference on Public-Key Cryptography (PKC)}, 2025, pp. 203--236.
+
+\bibitem{KWZ22}
+\newblock V. Koppula, B. Waters, and M. Zhandry,
+\newblock Adaptive multiparty NIKE,
+\newblock in: \emph{Theory of Cryptography Conference (TCC)}, 2022, pp. 244--273.
+
+\bibitem{GKQ+24}
+\newblock P. Gajland, B. de Kock, M. Quaresma, G. Malavolta, and P. Schwabe,
+\newblock SWOOSH: Efficient lattice-based non-interactive key exchange,
+\newblock in: \emph{USENIX Security Symposium}, 2024, pp. 487--504.
+
+\bibitem{KRS15}
+\newblock D. Khurana, V. Rao, and A. Sahai,
+\newblock Multi-party key exchange for unbounded parties from indistinguishability obfuscation,
+\newblock in: \emph{International Conference on the Theory and Application of Cryptology and Information Security (ASIACRYPT)}, 2015, pp. 52--75.
+
+\bibitem{BGIR+01}
+\newblock B. Barak, O. Goldreich, R. Impagliazzo, S. Rudich, A. Sahai, S. Vadhan, and K. Yang,
+\newblock On the (im)possibility of obfuscating programs,
+\newblock in: \emph{Annual International Cryptology Conference (CRYPTO)}, 2001, pp. 1--18.
+
+\bibitem{ZWQD+14}
+\newblock L. Zhang, Q. Wu, B. Qin, H. Deng, J. Liu, and W. Shi,
+\newblock Provably secure certificateless authenticated asymmetric group key agreement,
+\newblock in: \emph{Information Security Practice and Experience}, 2014, pp. 496--510.
+
+\bibitem{BCP02}
+\newblock E. Bresson, O. Chevassut, and D. Pointcheval,
+\newblock Provably authenticated group Diffie-Hellman key exchange: The dynamic case,
+\newblock in: \emph{International Conference on the Theory and Application of Cryptology and Information Security (ASIACRYPT)}, 2002, pp. 290--309.
+
+\bibitem{FRFP+07}
+\newblock J. Freudiger, M. Raya, M. F\'elegyh\'azi, P. Papadimitratos, and J.-P. Hubaux,
+\newblock Mix-zones for location privacy in vehicular networks,
+\newblock in: \emph{International Workshop on Wireless Networking for Intelligent Transportation Systems (WIN-ITS)}, 2007, pp. 1--7.
+
+\bibitem{BF01}
+\newblock D. Boneh and M. Franklin,
+\newblock Identity-based encryption from the Weil pairing,
+\newblock in: \emph{Annual International Cryptology Conference (CRYPTO)}, 2001, pp. 213--229.
+
+\bibitem{BN02}
+\newblock C. Boyd and J. M. Gonz\'alez Nieto,
+\newblock Round-optimal contributory conference key agreement,
+\newblock in: \emph{International Workshop on Public Key Cryptography (PKC)}, 2002, pp. 161--174.
+
+\bibitem{KKPP20}
+\newblock S. Katsumata, K. Kwiatkowski, F. Pintore, and T. Prest,
+\newblock Scalable ciphertext compression techniques for post-quantum KEMs and their applications,
+\newblock in: \emph{International Conference on the Theory and Application of Cryptology and Information Security (ASIACRYPT)}, 2020, pp. 289--320.
+
+\bibitem{GPSZ17}
+\newblock S. Garg, O. Pandey, A. Srinivasan, and M. Zhandry,
+\newblock Breaking the sub-exponential barrier in obfustopia,
+\newblock in: \emph{Annual International Conference on the Theory and Applications of Cryptographic Techniques (EUROCRYPT)}, 2017, pp. 156--181.
+
+\bibitem{GKMR23}
+\newblock N. Glaeser, D. Kolonelos, G. Malavolta and A. Rahimi,
+\newblock Efficient registration-based encryption,
+\newblock in: \emph{Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security}, 2023, pp. 1065--1079.
+
+
+
+% journal paper
+\bibitem{CDFZ+24}
+\newblock X. Cao, L. Dang, K. Fan, X. Zhao, Y. Fu, and Y. Luan,
+\newblock A dynamic and efficient self-certified authenticated group key agreement protocol for VANET,
+\newblock \emph{IEEE Internet of Things Journal}, 11(2024), 29146--29156.
+
+\bibitem{BCGF+20}
+\newblock B. Alina Buzachis, C. Antonio Celesti, G. Antonino, F. Maria, F. Giancarlo and Massimo Villari,
+\newblock A multi-agent autonomous intersection management (MA-AIM) system for smart cities leveraging edge-of-things and Blockchain,
+\newblock \emph{Information Sciences}, 522(2020), 148--163.
+
+\bibitem{BDN24}
+\newblock E. Yazdani Bejarbaneh, H. Du and F. Naghdy,
+\newblock Exploring shared perception and control in cooperative vehicle-intersection systems: A review,
+\newblock \emph{IEEE transactions on intelligent transportation systems}, 2024.
+
+\bibitem{CE15}
+\newblock L. Chen and C. Englund,
+\newblock Cooperative intersection management: A survey,
+\newblock \emph{IEEE transactions on intelligent transportation systems}, 17(2015), 570--586.
+
+\bibitem{TRC20}
+\newblock G. Torre, P. Rad, and K. R. Choo,
+\newblock Driverless vehicle security: Challenges and future research opportunities,
+\newblock \emph{Future Generation Computer Systems}, 108(2020), 1092--1111.
+
+\bibitem{RH07}
+\newblock M. Raya and J. Hubaux,
+\newblock Securing vehicular ad hoc networks,
+\newblock \emph{Journal of computer security}, 15(2007), 39--68.
+
+\bibitem{ZWDQ+16}
+\newblock L. Zhang, Q. Wu, J. Domingo-Ferrer, B. Qin and C. Hu,
+\newblock Distributed aggregate privacy-preserving authentication in VANETs,
+\newblock \emph{IEEE Transactions on Intelligent Transportation Systems}, 18(2016), 516--526.
+
+\bibitem{ZWQD+15}
+\newblock L. Zhang, Q. Wu, B. Qin, J. Domingo-Ferrer and B. Liu,
+\newblock Practical secure and privacy-preserving scheme for value-added applications in VANETs,
+\newblock \emph{Computer Communications}, 71(2015), 50--60.
+
+\bibitem{Zhang17}
+\newblock L. Zhang,
+\newblock OTIBAAGKA: A new security tool for cryptographic mix-zone establishment in vehicular ad hoc networks,
+\newblock \emph{IEEE Transactions on Information Forensics and Security}, 12(2017), 2998--3010.
+
+\bibitem{ZWQD11}
+\newblock L. Zhang, Q. Wu, B. Qin and J. Domingo-Ferrer,
+\newblock Provably secure one-round identity-based authenticated asymmetric group key agreement protocol,
+\newblock \emph{Information Sciences}, 181(2011), 4318--4329.
+
+\bibitem{ZHZW+23}
+\newblock L. Zhang, W. Han, R. Zhang, L. Wang and X. Meng,
+\newblock Identity-based key management scheme for secure discussion group establishment in DOSNs,
+\newblock \emph{IEEE Transactions on Information Forensics and Security}, 18(2023), 3706--3719.
+
+\bibitem{ZZCC21}
+\newblock R. Zhang, L. Zhang, K.-K. R. Choo and T. Chen,
+\newblock Dynamic authenticated asymmetric group key agreement with sender non-repudiation and privacy for group-oriented applications,
+\newblock \emph{IEEE Transactions on Dependable and Secure Computing}, 20(2021), 492--505.
+
+\bibitem{ZWDQ+15}
+\newblock L. Zhang, Q. Wu, J. Domingo-Ferrer, B. Qin and Z. Dong,
+\newblock Round-efficient and sender-unrestricted dynamic group key agreement protocol for secure group communications,
+\newblock \emph{IEEE Transactions on Information Forensics and Security}, 10(2015), 2352--2364.
+
+\bibitem{ZCCW26}
+\newblock J. Zhao, S. Chen, P. Chi and Y. Wang,
+\newblock Dynamic merging and splitting for large-scale swarm navigation of UAVs and UGVs in unknown area,
+\newblock \emph{Robotics and Autonomous Systems}, (2026), 105337.
+
+\bibitem{ZGZW+18}
+\newblock Q. Zhang, Y. Gan, Q. Zhang, R. Wang and Y. Tan,
+\newblock A dynamic and cross-domain authentication asymmetric group key agreement in telemedicine application,
+\newblock \emph{IEEE Access}, 6(2018), 24064--24074.
+
+\bibitem{Joux04}
+\newblock A. Joux,
+\newblock A one round protocol for tripartite Diffie-Hellman,
+\newblock \emph{Journal of Cryptology}, 17(2004), 263--276.
+
+\bibitem{DH76}
+\newblock W. Diffie and M. E. Hellman,
+\newblock New directions in cryptography,
+\newblock \emph{IEEE Transactions on Information Theory}, 22(1976), 644--654.
+
+\bibitem{BS03}
+\newblock D. Boneh and A. Silverberg,
+\newblock Applications of multilinear forms to cryptography,
+\newblock \emph{Contemporary Mathematics}, 324(2003), 71--90.
+
+\bibitem{WLYZ26}
+\newblock Z. Wang, J. Li, S. Yuan and Y. Zhang,
+\newblock An efficient group key agreement scheme for UAV swarms,
+\newblock \emph{Frontiers in Physics}, 14(2026), 1698126.
+
+\bibitem{BZ17}
+\newblock D. Boneh and M. Zhandry,
+\newblock Multiparty key exchange, efficient traitor tracing, and more from indistinguishability obfuscation,
+\newblock \emph{Algorithmica}, 79(2017), 1233--1285.
+
+\bibitem{BV18}
+\newblock N. Bitansky and V. Vaikuntanathan,
+\newblock Indistinguishability obfuscation from functional encryption,
+\newblock \emph{Journal of the ACM}, 65(2018), 1--37.
+
+\bibitem{ZWQD+17}
+\newblock L. Zhang, Q. Wu, B. Qin, H. Deng, J. Li, J. Liu and W. Shi,
+\newblock Certificateless and identity-based authenticated asymmetric group key agreement,
+\newblock \emph{International Journal of Information Security}, 16(2017), 559--576.
+
+\bibitem{TM19}
+\newblock J. Teng and H. Ma,
+\newblock Dynamic asymmetric group key agreement protocol with traitor traceability,
+\newblock \emph{IET Information Security}, 13(2019), 703--710.
+
+\bibitem{LZ17}
+\newblock J. Li and L. Zhang,
+\newblock Sender dynamic, non-repudiable, privacy-preserving and strongly secure group communication protocol,
+\newblock \emph{Information Sciences}, 414(2017), 187--202.
+
+\bibitem{Zhang19}
+\newblock L. Zhang,
+\newblock Key management scheme for secure channel establishment in fog computing,
+\newblock \emph{IEEE Transactions on Cloud Computing}, (2019), 1117--1128.
+
+\bibitem{BLAL+20}
+\newblock M. Babaghayou, N. Labraoui, A. A. A. Ari, N. Lagraa and M. A. Ferrag,
+\newblock Pseudonym change-based privacy-preserving schemes in vehicular ad-hoc networks: A survey,
+\newblock \emph{Journal of Information Security and Applications}, 55(2020), 102618.
+
+\bibitem{BGKL+20}
+\newblock D. Boneh, D. Glass, D. Krashen, K. Lauter, S. Sharif, A. Silverberg, M. Tibouchi and M. Zhandry,
+\newblock Multiparty non-interactive key exchange and more from isogenies on elliptic curves,
+\newblock \emph{Journal of Mathematical Cryptology}, 14(2020), 5--14.
+
+\bibitem{ZMCZ+18}
+\newblock L. Zhang, X. Meng, K.-K. R. Choo, Y. Zhang and F. Dai,
+\newblock Privacy-preserving cloud establishment and data dissemination scheme for vehicular cloud,
+\newblock \emph{IEEE Transactions on Dependable and Secure Computing}, 17(2018), 634--647.
+
+\bibitem{MMM20}
+\newblock S. Mandal, S. Mohanty and B. Majhi,
+\newblock CL-AGKA: Certificateless authenticated group key agreement protocol for mobile networks,
+\newblock \emph{Wireless Networks}, 26(2020), 3011--3031.
+
+\bibitem{GMFA+23}
+\newblock A. Gerodimos, L. Maglaras, M. A. Ferrag, N. Ayres and I. Kantzavelou,
+\newblock IoT: Communication protocols and security threats,
+\newblock \emph{Internet of Things and Cyber-Physical Systems}, 3(2023), 1--13.
+
+
+
+\end{thebibliography}
+
+\clearpage{\pagestyle{empty}\cleardoublepage}
+\chapter*{作者简历及在学期间所取得的科研成果}
+\addcontentsline{toc}{chapter}{作者简历及在学期间所取得的科研成果}
+
+\noindent{\heiti{作者简历:}}
+\begin{itemize}
+  \item 2019.09 - 2023.06, 南京师范大学, 本科生
+  \item 2023.09 - 2026.06, 华东师范大学, 硕士研究生
+\end{itemize}
+
+\bigskip\bigskip
+\noindent{\heiti{在学期间所取得的科研成果:}}
+\begin{itemize}
+  \item[{[1]}]
+  李英，\textbf{张徐瑞}，倪亦文，第九届全国密码技术竞赛一等奖，《基于 SM2 的匿名认证和密钥协商（AAKA）设计实现》，2024.
+\end{itemize}
+
+
+
+\clearpage{\pagestyle{empty}\cleardoublepage}
+\chapter*{致谢}
+\addcontentsline{toc}{chapter}{致谢}
+
+
+
+\bigskip\bigskip
+\mbox{}\hfill 张徐瑞\qquad\mbox{} \par
+\mbox{}\hfill 2026 年 3 月 1 日
+
+\end{document}

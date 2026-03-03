@@ -1,0 +1,18 @@
+\contentsline {definition}{{定义}{2.{1}}{群~\cite {KL07}}}{10}{definition.2.1}%
+\contentsline {definition}{{定义}{2.{2}}{循环群~\cite {Yang17}}}{10}{definition.2.2}%
+\contentsline {definition}{{定义}{2.{3}}{双线性群~\cite {BF01}}}{11}{definition.2.3}%
+\contentsline {definition}{{定义}{2.{4}}{哈希函数~\cite {KL07}}}{11}{definition.2.4}%
+\contentsline {definition}{{定义}{2.{5}}{数字签名~\cite {KL07}}}{11}{definition.2.5}%
+\contentsline {definition}{{定义}{2.{6}}{EUF-CMA 安全性~\cite {BS20}}}{12}{definition.2.6}%
+\contentsline {definition}{{定义}{2.{7}}{CDH 假设~\cite {BS20}}}{12}{definition.2.7}%
+\contentsline {definition}{{定义}{2.{8}}{$\kappa $-BDHE 假设~\cite {BS20}}}{12}{definition.2.8}%
+\contentsline {definition}{{定义}{3.{1}}{新鲜性 Freshness}}{20}{definition.3.1}%
+\contentsline {definition}{{定义}{3.{2}}{自适应安全性 Adaptive Security}}{20}{definition.3.2}%
+\contentsline {definition}{{定义}{3.{3}}{半自适应安全性 Semi-adaptive Security}}{20}{definition.3.3}%
+\contentsline {theorem}{{定理}{3.{1}}{}}{29}{theorem.3.1}%
+\contentsline {definition}{{定义}{4.{1}}{群组会话和群组会话实例}}{54}{definition.4.1}%
+\contentsline {definition}{{定义}{4.{2}}{新鲜性 Freshness}}{55}{definition.4.2}%
+\contentsline {definition}{{定义}{4.{3}}{选择明文攻击下的不可区分性 IND-CPA}}{55}{definition.4.3}%
+\contentsline {definition}{{定义}{4.{4}}{强不可伪造性 Strong Unforgeability}}{60}{definition.4.4}%
+\contentsline {theorem}{{定理}{4.{1}}{}}{60}{theorem.4.1}%
+\contentsline {theorem}{{定理}{4.{2}}{}}{63}{theorem.4.2}%
