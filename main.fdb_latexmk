@@ -1,18 +1,18 @@
 # Fdb version 4
-["makeindex main.idx"] 1772517669.30538 "main.idx" "main.ind" "main" 1772518500.96293 0
-  "main.idx" 1772518499.13324 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
+["makeindex main.idx"] 1775349515.25272 "main.idx" "main.ind" "main" 1775353368.44408 0
+  "main.idx" 1775353366.13254 0 d41d8cd98f00b204e9800998ecf8427e "xelatex"
   (generated)
   "main.ilg"
   "main.ind"
   (rewritten before read)
-["xdvipdfmx"] 1772518500.52712 "main.xdv" "main.pdf" "main" 1772518500.96474 0
-  "main.xdv" 1772518500.41711 1615588 8ef2d9a97a468a2140dcfd807011c287 "xelatex"
+["xdvipdfmx"] 1775353367.97108 "main.xdv" "main.pdf" "main" 1775353368.4464 0
+  "main.xdv" 1775353367.85722 1638968 c385fa30368f909023c268f7c721b0f8 "xelatex"
   (generated)
   "main.pdf"
   (rewritten before read)
-["xelatex"] 1772518498.74831 "/Users/zxr/Documents/ecnu/thesis/main.tex" "main.xdv" "main" 1772518500.96297 0
+["xelatex"] 1775353365.49631 "/Users/zxr/Documents/ecnu/thesis/main.tex" "main.xdv" "main" 1775353368.44413 0
   "/System/Library/Fonts/Menlo.ttc" 1746337162 2156036 ec05dfca6821d85440da0899493002c3 ""
-  "/Users/zxr/Documents/ecnu/thesis/main.tex" 1772518496.5599 286041 6fb10b6cb38d33e6f8ca883d836edb7c ""
+  "/Users/zxr/Documents/ecnu/thesis/main.tex" 1775353365.71008 294038 1d89c16a6a3692f5a63537580304b7b2 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1246382020 1120 1e8878807317373affa7f7bba4cf2f6a ""
@@ -272,31 +272,28 @@
   "/usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf" 1739380943 42148 61becc7c670cd061bb319c643c27fdd4 ""
   "/usr/local/texlive/2025/texmf-var/web2c/xetex/xelatex.fmt" 1769685961 5639806 1c3fa8d654c533c2850f6e460faceff3 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "Abstract_chs.aux" 1772518499.53641 2748 9156daa2f2c5d99af850d134af6f8753 "xelatex"
-  "Abstract_chs.tex" 1772415541.85254 4797 34896c80194416e5d9a08c347e5f7dbe ""
-  "Abstract_eng.aux" 1772518499.55763 2746 6779f6c36aefeb4dd7135f92ff49c133 "xelatex"
-  "Abstract_eng.tex" 1772419905.49766 5174 72a6b6b6fe8635c862b05b0210493b77 ""
-  "Committee.aux" 1772518499.51508 2650 2c39564d1a481fb16cb006517dd65e3c "xelatex"
-  "Committee.tex" 1769741607.88077 2119 e733b63371cefb06b68be319019dd354 ""
-  "Declaration.aux" 1772518499.51119 2652 1ff75f29d684900fd23493b960ed5ec5 "xelatex"
+  "Abstract_chs.aux" 1775353366.84396 2748 9156daa2f2c5d99af850d134af6f8753 "xelatex"
+  "Abstract_chs.tex" 1774494927.95267 3991 afc21b4af94281780134f9b9d15ea03b ""
+  "Abstract_eng.aux" 1775353366.86653 2746 6779f6c36aefeb4dd7135f92ff49c133 "xelatex"
+  "Abstract_eng.tex" 1774494961.15302 4858 d4df3d7f4001408a09481dff8f3662b4 ""
+  "Committee.aux" 1775353366.81609 2650 1fb0c03e6b1b7d8ef8b05998eddd21e8 "xelatex"
+  "Committee.tex" 1773023657.25146 1978 447cf5944615fdf13ed52f2d13dc1b0b ""
+  "Declaration.aux" 1775353366.81163 2652 c4e634c2c4f7799fb1166cf801e3de3e "xelatex"
   "Declaration.tex" 1679501122 2741 01e8c19cb2dfc49169a5ff28ca4db715 ""
   "ecnumaster.cls" 1751558132 9477 bc42ce187bccd5034e43b29bb6a6ddad ""
-  "figures/Cooperative_Intersection.pdf" 1772103604.43898 178845 64ba1b90af24136dc795446834aaa116 ""
-  "figures/UANETs.pdf" 1771838988.57017 141257 07b532110df7f25530a9383cad85427b ""
+  "figures/FNIAGKA_evaluate.pdf" 1772374643.62069 48558 e52e1248883dafe6670f3668a4005bf3 ""
+  "figures/FNIAGKAwku_evaluate.pdf" 1774424182.62405 25265 8749a1ac7718ffe6db6208a199acc09b ""
+  "figures/UANETs.pdf" 1775348926.33735 79017 be255d465806c1e14d0df2b244548929 ""
   "figures/ecnu.jpg" 1456460788 75041 cf2dcee81d8308305c9d7c67fee7f2a9 ""
   "figures/ecnu_logo.png" 1396527864 29310 69a7136ba49d8b7aaf387a788428eb3a ""
-  "figures/fniagka_evaluate.pdf" 1772374643.62069 48558 e52e1248883dafe6670f3668a4005bf3 ""
-  "figures/join.pdf" 1772111750.84579 19073 006dad74431eeeeb0ebac3cf23926f31 ""
-  "figures/key_estab.pdf" 1772111732.0446 21205 2d3cd7fc55435f2096acfab81a77c109 ""
-  "figures/saagka_evaluate.pdf" 1772374979.25436 26101 9078381c991afdf9b0325d0c0a484b71 ""
   "figures/store_overhead.pdf" 1772290995.49128 18630 a033dda7048db6f1a7c4e249d010564c ""
-  "main.aux" 1772518500.41433 24881 be25e31e939fb3593649b631516eef7b "xelatex"
-  "main.ind" 1772517669.37304 0 d41d8cd98f00b204e9800998ecf8427e "makeindex main.idx"
-  "main.lof" 1772518500.41705 995 0596e5571ec1ba517593eb05c9f260f7 "xelatex"
-  "main.lot" 1772518500.41706 1157 92936ed6eb6528b323224730836d1afa "xelatex"
-  "main.out" 1772518500.41679 5067 a82182a516689572eb1194fe662d28e6 "xelatex"
-  "main.tex" 1772518496.5599 286041 6fb10b6cb38d33e6f8ca883d836edb7c ""
-  "main.toc" 1772518500.41702 6901 f21fe29b6863f733a1273610bcb07a54 "xelatex"
+  "main.aux" 1775353367.85426 23899 05878c827c671493766f3fbe73b08b40 "xelatex"
+  "main.ind" 1775349515.32531 0 d41d8cd98f00b204e9800998ecf8427e "makeindex main.idx"
+  "main.lof" 1775353367.85713 624 9e7df78df8cb4f63cc0064d7134c98f6 "xelatex"
+  "main.lot" 1775353367.85716 937 4fa8adbd7eb6c22c96ba4df2033e942d "xelatex"
+  "main.out" 1775353367.85684 5211 cbbaf01d40b190a136d68c1b68a83663 "xelatex"
+  "main.tex" 1775353365.71008 294038 1d89c16a6a3692f5a63537580304b7b2 ""
+  "main.toc" 1775353367.8571 6347 fc8636c12f0afadd1b2c3995f794ee0d "xelatex"
   (generated)
   "Abstract_chs.aux"
   "Abstract_eng.aux"

@@ -1,13 +1,10 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces FNIAGKA 协议各算法计算开销评估图}}{37}{figure.caption.16}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces FNIAGKA 协议存储开销评估图}}{38}{figure.caption.17}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces 无人机自组织网络 UANETs 系统模型图}}{40}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces FNI-AGKA 协议各算法计算开销评估图}}{39}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces FNI-AGKA 协议存储开销评估图}}{40}{figure.caption.18}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces 无人机自组织网络 UANETs 系统模型图}}{42}{figure.caption.20}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces SAAGKA 协议各算法计算开销评估图}}{69}{figure.caption.36}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces 协作式路口 CI 的系统模型图}}{72}{figure.caption.38}%
-\contentsline {figure}{\numberline {4.3}{\ignorespaces CI-SGC 方案密钥建立阶段效率评估图}}{79}{figure.caption.44}%
-\contentsline {figure}{\numberline {4.4}{\ignorespaces CI-SGC 方案加入子协议细粒度效率评估图}}{80}{figure.caption.45}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces FNI-AGKAwKU 协议部分算法计算开销评估图}}{72}{figure.caption.29}%
 \addvspace {10\p@ }
 \contentsfinish 
