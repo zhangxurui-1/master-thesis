@@ -8,7 +8,7 @@
 \linespread{1.4}\zihao{-4}
 \bigskip
 
-With the rapid development of computer and communication technologies, group communication has been widely applied in important fields such as military command and social networks, while at the same time facing increasingly severe security threats.
+The swift advancement of computer and communication technologies has enabled groupcommunication to be widely utilized in significant areas, such as military command and social networks.
 Group Key Agreement (GKA) is a mature technique for securing group communications.
 Its core idea is to enable a set of group members to collaboratively establish a shared group key, which supports secure communications among group members.
 On this basis, researchers further proposed Asymmetric Group Key Agreement (AGKA) to additionally support secure communications between outsiders and group members.
@@ -22,23 +22,23 @@ Most existing AGKA protocols are designed for static groups, or only support lim
 To address the above issues, this thesis studies dynamic group key agreement in unreliable network environments.
 It designs two efficient and secure non-interactive AGKA protocols, and provides systematic security analysis and experimental evaluation of their performance.
 
-First, this thesis proposes a \textbf{Flexible Non-Interactive Asymmetric Group Key Agreement} protocol (\textbf{FNIAGKA}).
+First, this thesis proposes a \textbf{Flexible Non-Interactive Asymmetric Group Key Agreement} protocol (\textbf{FNI-AGKA}).
 The proposed protocol allows users to compute the group key solely from the public and private key information of group members, without requiring direct interaction among them.
 As a result, it eliminates the dependence on reliable network communication and can still complete key establishment in the presence of message loss and delay fluctuations.
 The protocol supports rich dynamic operations, including member joining, member leaving, group splitting, and group merging.
-In addition, it supports flexible parameter sizing, allowing the sizes of system parameters and user public keys to be adjusted according to the group scale, thereby adapting to applications of different sizes and resource constraints.
-This thesis presents the formal definition, security model, and concrete construction of FNIAGKA, and proves that the proposed protocol achieves semi-adaptive security in the standard model.
+In addition, it supports the scalability of the group size, allowing the sizes of system parameters and user public keys to be adjusted according to the group scale, thereby adapting to applications of different sizes and resource constraints.
+This thesis presents the formal definition, security model, and concrete construction of FNI-AGKA, and proves that the proposed protocol achieves semi-adaptive security in the standard model.
 Theoretical analysis and experimental results show that the proposed protocol is significantly more computationally efficient than existing non-interactive GKA constructions, and can effectively reduce computation overhead.
-Furthermore, this thesis presents an application design of FNIAGKA in unmanned aerial vehicle ad hoc networks (UANETs), demonstrating its practical potential.
+Furthermore, this thesis presents an application design of FNI-AGKA in unmanned aerial vehicle ad hoc networks (UANETs), demonstrating its practical potential.
 
-Further, this thesis proposes a \textbf{Flexible Non-Interactive Asymmetric Group Key Agreement with Key Update} protocol (\textbf{FNIAGKAwKU}).
-Built upon FNIAGKA, this protocol introduces a key update mechanism that enables each user to efficiently update its own public-private key pair and derive the updated public keys of other users.
-This mechanism provides forward security, meaning that even if an adversary obtains the current private key of a user, it still cannot compromise the security of that user's past communications.
+Further, this thesis proposes a \textbf{Flexible Non-Interactive Asymmetric Group Key Agreement with Key Update} protocol (\textbf{FNI-AGKAwKU}).
+Built upon FNI-AGKA, this protocol introduces a key update mechanism that enables each user to efficiently update its own public-private key pair and derive the updated public keys of other users.
+This mechanism endows the protocol with a key-update-based forward security: even if an adversary obtains a user's current private key, it still cannot compromise the security of the user's past communications established before the most recent key update.
 Notably, since forward security is generally difficult to achieve in non-interactive protocols, this work carries a certain pioneering significance.
-Meanwhile, the protocol preserves the dynamicity and flexible parameter sizing inherited from FNIAGKA.
-This thesis presents the formal definition, security model, and concrete construction of FNIAGKAwKU, and proves that the proposed protocol achieves semi-adaptive security in the standard model.
+Meanwhile, the protocol preserves the dynamicity and group size scalability inherited from FNI-AGKA.
+This thesis presents the formal definition, security model, and concrete construction of FNI-AGKAwKU, and proves that the proposed protocol achieves semi-adaptive security in the standard model.
 Theoretical analysis and experimental results show that the proposed key update mechanism achieves good computational efficiency and scalability.
-In addition, this thesis presents an application scheme of FNIAGKAwKU in UANETs, where periodic key updates for UAV nodes further enhance the security of group communications.
+In addition, this thesis presents an application scheme of FNI-AGKAwKU in UANETs, where periodic key updates for UAV nodes further enhance the security of group communications.
 
 \bigskip
 \noindent\textbf{\zihao{4} Keywords:}

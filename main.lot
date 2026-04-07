@@ -3,10 +3,10 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {3.1}{\ignorespaces FNI-AGKA 协议中 $\mathcal {P}_i$ 的公钥结构示意}}{22}{table.caption.11}%
 \contentsline {table}{\numberline {3.2}{\ignorespaces FNI-AGKA 协议中系统参数 $(\mathbb {U}, \mathbb {V}, \mathbb {D}, a, b)$ 结构示意}}{23}{table.caption.12}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces FNI-AGKA 协议与相关协议性质对比表}}{35}{table.caption.15}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces FNI-AGKA 协议与相关协议性质对比表}}{36}{table.caption.15}%
 \contentsline {table}{\numberline {3.4}{\ignorespaces FNI-AGKA 协议各算法渐进计算复杂度表}}{37}{table.caption.16}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces FNI-AGKAwKU 协议与相关协议性质对比表}}{70}{table.caption.28}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces FNI-AGKAwKU 协议各算法渐进计算复杂度表}}{72}{table.caption.30}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces FNI-AGKAwKU 协议与相关协议性质对比表}}{69}{table.caption.28}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces FNI-AGKAwKU 协议各算法渐进计算复杂度表}}{71}{table.caption.30}%
 \addvspace {10\p@ }
 \contentsfinish 

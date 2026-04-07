@@ -48,30 +48,27 @@
 \contentsline {chapter}{\numberline {第四章\hspace {.3em}}带密钥更新的灵活非交互非对称群组密钥协商 FNI-AGKAwKU}{50}{chapter.4}%
 \contentsline {section}{\numberline {4.1}引言}{50}{section.4.1}%
 \contentsline {section}{\numberline {4.2}FNI-AGKAwKU 协议设计目标}{50}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}功能目标}{51}{subsection.4.2.1}%
-\contentsline {subsection}{\numberline {4.2.2}安全目标}{51}{subsection.4.2.2}%
-\contentsline {section}{\numberline {4.3}FNI-AGKAwKU 协议定义与模型}{52}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}定义与符号}{52}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}安全模型}{55}{subsection.4.3.2}%
-\contentsline {subsubsection}{安全定义和符号}{55}{subsubsection*.26}%
-\contentsline {subsubsection}{安全模型}{55}{subsubsection*.27}%
-\contentsline {section}{\numberline {4.4}FNI-AGKAwKU 协议实例}{58}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}实例化构造}{58}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}安全性分析}{61}{subsection.4.4.2}%
-\contentsline {section}{\numberline {4.5}FNI-AGKAwKU 协议实例性能评估}{70}{section.4.5}%
-\contentsline {subsection}{\numberline {4.5.1}协议对比}{70}{subsection.4.5.1}%
-\contentsline {subsection}{\numberline {4.5.2}开销分析与实验评估}{72}{subsection.4.5.2}%
-\contentsline {section}{\numberline {4.6}FNI-AGKAwKU 协议应用讨论}{74}{section.4.6}%
-\contentsline {subsection}{\numberline {4.6.1}应用场景阐述}{75}{subsection.4.6.1}%
-\contentsline {subsection}{\numberline {4.6.2}应用方案简述}{76}{subsection.4.6.2}%
-\contentsline {subsubsection}{注册}{76}{subsubsection*.31}%
-\contentsline {subsubsection}{密钥更新}{76}{subsubsection*.32}%
-\contentsline {subsubsection}{应用方案安全性简述}{77}{subsubsection*.33}%
-\contentsline {section}{\numberline {4.7}本章小结}{78}{section.4.7}%
-\contentsline {chapter}{\numberline {第五章\hspace {.3em}}总结与展望}{79}{chapter.5}%
-\contentsline {section}{\numberline {5.1}总结}{79}{section.5.1}%
-\contentsline {section}{\numberline {5.2}展望}{80}{section.5.2}%
-\contentsline {chapter}{参考文献}{81}{chapter*.34}%
+\contentsline {section}{\numberline {4.3}FNI-AGKAwKU 协议定义与模型}{51}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}定义与符号}{51}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}安全模型}{54}{subsection.4.3.2}%
+\contentsline {subsubsection}{安全定义和符号}{54}{subsubsection*.26}%
+\contentsline {subsubsection}{安全模型}{54}{subsubsection*.27}%
+\contentsline {section}{\numberline {4.4}FNI-AGKAwKU 协议实例}{57}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}实例化构造}{57}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}安全性分析}{60}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}FNI-AGKAwKU 协议实例性能评估}{69}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}协议对比}{69}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}开销分析与实验评估}{71}{subsection.4.5.2}%
+\contentsline {section}{\numberline {4.6}FNI-AGKAwKU 协议应用讨论}{73}{section.4.6}%
+\contentsline {subsection}{\numberline {4.6.1}应用场景阐述}{74}{subsection.4.6.1}%
+\contentsline {subsection}{\numberline {4.6.2}应用方案简述}{75}{subsection.4.6.2}%
+\contentsline {subsubsection}{注册}{75}{subsubsection*.31}%
+\contentsline {subsubsection}{密钥更新}{75}{subsubsection*.32}%
+\contentsline {subsubsection}{应用方案安全性简述}{76}{subsubsection*.33}%
+\contentsline {section}{\numberline {4.7}本章小结}{77}{section.4.7}%
+\contentsline {chapter}{\numberline {第五章\hspace {.3em}}总结与展望}{78}{chapter.5}%
+\contentsline {section}{\numberline {5.1}总结}{78}{section.5.1}%
+\contentsline {section}{\numberline {5.2}展望}{79}{section.5.2}%
+\contentsline {chapter}{参考文献}{80}{chapter*.34}%
 \contentsline {chapter}{作者简历及在学期间所取得的科研成果}{87}{chapter*.35}%
-\contentsline {chapter}{致谢}{89}{chapter*.36}%
 \contentsfinish 
