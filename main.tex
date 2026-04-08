@@ -146,9 +146,9 @@
 \graduateyear{2026} % 毕业年份
 \class{TP3} % 中图分类号
 % \ctitle{\uline{论文标题论文标题论文标题\linebreak\makebox[1ex]{} 如果一行放不下就放两行\makebox[1ex]{}}}
-\ctitle{\uline{\makebox[3ex]{}面向不可靠网络环境的\makebox[2ex]{}\linebreak 动态群组密钥协商方案研究}}
+\ctitle{\uline{\makebox[2ex]{}灵活非交互非对称\makebox[2ex]{}\linebreak 群组密钥协商协议研究}}
 % 上面的标题可以自已手工调整，使得标题显示更合理一些
-\def\cctitle{面向不可靠网络环境的动态群组密钥协商方案研究} % 在原创性声明中使用, 不能出现手工换行
+\def\cctitle{灵活非交互非对称群组密钥协商协议研究} % 在原创性声明中使用, 不能出现手工换行
 \caffil{软件工程学院}
 \cmajor{软件工程} % 计算数学
 \cdirection{群组密钥协商} % 数值代数
@@ -158,7 +158,7 @@
 \cdate{2026 年 4 月}
 
 %%%%% ===== 英文封面信息
-\etitle{\uline{Research on Dynamic Group Key Agreement Schemes for Unreliable Network Environments}}
+\etitle{\uline{Research on Flexible Non-Interactive Asymmetric Group Key Agreement Protocols}}
 \eaffil{Institute of Software Engineering}
 \emajor{Software Engineering} % Computational Mathematics
 \edirection{Group Key Agreement} % Numerical Algebra
@@ -233,23 +233,23 @@
 
 群组密钥协商（Group Key Agreement, GKA）技术为应对上述安全挑战提供了解决方案。
 GKA 允许多个通信参与方以交互或非交互的方式相互验证身份，并协商生成一致的群组密钥，从而为后续通信提供端到端的加密保障。其核心目标是在公开的网络环境中，为一个群体构建一个保密、可靠且安全的通信信道。
-传统的 GKA 协议通常需要两轮或多轮通信才能完成密钥协商，它们在网络质量和消息传输相对稳定的场景下能较好地保障群组通信安全 \cite{BD94, DB05, CHL04}。
-然而，面对不可靠的网络环境，传统 GKA 协议的适用性便大打折扣。
-具体而言，在通信实体之间网络直接可达性难以持续保证的环境中，依赖多轮消息交互的传统 GKA 协议不仅会增加实体的通信开销，还会极大提高密钥材料丢失的风险，导致密钥协商失败 \cite{CCGM+18}。
-此外，传统 GKA 协议的一个显著局限在于通信模式单一，即仅支持群组成员之间的安全通信，而难以同时支持群外实体与群组成员之间的安全通信。
+传统 GKA 协议的一个显著局限在于通信模式单一，即仅支持群组成员之间的安全通信，而难以同时支持群外实体与群组成员之间的安全通信。
 然而，在许多实际场景中，这两类通信需求往往并存。
 例如，在无人机自组织网络中，群内无人机需要交换敏感的感知数据或协同控制信息，而群外实体也可能需要向无人机群组安全地分发任务信息或控制指令~\cite{CV24}。
 这一需求超越了传统 GKA 协议的范畴，为协议设计带来了新的挑战。
 
-针对传统 GKA 通信模式单一的问题，非对称群组密钥协商（Asymmetric Group Key Agreement, AGKA）技术提供了创新性的解决方案。
+针对传统 GKA 通信模式单一的问题，非对称群组密钥协商（Asymmetric GKA, AGKA）技术提供了创新性的解决方案。
 AGKA 的概念和实例化方案最早由 Wu 等人提出 \cite{WMSQ+09}，它允许一组通信实体通过交互协商出一个公共的加密密钥，而每个实体则持有各自的解密私钥。
 AGKA 具备一项重要能力：允许群组外部实体使用公共加密密钥向指定的群组成员发送加密消息。
-然而，现有的 AGKA 协议设计尚未充分考虑不可靠网络环境下的通信场景，在该场景下适用性不足。具体而言，其在以下几个方面尚存在局限性：
+现有的 AGKA 协议通常需要一轮或多轮通信才能完成密钥协商，它们在网络质量和消息传输相对稳定的场景下能较好地保障群组通信安全~\cite{WMSQ+09,Zhang17,ZWQD+14}。
+然而，在通信实体之间网络直接可达性难以持续保证的环境中，依赖消息交互的传统 AGKA 协议不仅会给实体带来通信开销，还会极大提高密钥材料丢失的风险，导致密钥协商失败~\cite{CCGM+18}。
+此外，现有 AGKA 协议在协议的动态性和可扩展性等方面也存在一定的局限性。
+具体而言，现有 AGKA 协议的局限性主要体现在以下几个方面：
 \begin{enumerate}
   \item \textbf{通信轮数。}
   现有 AGKA 协议均为交互式协议，其依赖通信实体间的至少单轮消息交互来完成密钥协商。然而，对于网络极其不可靠或通信资源严重受限的场景，单轮 AGKA 协议也难以顺利执行，非交互式的 AGKA 协议是更为理想的选择。
   然而，目前学界尚未对 AGKA 的非交互版本展开系统研究，尽管已有部分工作关注多方非交互密钥交换（Multiparty Non-Interactive Key Exchange, MP-NIKE）\cite{Joux04,BZ17,CHL25}，但这类协议仍普遍存在安全性受限（如难以实现前向安全）、依赖复杂密码原语、实例化代价较高以及通信模式单一等问题。
-  上述问题制约了 AGKA 协议在极端不可靠网络环境下的适用性与可行性。
+  上述问题制约了 AGKA 协议在不可靠网络环境下的适用性与可行性。
 
   \item \textbf{成员动态性。}
   在部分群组应用中，群组成员可能因任务迁移、故障恢复或网络策略调整等因素频繁加入或退出群组 \cite{ZZCC21}。
@@ -258,16 +258,16 @@ AGKA 具备一项重要能力：允许群组外部实体使用公共加密密钥
   上述问题限制了 AGKA 协议在高度动态群组场景中的适用性。
 
   \item \textbf{非交互协议中的前向安全性。}
-  前向安全性（Forward Security）是指即使攻击者在某一时刻成功获取了某个用户的私钥，也无法威胁该用户此前参与的通信会话的安全性 \cite{AN95}。
+  前向安全性（Forward security）是指即使攻击者在某一时刻成功获取了某个用户的私钥，也无法威胁该用户此前参与的通信会话的安全性 \cite{AN95}。
   该属性在众多实际应用场景中是一项基本且重要的安全需求。
-  然而，在非交互式 GKA 协议中，由于协议执行过程中不引入会话级临时秘密，前向安全性通常难以直接实现。
+  然而，在非交互式协议中，由于协议执行过程中不引入会话级临时秘密，前向安全性通常难以直接实现。
   已有研究指出，在非交互式协议框架下实现前向安全性具有一定技术困难 \cite{FHKP13}。
-  因此，在不可靠网络环境中，一方面需要通过非交互机制减少通信依赖，另一方面又需要满足前向安全性的安全需求，两者之间形成了明显的设计挑战。
+  因此，一方面需要通过非交互机制减少通信依赖，另一方面又需要满足前向安全性的安全需求，两者之间形成了明显的设计挑战。
 \end{enumerate}
 
-基于上述问题，本文充分考虑不可靠网络环境的应用特性以及该场景下对协议安全性与功能性的需求，设计了两种非交互式 AGKA 协议：
+基于上述问题，本文充分考虑现有 AGKA 协议在交互性、安全性以及功能性方面所面临的技术挑战，设计了两种非交互式 AGKA 协议：
 灵活非交互非对称群组密钥协商协议（Flexible Non-Interactive Asymmetric Group Key Agreement, FNI-AGKA）和带密钥更新的灵活非交互非对称群组密钥协商协议（Flexible Non-Interactive Asymmetric Group Key Agreement with Key Update, FNI-AGKAwKU）。
-FNI-AGKA 协议无需参与方之间进行通信即可完成密钥协商，因此适用于通信资源严重受限或网络不可靠程度较高的环境。
+FNI-AGKA 协议无需参与方之间进行通信即可完成密钥协商，因此适用于通信资源受限或网络不可靠程度较高的环境。
 在此基础上，FNI-AGKAwKU 协议进一步通过引入密钥更新机制实现一种基于密钥更新的前向安全性，从而进一步提升了协议的整体安全性。
 
 \section{国内外研究现状}
@@ -298,8 +298,8 @@ Katsumata 等人提出了可扩展的密文压缩技术，以进一步降低通�
 尽管这类异步 GKA 协议能够在成员离线的情况下完成密钥更新，但其通常依赖某种形式的用户代理或中继节点，用于暂存和转发密钥更新信息。
 这在本质上仍要求网络基础设施持续稳定运行，一旦代理节点无法与部分成员建立连接，密钥同步过程便可能失败，从而影响群组通信的安全性与可靠性。
 
-就动态性而言，上述大部分协议仅关注静态群组~\cite{BCP02,BN02,DB05,CHL04}或仅支持单个成员加入/退出操作~\cite{CCGM+18,BBR18,ACDT20,KKPP20,KPWK+21}，而未考虑更复杂的群组结构变化，如群组合并、群组分裂等高级动态操作。
-尽管部分方案~\cite{KPT00,KPT01,STW02,BK17} 初步支持群组的合并与分裂操作，但它们通常需要所有群组成员参与多轮交互（其轮数一般随成员数量线性增长），因而效率较低，难以适用于网络不可靠场景。
+就动态性而言，上述大部分协议仅关注静态群组~\cite{BCP02,BN02,DB05,CHL04}或仅支持群组成员的加入或退出操作~\cite{CCGM+18,BBR18,ACDT20,KKPP20,KPWK+21}，而未考虑更复杂的群组结构变化，如群组合并、群组分裂等高级动态操作。
+尽管部分方案~\cite{KPT00,KPT01,STW02,BK17} 初步支持群组的合并与分裂操作，但它们通常需要所有群组成员参与多轮交互（其轮数一般随成员数量线性增长），因而效率较低，且难以适用于网络资源匮乏的场景。
 
 综上所述，现有 GKA 方案在安全性、认证机制以及成员动态管理方面已取得丰富研究成果，但仍普遍存在通信轮数较多、对网络同步性或基础设施依赖较强、以及在频繁或大规模群组动态变化场景下通信与计算开销较高等问题。
 这些不足在一定程度上限制了现有 GKA 协议在复杂网络环境中的实际应用效果。
@@ -380,14 +380,14 @@ Joux 在文献 \cite{Joux04} 中首次提出了基于双线性配对的三方非
 如何在标准密码学假设下构造既安全又高效、同时支持动态群组特性的 MP-NIKE 协议，仍是一个亟待解决的重要研究问题。
 
 \section{本文工作和主要贡献}
-在不可靠的网络环境中，通信实体间的连接通常呈现出间歇可达、时延不稳定以及消息乱序等特征，使得依赖多轮同步交互并假设网络稳定性的 AGKA 协议难以适用。
-与此同时，此类场景下的群组应用往往具有高度动态的成员变化特性，进一步增加了 AGKA 协议设计的复杂性。
+在通信资源匮乏环境中，通信实体间的连接通常呈现出间歇可达、时延不稳定以及消息乱序等特征，使得依赖一轮或多轮同步交互并假设网络稳定性的 AGKA 协议难以适用。
+与此同时，此类场景下的群组应用可能还具有高度动态的成员变化特性，进一步增加了 AGKA 协议设计的复杂性。
 尽管已有研究提出了一些非交互式协议以降低网络不稳定带来的密钥协商失败风险，但相关工作仍处于探索阶段。
 这类方案通常依赖较为复杂的密码学原语，在实现与部署成本方面代价较高。
 此外，现有的交互式或非交互式（A）GKA 协议普遍未对群组的高度动态性提供充分支持，通常仅能应对有限幅度的成员变化。
 另一方面，如何兼顾非交互特性与前向安全属性也是协议设计面临的重要挑战。
 
-基于上述问题，本文面向不可靠的网络环境，综合考虑协议安全性与动态性需求，设计了两类非交互 AGKA 协议以满足实际应用需求：
+基于上述问题，本文综合考虑协议交互性、安全性以及动态性需求，设计了两类非交互 AGKA 协议以满足实际应用需求：
 \begin{itemize}
   \item 提出一种\textbf{灵活的非交互非对称群组密钥协商协议 FNI-AGKA}。
   该协议仅依赖高效且成熟的密码学原语构造，避免了对复杂且尚不成熟的密码学假设的依赖。
@@ -411,8 +411,7 @@ Joux 在文献 \cite{Joux04} 中首次提出了基于双线性配对的三方非
 
 \section{本文组织结构}
 \emph{第一章。}
-本章介绍本文的研究背景，分析不可靠网络环境下的应用特性及其对协议安全性与功能性的需求，
-并讨论现有相关协议在该类场景中的适用局限性，从而阐明所面临的技术挑战与研究意义。
+本章介绍本文的研究背景，介绍 AGKA 协议的特点以及相关协议在交互性、安全性以及动态性方面的适用局限性，从而阐明所面临的技术挑战与研究意义。
 同时，综述国内外相关研究现状并归纳其不足，最后给出本文的章节组织结构。
 
 \emph{第二章。}
@@ -421,7 +420,7 @@ Joux 在文献 \cite{Joux04} 中首次提出了基于双线性配对的三方非
 并进一步给出本文所涉及的计算复杂性假设，为后续协议构造与形式化安全性证明提供理论支撑。
 
 \emph{第三章。}
-本章面向不可靠的网络环境，提出一种灵活非交互非对称群组密钥协商协议 FNI-AGKA，
+本章提出一种灵活非交互非对称群组密钥协商协议 FNI-AGKA，
 其允许用户在无需任何交互的情况下建立动态的群组安全信道，
 并给出协议的形式化定义、安全模型、协议实例构造及形式化安全性证明，同时评估其计算开销，
 最后给出 FNI-AGKA 在无人机自组织网络场景中的应用方案。
@@ -627,13 +626,13 @@ $，
 
 \begin{itemize}
   \item \emph{机密性（Confidentiality）}：协议应确保群组外部实体无法仅凭公开的系统参数与用户公钥推导出群组密钥，且仅有预期的群组成员能够获得该密钥。
-  \item \emph{免密钥托管（Key-Escrow Freeness）}：协议应确保用户私钥以及系统参数生成过程中涉及的随机性等秘密信息不被任何单一实体掌握；否则，该实体可能利用这些信息推导群组密钥，从而威胁群组通信安全。
+  \item \emph{免密钥托管（Key-escrow freeness）}：协议应确保用户私钥以及系统参数生成过程中涉及的随机性等秘密信息不被任何单一实体掌握；否则，该实体可能利用这些信息推导群组密钥，从而威胁群组通信安全。
 \end{itemize}
 
 \section{FNI-AGKA 协议定义与模型}
 
 \subsection{定义与符号}\label{FNI-AGKA_definition}
-在本节中，我们用符号 $[n]$ 表示集合 ${1,\ldots,n}$；用符号 $\mathcal{U}_i$ 表示一个用户或该用户的唯一身份标识。
+在本节中，我们用符号 $[n]$ 表示集合 $\{1,\ldots,n\}$；用符号 $\mathcal{U}_i$ 表示一个用户或该用户的唯一身份标识。
 
 FNI-AGKA 协议执行涉及到以下四类实体：证书颁发机构（Certificate Authority，CA）、参数协商者（Parameter Negotiators，PNs）以及用户。
 CA 负责生成协议所需的基础公共参数，并为系统中的用户和 PNs 颁发证书，用以验证其身份与公钥的合法性。
@@ -2135,498 +2134,346 @@ CA 运行 $\Pi_{\rm FNI-AGKA}.{\sf Setup}(\ell, N)$ 生成并发布基础系统�
 最后，完整系统参数记为 $\Omega=(\Omega,\Pi_{\rm Sig})$。
 
 \subsubsection{注册阶段}
-在该阶段中，各 UAV 与 GCS 向 CA 完成注册过程。
+在该阶段中，UAV、GCS 以及发送者向 CA 完成注册过程。
 
 GCS 运行 $\Pi_{\rm Sig}.{\sf KeyGen}(\ell)$ 生成其签名密钥对 $({\sf gsk}, {\sf gvk})$。
+除 GCS 和 UAV 之外的发送者也各自运行 $\Pi_{\rm Sig}.{\sf KeyGen}(\ell)$，生成签名密钥对 $({\sf sk}, {\sf vk})$。
 
 每个 UAV $\mathcal{U}_i$ 先运行 $\Pi_{\rm Sig}.{\sf KeyGen}(\ell)$ 生成一对签名密钥对 $({\sf sk}_i, {\sf vk}_i)$，
 再运行 $\Pi_{\rm FNI-AGKA}.{\sf UserGen}(\mathsf{pp}, \mathcal{U}_i)$ 生成 FNI-AGKA 密钥对 $({\sf upk}_i, {\sf usk}_i)$。
 
 \subsubsection{群组建立与维护阶段}
-在该阶段中，UAV 建立并持续维护群组。
-为简化表述，我们假设 GCS 负责发起并决定所有群组建立及动态操作事件。
-具体而言，对于每一次群组建立或动态操作，GCS 都会向所有 UAV 广播一条\emph{指令消息}（instruction message），用于通知其即将执行的操作类型。
-各 UAV 在接收到该指令消息后，通过执行 FNI-AGKA 协议中的相应算法，计算或更新群组加密密钥和/或解密密钥。
-此外，对于每一个群组（会话），其相关信息都会同时由 GCS 与群组内的 UAV 进行维护。
-我们将由 GCS 维护的信息称为\emph{群组信息}（group information），而将由 UAV 本地维护的信息称为\emph{群组状态}（group state）。
-这些信息在群组建立时被创建，并在该群组发生动态操作时相应地进行更新。
+在该阶段，UAV 通过计算与更新群组密钥来建立和维护 SGCC。
+无人机群组的建立与成员变动既可由 GCS 指令触发，也可由 UAV 自主协同触发，其触发原因可能包括局部任务进展、网络连通性变化或物理环境变化等。
+在此过程中，可能涉及用于群组建立或成员调整的控制消息，但群组密钥更新本身无须额外交互。
+由于网络连通性不稳定，控制消息可能乱序到达，进而导致群组密钥状态不一致。
+对此，可通过工程化机制加以解决，例如为每条控制消息附加唯一的单调递增计数器。
+由于这些机制不影响本文方案的核心设计，故不再展开讨论。
 
 \begin{itemize}
   \item \textbf{群组建立。}
-  在 UAV 起飞执行任务之前，GCS 生成初始的群组信息 ${\bf I}$，并将其预加载至每一架 UAV 中中。
-  假设系统中预期形成 $L$ 个群组，则
-  ${\bf I} = (info_1, \ldots, info_L)$，
-  其中 GCS 按如下方式为第 $i$ 个群组构造 $info_i$：
+  UAV 或 GCS 可根据任务执行等需要，建立一个容量为 $\eta_i$ 的无人机群组 $\mathbb{L}_i$。
+  其建立过程如下。
+
+  \emph{步骤 1.}
+  发起方执行以下操作。发起方可以是 GCS，也可以是群组 $gid_i$ 中任意 UAV。
+  假设该发起方已注册签名密钥对 $({\sf sk}, {\sf vk})$。
   \begin{enumerate}
-      \item 确定参数规模 $\eta_i$、
-      群组成员集合
-      $\mathbb{L}_i = \{\mathcal{U}_{i_1}, \ldots, \mathcal{U}_{i_n}\}$，
-      以及唯一的群组标识 $gid_i$；
+      \item 调用算法
+      $\Pi_{\rm FNI-AGKA}.{\sf ComputeEK}(\Omega_{\eta_i}, \mathbb{L}_i, \eta_i, \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$
+      计算群组加密密钥 ${\sf ek}_{\mathbb{L}_i}$。
 
-      \item 从公告板下载参数规模 $\eta_i$ 对应的部分系统参数 $\Omega_{\eta_i}$，
-      以及部分公钥集合
-      $\{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i}$； 
+      \item 构造消息 $m=(\mathbb{L}_i, \eta_i, gid_i)$，并调用
+      $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}, m)$
+      生成签名 $\sigma$，
+      其中 $gid_i$ 是群组 $\mathbb{L}_i$ 的唯一标识符。
 
-      \item 运行
-      $\Pi_{\rm FNI-AGKA}.{\sf ComputeEK}(\Omega_{\eta_i}, \mathbb{L}_i, \eta_i,
-      \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$
-      以计算与 $\mathbb{L}_i$ 关联的群组加密密钥
-      $\widetilde{{\sf ek}}_{\mathbb{L}_i}$； 
-
-      \item 初始化计数器 $c_i = 0$，
-      并设置
-      $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i,
-      \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
+      \item 公开 $(gid_i, \mathbb{L}_i, \eta_i, {\sf ek}_{\mathbb{L}_i})$，并广播 $(m, \sigma)$。
   \end{enumerate}
 
-  需要说明的是，为每个群组 $gid_i$ 维护计数器 $c_i$ 是为了保证指令消息的处理顺序一致。
-  由于网络连接的不稳定性，GCS 广播的指令消息可能以乱序方式到达 UAV，这在非交互式方案中可能导致群组状态不一致甚至产生分叉。
-  因此，在每一次针对 $gid_i$ 的动态操作发生时，计数器 $c_i$ 都会递增，并被包含在对应的指令消息中。
-  当 UAV 接收到乱序消息时，其会暂存计数值不符合预期的消息，并仅在所有先前消息均被接收和处理后才对其进行处理。该机制能够有效解决消息乱序问题。
-  为简化表述，在下文中我们不失一般性地假设指令消息均按顺序被接收和处理。
+  需要说明的是，在实际应用中，FNI-AGKA 协议中的参数规模 $\eta_i$ 本质上可视为群组容量。
 
-  在系统的整个生命周期内，GCS 始终维护群组信息 ${\bf I}$。当某个 UAV $\mathcal{U}_j$ 被部署后，
-  其从本地存储中读取 ${\bf I} = \{info_1, \ldots, info_L\}$，
-  其中每个 $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
-  随后，对于每个 $1 \leq i \leq L$，$\mathcal{U}_j$ 按如下方式执行：
+  \emph{步骤 2.}
+  $\mathbb{L}_i$ 中的每个 UAV $\mathcal{U}_j$ 在接收到 $(m, \sigma)$ 后首先调用
+  $\Pi_{\rm Sig}.{\sf Verify}({\sf vk}, m, \sigma)$
+  验证签名 $\sigma$，
+  随后执行以下操作：
   \begin{enumerate}
-    \item 执行
-    $\Pi_{\rm FNI-AGKA}.{\sf Expand}(\emptyset, \mathcal{U}_j,
-    \mathbb{L}_i, 0, \eta_i)$，
-    以获得参数规模 $\eta_i$ 对应的部分系统参数 $\Omega_{\eta_i}$ 以及部分公钥集合
-    $\{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i}$； 
-
-    \item 根据 $\mathcal{U}_j$ 是否属于群组 $\mathbb{L}_i$，
-    分别执行以下操作：
-    \begin{itemize}
-        \item 若 $\mathcal{U}_j \in \mathbb{L}_i$，
-        则执行算法
-        $\Pi_{\rm FNI-AGKA}.{\sf Agreement}(\mathcal{U}_j, \mathbb{L}_i, \eta_i,
-        {\sf usk}_j, \Omega_{\eta_i}, \linebreak
-        \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$
-        以派生与 $\mathbb{L}_i$ 相关的群组加解密密钥对
-        $({\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$，
-        其中 ${\sf usk}_j$ 表示 $\mathcal{U}_j$ 的私钥； 
-
-        \item 否则，执行
-        $\Pi_{\rm FNI-AGKA}.{\sf ComputeEK}(\Omega_{\eta_i}, \mathbb{L}_i, \eta_i,
-        \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$
-        以计算群组加密密钥 ${\sf ek}_{\mathbb{L}_i}$，
-        并设置 ${\sf dk}_{\mathbb{L}_i,j} = \perp$。
-    \end{itemize}
-
-    \item 若 ${\sf ek}_{\mathbb{L}_i} = \widetilde{{\sf ek}}_{\mathbb{L}_i}$，
-    则将
-    $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$
-    设为第 $i$ 个群组的状态，并将 $st_i$ 存储至本地；
-    否则，丢弃 $info_i$；
-  \end{enumerate}
-
-  在上述过程结束后，每个 UAV 都能够派生其所属群组对应的群组解密密钥，以及系统中所有现存群组的群组加密密钥。
-  我们在本方案中规定 UAV $\mathcal{U}_j$ 在群组 $\mathbb{L}_i$ 中的索引位置为其身份在 $\mathbb{L}_i$ 中按字典序排列的位置；为简化表述，后文中我们直接使用 $j$ 表示该索引。
-
-  \item \textbf{成员加入。}
-  一架不属于群组 $gid_i$\footnote{为便于描述，下文中我们直接使用群组标识符来指代对应的群组。}
-  的 UAV $\mathcal{U}_j$ 可以在任意时刻被 GCS 调度加入该群组。
-  设 $gid_i$ 当前对应的群组信息为
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
-  成员加入过程描述如下。
-
-  \emph{步骤 1：} GCS 执行以下操作：
-  \begin{enumerate}
-    \item 从公告板中下载 ${\sf upk}_{j\eta_i}$； 
-
-    \item 设置 $c'_i = c_i + 1$，$\mathbb{L}'_i = \mathbb{L}_i \cup \{\mathcal{U}_j\}$，
-    并基于 $\widetilde{{\sf ek}}_{\mathbb{L}_i}$ 运行 $\Pi_{\rm FNI-AGKA}.{\sf Add}$ 的步骤（2），得到更新后的群组加密密钥
-    $\widetilde{{\sf ek}}_{\mathbb{L}'_i}$； 
-
-    \item 设置
-    $info'_i = (c'_i, \eta_i, gid_i, \mathbb{L}'_i,
-    \widetilde{{\sf ek}}_{\mathbb{L}'_i})$，
-    并构造一条指令消息
-    $m = (gid_i, {\tt Join}, \linebreak \mathcal{U}_j, info'_i)$； 
-
-    \item 调用
-    $\Pi_{\rm Sig}.{\sf Sign}({\sf gsk}, m)$
-    对消息 $m$ 进行签名，生成签名 $\sigma$，随后将 $(m, \sigma)$ 广播至所有 UAV。
-  \end{enumerate}
-
-  \emph{步骤 2：}
-  每个 UAV 在从 GCS 接收到 $(m, \sigma)$（直接接收或经多跳转发）后，
-  均对其本地的群组状态 $st_i$ 进行更新。
-  设
-  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
-  其中
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
-  在接收到 $(m, \sigma)$ 后，UAV $\mathcal{U}_k$ 首先通过运行
-  $\Pi_{\rm Sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
-  对签名进行验证，随后按如下方式执行：
-
-  \begin{itemize}
-    \item 若 $\mathcal{U}_k \in \mathbb{L}'_i$，
-    则运行
-    $\Pi_{\rm FNI-AGKA}.{\sf Add}(\eta_i, \Omega_{\eta_i}, \mathcal{U}_k, \mathcal{U}_j, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}, {\sf sk}_{kj}, {\sf upk}_{j\eta_i})$
-    以计算或更新群组加解密密钥对
-    $({\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$，
-    其中当 $\mathcal{U}_k \neq \mathcal{U}_j$ 时，
-    ${\sf sk}_{kj} = {\sf dk}_{\mathbb{L}_i, k}$，
-    否则 ${\sf sk}_{kj} = {\sf usk}_{j\eta_i}$。
-    若
-    ${\sf ek}_{\mathbb{L}'_i} = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
-    则更新 $st_i$ 为
-    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$；
-    否则，丢弃 $(m, \sigma)$； 
-
-    \item 否则，
-    运行 $\Pi_{\rm FNI-AGKA}.{\sf Add}$ 的步骤（2），
-    由 ${\sf ek}_{\mathbb{L}_i}$ 计算得到更新后的群组加密密钥
-    ${\sf ek}_{\mathbb{L}'_i}$。
-    若
-    ${\sf ek}_{\mathbb{L}'_i} = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
-    则更新 $st_i$ 为
-    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, \perp)$；
-    否则，丢弃 $(m, \sigma)$；
-  \end{itemize}
-
-  \item \textbf{成员离开。}
-  群组 $gid_i$ 中的一个 UAV $\mathcal{U}_j$
-  可以在任意时刻被 GCS 调度离开该群组。
-  设 $gid_i$ 对应的当前群组信息为
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
-  成员离开过程描述如下。
-
-  \emph{步骤 1：} GCS 执行以下操作：
-  \begin{enumerate}
-      \item 设置 $c'_i = c_i + 1$，
-      $\mathbb{L}'_i = \mathbb{L}_i \setminus \{\mathcal{U}_j\}$，
-      并基于 $\widetilde{{\sf ek}}_{\mathbb{L}_i}$ 运行 $\Pi_{\rm FNI-AGKA}.{\sf Remove}$ 的步骤（2），得到更新后的群组加密密钥
-      $\widetilde{{\sf ek}}_{\mathbb{L}'_i}$； 
-
-      \item 设置
-      $info'_i = (c'_i, \eta_i, gid_i, \mathbb{L}'_i,
-      \widetilde{{\sf ek}}_{\mathbb{L}'_i})$，
-      并构造
-      $m = (gid_i, {\tt Leave}, \mathcal{U}_j, info'_i)$； 
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Expand}(\emptyset, \mathcal{U}_j, \mathbb{L}_i, 0, \eta_i)$，
+      获取部分系统参数 $\Omega_{\eta_i}$ 以及相关 UAV 的部分公钥
+      $\{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i}$。
 
       \item 调用
-      $\Pi_{\rm Sig}.{\sf Sign}({\sf gsk}, m)$
-      对消息 $m$ 生成签名 $\sigma$，随后将 $(m, \sigma)$ 广播至所有 UAV。
+      $\Pi_{\rm FNI-AGKA}.{\sf Agreement}(\mathcal{U}_j, \mathbb{L}_i, \eta_i, {\sf usk}_j, \Omega_{\eta_i}, \{{\sf upk}_{l\eta_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$，
+      计算群组 $\mathbb{L}_i$ 的群组加密密钥 ${\sf ek}_{\mathbb{L}_i}$ 以及其对应的群组解密密钥 ${\sf dk}_{\mathbb{L}_i,j}$。
+
+      \item 令
+      $st_{ij} = (\mathbb{L}_i, \eta_i, gid_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$
+      作为 $\mathcal{U}_j$ 在群组 $gid_i$\footnote{为表述方便，下文直接以群组标识符指代相应群组。}中的\emph{群组状态}，并将其存储至本地。
   \end{enumerate}
 
-  \emph{步骤 2：}
-  在从 GCS 接收到 $(m, \sigma)$ 后，每个 UAV $\mathcal{U}_k$ 对其本地的群组状态 $st_i$ 进行更新。
-  设
-  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
-  其中
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
-  UAV $\mathcal{U}_k$ 首先通过运行
-  $\Pi_{\rm Sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
-  对签名进行验证，随后按如下方式执行：
+  需要指出的是，$gid_i$ 中不同 UAV 计算出的群组状态虽然具体内容不同，但彼此是一致的。
+  当群组成员发生变化时，各 UAV 将相应更新其群组状态。
+  此外，一个 UAV $\mathcal{U}_j$ 可以同时属于多个群组。
+  为便于描述，本文仅考虑每个 UAV 属于一个群组的情形；在所 SGCC 建立协议的基础上可以直接推广至多群组情形。
 
-  \begin{itemize}
-    \item 若 $\mathcal{U}_k \in \mathbb{L}'_i$，
-    则运行
-    $\Pi_{\rm FNI-AGKA}.{\sf Remove}(\Omega_{\eta_i}, \mathcal{U}_k, \mathcal{U}_j, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i}, {\sf upk}_{j\eta_i})$
-    以获得更新后的群组加密密钥与解密密钥
-    $({\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$。
-    若
-    ${\sf ek}_{\mathbb{L}'_i}
-    = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
-    则更新 $st_i$ 为
-    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$；
-    否则，丢弃 $(m, \sigma)$； 
+  
+  \item \textbf{成员加入。}
+  外部 UAV $\mathcal{U}_j$ 可在任意时刻加入群组 $gid_i$。
+  其加入过程如下：
 
-    \item 否则，
-    运行 $\Pi_{\rm FNI-AGKA}.{\sf Remove}$ 的步骤（2），
-    由 ${\sf ek}_{\mathbb{L}_i}$ 计算得到更新后的群组加密密钥
-    ${\sf ek}_{\mathbb{L}'_i}$。
-    若
-    ${\sf ek}_{\mathbb{L}'_i}
-    = \widetilde{{\sf ek}}_{\mathbb{L}'_i}$，
-    则更新 $st_i$ 为
-    $(info'_i, {\sf ek}_{\mathbb{L}'_i}, \perp)$；
-    否则，丢弃 $(m, \sigma)$。
-  \end{itemize}
-
-  \item \textbf{群组分裂。}
-  一个群组可能被拆分为多个规模更小的群组，从而提升资源分配的灵活性。
-  假设群组 $gid_i$ 需要被拆分为 $L$ 个群组，且与 $gid_i$ 对应的当前群组信息为
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
-  群组拆分过程描述如下。
-
-  \emph{步骤 1：} GCS 执行以下操作：
+  \emph{步骤 1.}
+  UAV $\mathcal{U}_j$ 执行以下操作：
   \begin{enumerate}
-    \item 确定 $L$ 个两两不相交的群组成员集合
-    $\mathbb{L}_{i1}, \ldots, \mathbb{L}_{iL}$，
-    使得 $\bigcup_{l=1}^L \mathbb{L}_{il} = \mathbb{L}_i$； 
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Add}(\eta_i, \Omega_{\eta_i}, \mathcal{U}_j, \mathcal{U}_j, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}, {\sf usk}_{j}, {\sf upk}_{j\eta_i})$
+      计算群组加密密钥 ${\sf ek}_{\mathbb{L}'_i}$ 及其对应的群组解密密钥 ${\sf dk}_{\mathbb{L}'_i,j}$，
+      其中 $\mathbb{L}'_i = \mathbb{L}_i \cup \{\mathcal{U}_j\}$。
 
-    \item 对于 $1 \leq l \leq L$，
-    执行 $\Pi_{\rm FNI-AGKA}.{\sf Split}$ 的步骤（1），
-    由 $\widetilde{{\sf ek}}_{\mathbb{L}_i}$ 计算得到群组 $\mathbb{L}_{il}$ 对应的加密密钥
-    $\widetilde{{\sf ek}}_{\mathbb{L}_{il}}$； 
+      \item 令
+      $st_{ij} = (\mathbb{L}'_i, \eta_i, gid_i, {\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,j})$
+      作为群组 $gid_i$ 对应的群组状态，并将其存储至本地。
 
-    \item 对于 $1 \leq l \leq L$，
-    生成新的群组信息
-    $info_{il} = (0, \eta_i, gid_{il}, \mathbb{L}_{il}, \widetilde{{\sf ek}}_{\mathbb{L}_{il}})$，
-    其中 $gid_{il}$ 为一个新的群组标识符； 
+      \item 构造消息 $m = (gid_i, \mathcal{U}_j, {\tt Join})$，并调用
+      $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}_{j}, m)$
+      生成签名 $\sigma$。
 
-    \item 构造指令消息
-    $m = (gid_i, c_i, {\tt Split}, \{info_{il}\}_{l \in [L]})$，
-    并调用
-    $\Pi_{\rm Sig}.{\sf Sign}({\sf gsk}, m)$
-    对消息 $m$ 生成签名 $\sigma$； 
-
-    \item 将 $(m, \sigma)$ 广播至所有 UAV。
+      \item 公开 $(gid_i, \mathbb{L}'_i, \eta_i, {\sf ek}_{\mathbb{L}'_i})$，并广播 $(m, \sigma)$。
   \end{enumerate}
 
-  \emph{步骤 2：}
-  每个 UAV $\mathcal{U}_j$ 接收到 $(m, \sigma)$ 后，运行
-  $\Pi_{\rm Sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
-  对签名进行验证，并读取其本地维护的群组状态
-  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$，
-  其中
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
-  随后，其按如下方式执行：
+  \emph{步骤 2.}
+  $\mathbb{L}_i$ 中的每个 UAV $\mathcal{U}_k$ 在接收到 $(m, \sigma)$ 后首先调用
+  $\Pi_{\rm Sig}.{\sf Verify}({\sf vk}_j, m, \linebreak \sigma)$
+  验证签名 $\sigma$，
+  随后执行以下操作：
+  \begin{enumerate}
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Add}(\eta_i, \Omega_{\eta_i}, \mathcal{U}_k, \mathcal{U}_j, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k}, {\sf upk}_{j\eta_i})$
+      将其群组加解密密钥对
+      $({\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$
+      更新为
+      $({\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,k})$，
+      其中 $\mathbb{L}'_i = \mathbb{L}_i \cup \{\mathcal{U}_j\}$。
 
-  \begin{itemize}
-    \item 若 $\mathcal{U}_j \in \mathbb{L}_i$，设拆分后 $\mathcal{U}_j$ 所属的群组为 $\mathbb{L}_{ik}$，
-    则执行以下操作：
-    \begin{enumerate}
-      \item 执行协议算法
-      $\Pi_{\rm FNI-AGKA}.{\sf Split}(\Omega_{\eta_i}, \mathcal{U}_j,
-      {\sf usk}_j, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j},
-      \mathbb{L}_i, k, \{\mathbb{L}_{il}\}_{l \in [L]})$
-      以得到
-      $({\sf ek}_{\mathbb{L}_{ik}}, {\sf dk}_{\mathbb{L}_{ik},j})$； 
+      \item 令
+      $st_{ik} = (\mathbb{L}'_i, \eta_i, gid_i, {\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,k})$
+      作为群组 $gid_i$ 对应的更新后的群组状态，并将其存储至本地。
+  \end{enumerate}
 
-      \item 若
-      ${\sf ek}_{\mathbb{L}_{ik}} = \widetilde{{\sf ek}}_{\mathbb{L}_{ik}}$，
-      则设置
-      $st_{ik} = (info_{ik}, {\sf ek}_{\mathbb{L}_{ik}}, {\sf dk}_{\mathbb{L}_{ik},j})$，
-      并对所有 $1 \leq l \leq L,\, l \neq k$，
-      设置
-      $st_{il} = (info_{il}, {\sf ek}_{\mathbb{L}_{il}}, \perp)$；
-      否则，终止处理并丢弃 $(m, \sigma)$； 
+  \item \textbf{成员离开。}
+  群组 $gid_i$ 中的 UAV $\mathcal{U}_j$ 可在任意时刻离开该群组。
+  其离开过程如下：
 
-      \item 丢弃旧的群组状态 $st_i$。
-    \end{enumerate}
+  \emph{步骤 1.}
+  UAV $\mathcal{U}_j$ 执行以下操作：
+  \begin{enumerate}
+      \item 从本地存储中删除群组状态 $st_{ij}$。
 
-    \item 否则，按如下方式执行：
-    \begin{enumerate}
-        \item 对于 $1 \leq l \leq L$，
-        执行 $\Pi_{\rm FNI-AGKA}.{\sf Split}$ 的步骤（1），
-        由 ${\sf ek}_{\mathbb{L}_i}$ 计算得到 ${\sf ek}_{\mathbb{L}_{il}}$。
-        若对所有 $1 \leq l \leq L$ 均有
-        ${\sf ek}_{\mathbb{L}_{il}}
-        = \widetilde{{\sf ek}}_{\mathbb{L}_{il}}$，
-        则令
-        $st_{il} = (info_{il}, {\sf ek}_{\mathbb{L}_{il}}, \perp)$；
-        否则，终止处理并丢弃 $(m, \sigma)$； 
+      \item 构造消息 $m = (gid_i, \mathcal{U}_j, {\tt Leave})$，并调用
+      $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}_{j}, m)$
+      生成签名 $\sigma$。
 
-        \item 丢弃旧的群组状态 $st_i$。
-    \end{enumerate}
-  \end{itemize}
+      \item 广播 $(m, \sigma)$。
+  \end{enumerate}
+
+  \emph{步骤 2.}
+  对于每个 $\mathcal{U}_k \in \mathbb{L}_i \setminus \{\mathcal{U}_j\}$，其在接收到 $(m, \sigma)$ 后，首先调用
+  $\Pi_{\rm Sig}.{\sf Verify}(\linebreak {\sf vk}_j, m, \sigma)$
+  验证签名 $\sigma$，
+  随后执行以下操作：
+  \begin{enumerate}
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Remove}(\Omega_{\eta_i}, \mathcal{U}_k, \mathcal{U}_j, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i, k}, {\sf upk}_{j\eta_i})$
+      将其群组加解密密钥对
+      $({\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$
+      更新为
+      $({\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,k})$，
+      其中 $\mathbb{L}'_i = \mathbb{L}_i \setminus \{\mathcal{U}_j\}$。
+
+      \item 令
+      $st_{ik} = (\mathbb{L}'_i, \eta_i, gid_i, {\sf ek}_{\mathbb{L}'_i}, {\sf dk}_{\mathbb{L}'_i,k})$
+      作为群组 $gid_i$ 对应的更新后的群组状态，并将其存储至本地。
+  \end{enumerate}
+
+  此外，$\mathbb{L}'_i$ 中编号最小的 UAV 负责公开
+  $(gid_i, \mathbb{L}'_i, \eta_i, {\sf ek}_{\mathbb{L}'_i})$。
+  
+  \item \textbf{群组分裂.}
+  群组 $gid_i$ 可根据需要分裂为多个较小的群组，例如用于感知不同区域的地形信息。
+  其分裂过程如下：
+
+  \emph{步骤 1.}
+  发起方执行以下操作。发起方可以是 GCS，也可以是群组 $gid_i$ 中任意 UAV。
+  假设该发起方已注册签名密钥对 $({\sf sk}, {\sf vk})$。 
+  \begin{enumerate}
+      \item 确定分裂后各子群组的标识符 $gid_{i1}, \ldots, gid_{iL}$ 及成员集合 $\mathbb{L}_{i1}, \ldots, \mathbb{L}_{iL}$，使得
+      $\bigcup_{l=1}^L \mathbb{L}_{il} = \mathbb{L}_i$。
+
+      \item 构造消息
+      $m = (gid_i, \{(gid_{il}, \mathbb{L}_{il})\}_{l \in [L]}, {\tt Split})$，
+      并调用
+      $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}, m)$
+      生成签名 $\sigma$。
+
+      \item 广播 $(m, \sigma)$。
+  \end{enumerate}
+
+  \emph{步骤 2.}
+  对于每个 $\mathcal{U}_j \in \mathbb{L}_i$，其在接收到 $(m, \sigma)$ 后，首先调用
+  $\Pi_{\rm Sig}.{\sf Verify}({\sf vk}, m, \linebreak \sigma)$
+  验证签名 $\sigma$，
+  随后执行以下操作：
+  \begin{enumerate}
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Split}(\Omega_{\eta_i}, \mathcal{U}_j, {\sf usk}_j, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j}, \mathbb{L}_i, k, \{\mathbb{L}_{il}\}_{l \in [L]})$
+      计算
+      $({\sf ek}_{\mathbb{L}_{ik}}, \linebreak {\sf dk}_{\mathbb{L}_{ik},j})$，
+      其中 $\mathcal{U}_j \in \mathbb{L}_{ik}$。
+
+      \item 令
+      $st_{ik} = (\mathbb{L}_{ik}, \eta_i, gid_{ik}, {\sf ek}_{\mathbb{L}_{ik}}, {\sf dk}_{\mathbb{L}_{ik},j})$
+      作为群组 $gid_{ik}$ 对应的群组状态，并将其存储至本地。
+
+      \item 从本地存储中删除原群组 $gid_i$ 对应的群组状态 $st_i$。
+  \end{enumerate}
+
+  此外，$\mathbb{L}_{ik}$ 中编号最小的 UAV 负责公开
+  $(gid_{ik}, \mathbb{L}_{ik}, \eta_i, {\sf ek}_{\mathbb{L}_{ik}})$。
 
   \item \textbf{群组合并。}
-  多个群组可以被合并为规模更大的群组，从而提升通信效率。
-  假设由标识符 $gid_1, \ldots, gid_L$ 标识的 $L$ 个群组需要被合并。
-  对于每个群组 $gid_l$，其对应的群组信息为
-  $info_l = (c_l, \eta_l, gid_l, \mathbb{L}_l, \widetilde{{\sf ek}}_{\mathbb{L}_l})$。
-  群组合并过程描述如下。
+  多个群组 $gid_1, \ldots, gid_L$ 可合并形成一个或多个更大的群组，例如用于交换感知信息并协同作出决策。
+  其合并过程如下：
 
-  \emph{步骤 1：} GCS 执行以下操作：
+  \emph{步骤 1.}
+  群组 $gid_k$（$k \in [L]$）中的任意 UAV $\mathcal{U}_j$ 执行以下操作：
   \begin{enumerate}
-    \item 令 $\eta_m = \max\{\eta_1, \ldots, \eta_L\}$，
-    并从公共公告板下载 $\Omega_{\eta_m}$，以及公钥集合
-    $\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}_l}\}_{l \in [L]}$； 
+      \item 令 $\eta_m = \max\{\eta_1, \ldots, \eta_L\}$。
 
-    \item 运行 $\Pi_{\rm FNI-AGKA}.{\sf Merge}$ 的步骤（1--2）与步骤（4），
-    得到 $(\{\mathbb{L}'_l\}_{l \in [M]}, \mathbb{PK}'_{l \in [M]})$，
-    其中 $\{\mathbb{L}'_l\}_{l \in [M]}$ 表示合并后的群组，
-    且
-    $\mathbb{PK}'_{l \in [M]} =
-    (\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}'_l}\}_{l \in [M]}, \linebreak
-    \{\widetilde{{\sf ek}}_{\mathbb{L}'_l}\}_{l \in [M]})$； 
+      \item 对于 $1 \leq l \leq L$，调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Expand}(\Omega_{\eta_l}, \mathcal{U}_j, \mathbb{L}_l, \eta_l, \eta_m-\eta_l)$，
+      获取所需的部分系统参数和 UAV 的部分公钥。
 
-    \item 对 $1 \leq l \leq M$，
-    为 $\mathbb{L}'_l$ 生成新的群组信息
-    $info'_l =
-    (0, \eta_m, gid'_l, \mathbb{L}'_l,
-    \widetilde{{\sf ek}}_{\mathbb{L}'_l})$，
-    其中 $gid'_l$ 为新的群组标识符； 
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Merge}(\Omega_{\eta_m}, \mathcal{U}_j, {\sf usk}_j, \{\mathbb{L}_l\}_{l\in [L]}, \mathbb{PK}_{l \in [L]}, {\sf dk}_{\mathbb{L}_k,j})$，
+      其中公钥集合
+      $\mathbb{PK}_{l \in [L]}=(\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x\in \mathbb{L}_l}\}_{l \in [L]}, \{{\sf ek}_{\mathbb{L}_l}\}_{l \in [L]})$，
+      计算得到
+      $(\{\mathbb{L}'_l\}_{l\in [M]}, n_j, \linebreak {\sf dk}_{\mathbb{L}'_{n_j},j}, \mathbb{PK}'_{l \in [M]})$，
+      其中
+      $\mathbb{PK}'_{l \in [M]}=(\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x\in \mathbb{L}'_l}\}_{l \in [M]}, \{{\sf ek}_{\mathbb{L}'_l}\}_{l \in [M]})$，
+      且 $\mathcal{U}_j \in \mathbb{L}'_{n_j}$。
 
-    \item 构造
-    $m =
-    (\{(gid_l, c_l)\}_{l \in [L]},
-    \texttt{Merge},
-    \{info'_l\}_{l \in [M]})$，
-    并调用
-    $\Pi_{\rm Sig}.{\sf Sign}({\sf gsk}, m)$
-    对消息 $m$ 生成签名 $\sigma$； 
+      \item 确定合并后各群组的标识符 $gid'_1, \ldots, gid'_M$。
 
-    \item 将 $(m, \sigma)$ 广播至所有 UAV。
+      \item 令
+      $st_{in} = (\mathbb{L}'_{n_j}, \eta_m, gid'_{n_j}, {\sf ek}_{\mathbb{L}'_{n_j},j}, {\sf dk}_{\mathbb{L}'_{n_j},j})$
+      作为群组 $gid'_{n_j}$ 对应的群组状态，并将其存储至本地。
+
+      \item 从本地存储中删除原群组 $gid_k$ 对应的群组状态 $st_k$。
+
+      \item 构造消息
+      $m = (\{gid_l\}_{l \in [L]}, \{gid'_l\}_{l \in [M]}, {\tt Merge})$，
+      并调用
+      $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}_j, m)$
+      生成签名 $\sigma$。
+
+      \item 发布
+      $\{(gid'_l, \mathbb{L}'_l, \eta_m, {\sf ek}_{\mathbb{L}'_l})\}_{l \in [M]}$，
+      并广播消息 $(m, \sigma)$。
   \end{enumerate}
 
-  \emph{步骤 2：}
-  每个 UAV $\mathcal{U}_j$ 在接收到 $(m, \sigma)$ 后运行
-  $\Pi_{\rm Sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
-  对签名进行验证，并读取其本地维护的群组状态
-  $st_l = (info_l, {\sf ek}_{\mathbb{L}_l}, {\sf dk}_{\mathbb{L}_l,j})$
-  （$1 \leq l \leq L$），
-  其中
-  $info_l = (c_l, \eta_l, gid_l, \mathbb{L}_l, {\sf ek}_{\mathbb{L}_l})$。
-  随后，其按如下方式执行：
-
+  \emph{步骤 2.}
+  对于每个 $\mathcal{U}_s \in \bigcup_{l=1}^L \mathbb{L}_l$，其在接收到 $(m, \sigma)$ 后，首先调用
+  $\Pi_{\rm Sig}.{\sf Verify}(\linebreak {\sf vk}_j, m, \sigma)$
+  验证签名 $\sigma$。
+  假设 $\mathcal{U}_s \in \mathbb{L}_r$，随后其执行以下操作：
   \begin{enumerate}
-    \item 对于 $1 \leq l \leq L$，若 $\eta_l < \eta_m$，
-    则执行
-    $\Pi_{\rm FNI-AGKA}.{\sf Expand}
-    (\Omega_{\eta_l}, \mathcal{U}_j, \mathbb{L}_l,
-    \eta_l, \eta_m - \eta_l)$，
-    以获得
-    $(\Omega_{\eta_m}, \{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}_l})$； 
+      \item 令 $\eta_m = \max\{\eta_1, \ldots, \eta_L\}$。
 
-    \item 根据以下情况分别处理：
-    \begin{itemize}
-      \item 若存在 $k \in [L]$
-      使得 $\mathcal{U}_j \in \mathbb{L}_k$，
-      则执行协议算法
-      $\Pi_{\rm FNI-AGKA}.{\sf Merge}
-      (\Omega_{\eta_m},\linebreak \mathcal{U}_j, 
-      {\sf usk}_j, \{\mathbb{L}_l\}_{l \in [L]},
-      \mathbb{PK}_{l \in [L]},
-      {\sf dk}_{\mathbb{L}_k,j})$，
-      有
-      $\mathbb{PK}_{l \in [L]} =
-      (\{\{{\sf upk}_{x\eta_m}\}_{\mathcal{U}_x \in \mathbb{L}_l}\}_{l \in [L]}, \linebreak
-      \{{\sf ek}_{\mathbb{L}_l}\}_{l \in [L]})$，
-      以获得
-      $(\{\mathbb{L}'_l\}_{l \in [M]},
-        n,
-        {\sf dk}_{\mathbb{L}'_n,j},
-        \mathbb{PK}'_{l \in [M]})$； 
+      \item 对于 $1 \leq l \leq L$，调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Expand}(\Omega_{\eta_l}, \mathcal{U}_s, \mathbb{L}_l, \eta_l, \eta_m-\eta_l)$，
+      获取所需的部分系统参数和 UAV 的部分公钥。
 
-      \item 否则，
-      运行 $\Pi_{\rm FNI-AGKA}.{\sf Merge}$ 的步骤（1--2）与步骤（4），
-      得到
-      $(\{\mathbb{L}'_l\}_{l \in [M]}, \linebreak
-        \mathbb{PK}'_{l \in [M]})$，
-      并令 $n = \perp$；
-    \end{itemize}
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Merge}(\Omega_{\eta_m}, \mathcal{U}_s, {\sf usk}_s, \{\mathbb{L}_l\}_{l\in [L]}, \mathbb{PK}_{l \in [L]}, {\sf dk}_{\mathbb{L}_r,s})$
+      计算得到输出
+      $(\{\mathbb{L}'_l\}_{l\in [M]}, n_s, {\sf dk}_{\mathbb{L}'_{n_s},s}, \mathbb{PK}'_{l \in [M]})$，
+      其中 $\mathcal{U}_s \in \mathbb{L}'_{n_s}$。
 
-    \item 对于 $1 \leq l \leq M$，
-    若 $\widetilde{{\sf ek}}_{\mathbb{L}'_l} \neq {\sf ek}_{\mathbb{L}'_l}$，
-    则终止处理并丢弃 $(m, \sigma)$；
-    否则，若 $l = n$，
-    则设置
-    $st'_l = (info'_l, {\sf ek}_{\mathbb{L}'_l},
-              {\sf dk}_{\mathbb{L}'_l,j})$；
-    否则，设置
-    $st'_l = (info'_l, {\sf ek}_{\mathbb{L}'_l}, \perp)$； 
+      \item 令
+      $st_{in} = (\mathbb{L}'_{n_s}, \eta_m, gid'_{n_s}, {\sf ek}_{\mathbb{L}'_{n_s},s}, {\sf dk}_{\mathbb{L}'_{n_s},s})$
+      作为群组 $gid'_{n_s}$ 对应的群组状态，并将其存储至本地。
 
-    \item 丢弃旧的群组状态 $st_1, \ldots, st_L$。
+      \item 从本地存储中删除原群组 $gid_r$ 对应的群组状态 $st_r$。
   \end{enumerate}
 
-  \item \textbf{群组规模调整。}
-  本方案通过调整参数规模 $\eta$ 来支持群组规模的灵活扩展。假设需要对群组 $gid_i$ 进行参数规模调整，
-  其对应的群组信息为
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$，
-  且参数规模需由 $\eta_i$ 调整为 $\eta'_i$。群组规模调整过程描述如下。
+  \item \textbf{群组容量扩展。}
+  UAV 群组 $gid_i$ 的容量可以扩展，以容纳更多成员。
+  相应地，群组成员需要获取额外的系统参数和 UAV 公钥，以维持与 $gid_i$ 相关的 SGCC。
+  其扩展过程如下：
 
-  \emph{步骤 1：} GCS 执行以下操作：
+  \emph{步骤 1.}
+  发起方执行以下操作。发起方可以是 GCS，也可以是群组 $gid_i$ 中任意 UAV。
+  假设该发起方已注册签名密钥对 $({\sf sk}, {\sf vk})$。
   \begin{enumerate}
-    \item 从公告板中下载
-    $(\Omega_{\eta'_i},
-    \{{\sf upk}_{l\eta'_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$； 
+      \item 确定新的群组容量 $\eta'_i$，其中 $\eta'_i > \eta_i$。
 
-    \item 设置 $c'_i = c_i + 1$，
-    并将 $info_i$ 更新为
-    $info'_i = (c'_i, \eta'_i, gid_i, \mathbb{L}_i,
-    \widetilde{{\sf ek}}_{\mathbb{L}_i})$； 
+      \item 构造消息 $m = (gid_i, \eta_i, \eta'_i, {\tt Scale})$，并调用
+      $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}, m)$
+      生成签名 $\sigma$。
 
-    \item 构造指令消息
-    $m = (gid_i, \texttt{Scale}, \eta'_i, info'_i)$，
-    并调用
-    $\Pi_{\rm Sig}.{\sf Sign}({\sf gsk}, m)$
-    对消息 $m$ 生成签名 $\sigma$； 
-
-    \item 将 $(m, \sigma)$ 广播至所有 UAV。
+      \item 公开 $(gid_i, \mathbb{L}_i, \eta'_i, {\sf ek}_{\mathbb{L}_i})$，并广播消息 $(m, \sigma)$。
   \end{enumerate}
 
-  \emph{步骤 2：}
-  每个 UAV $\mathcal{U}_k$ 在接收到 $(m, \sigma)$ 后对其本地的状态 $st_i$ 进行更新。
-  设
-  $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
-  其中
-  $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i})$。
-  UAV $\mathcal{U}_k$ 首先运行
-  $\Pi_{\rm Sig}.{\sf Verify}({\sf gvk}, m, \sigma)$
-  对签名进行验证。
-  随后，若 $\eta'_i > \eta_i$，
-  则执行
-  $\Pi_{\rm FNI-AGKA}.{\sf Expand}
-  (\Omega_{\eta_i}, \mathcal{U}_k, \mathbb{L}_i,
-  \eta_i, \eta'_i - \eta_i)$，
-  以获得
-  $(\Omega_{\eta'_i},
-  \{{\sf upk}_{l\eta'_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$。
-  最后，
-  $\mathcal{U}_k$ 将本地状态更新为
-  $st_i = (info'_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$。
+  \emph{步骤 2.}
+  每个 $\mathcal{U}_j \in \mathbb{L}_i$ 在接收到 $(m, \sigma)$ 后首先调用
+  $\Pi_{\rm Sig}.{\sf Verify}({\sf vk}, m, \sigma)$
+  验证签名 $\sigma$，
+  随后执行以下操作：
+  \begin{enumerate}
+      \item 调用
+      $\Pi_{\rm FNI-AGKA}.{\sf Expand}(\Omega_{\eta_i}, \mathcal{U}_j, \mathbb{L}_i, \eta_i, \eta'_i - \eta_i)$，
+      获取与新群组容量 $\eta'_i$ 对应的系统参数部分和 UAV 公钥部分，即
+      $(\Omega_{\eta'_i}, \{{\sf upk}_{l\eta'_i}\}_{\mathcal{U}_l \in \mathbb{L}_i})$。
+
+      \item 令
+      $st_i = (\mathbb{L}_i, \eta'_i, gid_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,j})$
+      作为群组 $gid_i$ 更新后的群组状态，并将其存储至本地。
+  \end{enumerate}
 \end{itemize}
 
 \subsubsection{会话密钥建立阶段}
-在本方案中，一旦群组以非交互方式完成建立，发送方即可利用非对称群组密钥向选定的群组成员共享一个对称会话密钥。
-注意，只要掌握对应的群组信息，任何实体均可作为发送方，而不要求其必须是群组成员。
-假设某发送方希望在群组 $gid_i$ 中，与一组群组成员子集 $\mathbb{R}_i \subseteq \mathbb{L}_i$ 共享一个会话密钥，
-且该群组对应的群组信息为
-$info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, \widetilde{{\sf ek}}_{\mathbb{L}_i})$。
-发送方执行以下操作：
+一旦 UAV 群组 $gid_i$ 建立完成，发送方即可与指定的成员子集 $\mathbb{R}_i \subseteq \mathbb{L}_i$ 共享一个对称密钥。
+需要强调的是，任何实体都可以作为发送方，只要其已知与该群组相关的公开信息，即
+$(gid_i, \mathbb{L}_i, \eta_i, {\sf ek}_{\mathbb{L}_i})$。
+这种面向成员子集的封装机制能够在不改变群组成员关系的前提下建立细粒度的 SGCC。
+例如，在任务执行过程中，某架 UAV 可能探测到局部障碍物，并只需将临时路径调整信息共享给群组 $gid_i$ 中附近、需要协同避障的 UAV，而群组中的其他成员不受影响。
+
+具体而言，已注册签名密钥对 $({\sf sk}, {\sf vk})$ 的发送方执行以下操作：
 \begin{enumerate}
-  \item 执行
-  $\Pi_{\rm FNI-AGKA}.{\sf Encap}
-  (\Omega_{\eta_i}, \widetilde{{\sf ek}}_{\mathbb{L}_i},
-   \mathbb{L}_i, \mathbb{R}_i)$
-  以获得 $(K, ct)$，
-  其中 $K$ 表示对称会话密钥，$ct$ 为其封装； 
+    \item 调用
+    $\Pi_{\rm FNI-AGKA}.{\sf Encap}(\Omega_{\eta_i}, {\sf ek}_{\mathbb{L}_i}, \mathbb{L}_i, \mathbb{R}_i)$，
+    得到 $(K, ct)$，
+    其中 $K$ 为对称密钥，$ct$ 为其封装。
 
-  \item 构造消息
-  $m = (gid_i, c_i, \mathbb{R}_i, ct)$，
-  并调用
-  $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}, m)$
-  对消息 $m$ 生成签名 $\sigma$； 
+    \item 构造消息 $m = (gid_i, \mathbb{R}_i, ct)$，并调用
+    $\Pi_{\rm Sig}.{\sf Sign}({\sf sk}, m)$
+    对消息 $m$ 生成签名 $\sigma$。
 
-  \item 将 $(m, \sigma)$ 广播至所有 UAV。
+    \item 广播 $(m, \sigma)$。
 \end{enumerate}
 
-每个 UAV $\mathcal{U}_k$ 在接收到 $(m, \sigma)$ 后，
-首先运行
+每个 $\mathcal{U}_k \in \mathbb{R}_i$ 在接收到 $(m, \sigma)$ 后首先调用
 $\Pi_{\rm Sig}.{\sf Verify}({\sf vk}, m, \sigma)$
-对签名进行验证。
-随后，其读取本地与 $gid_i$ 对应的群组状态
-$st_i = (info_i, {\sf ek}_{\mathbb{L}_i}, {\sf dk}_{\mathbb{L}_i,k})$，
-其中
-$info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i,
-{\sf ek}_{\mathbb{L}_i})$。
-若 $\mathcal{U}_k \in \mathbb{R}_i$，
-则其执行
-$\Pi_{\rm FNI-AGKA}.{\sf Decap}
-(\Omega_{\eta_i}, {\sf dk}_{\mathbb{L}_i,k},
- \mathbb{L}_i, \linebreak \mathbb{R}_i, ct)$
-对封装 $ct$ 进行解封装并派生出 $K$。
-若 $K \neq \perp$，则 $\mathcal{U}_k$ 接受 $K$，并将其作为对称密钥用于 $\mathbb{R}_i$ 内的安全通信。
+验证签名 $\sigma$，
+随后执行以下操作：
+\begin{enumerate}
+    \item 调用
+    $\Pi_{\rm FNI-AGKA}.{\sf Decap}(\Omega_{\eta_i}, {\sf dk}_{\mathbb{L}_i,k}, \mathbb{L}_i, \mathbb{R}_i, ct)$，
+    对 $ct$ 进行解封装并计算得到 $K$。
 
-需要注意的是，我们的应用方案具有发送者灵活性，即允许任意实体作为发送方。
-一方面，群组内成员可以利用上述过程建立共享会话密钥，以支持后续的高效通信；
-另一方面，尽管 GCS、应急指挥中心等并非群组成员，其同样可以作为发送方，向群组内 UAV 安全分发与任务相关的信息。
-此外，签名机制的引入保证了消息的认证性，并有效防止未经认证的实体向 UAV 分发会话密钥。
+    \item 若 $K \neq \perp$，则接受 $K$ 作为发送方与 $\mathbb{R}_i$ 之间后续通信使用的对称密钥，
+    从而建立一个 SGCC。
+\end{enumerate}
 
 \subsubsection{应用方案安全性简述}
-我们已在第~\ref{FNI-AGKA_security} 节中对所提出的 FNI-AGKA 协议实例进行了形式化安全性分析，证明了该协议能够有效抵御常见攻击，并满足机密性、免密钥托管等安全要求。
-此外，所提出的协议与 UANET 的高度动态特性高度契合，能够在群组频繁变化的条件下保障数据传输与任务分发过程中的安全通信，有效防止通信内容泄露。因此，该协议能够为 UANET 中的信息交换提供可靠的安全保障。
+我们的协议在控制消息广播中引入了数字签名机制，其不可伪造性可防止攻击者伪造或篡改控制消息。
+因此，UAV 只会处理相同且合法的控制消息，从而保证群组状态的一致性。
+此外，协议在证书签发过程中结合使用 SLVAS 方案与 ZKP 协议，从而既能高效验证 UAV 公钥，又能防止畸形公钥或恶意公钥被注册。
+在这些前提下，本文所提 SGCC 建立协议满足多项良好的安全性质。
+这些性质都继承自底层 FNI-AGKA 协议。
+
+具体而言，本文协议仅依赖高效且标准的密码学原语，并且仅需广播控制消息，而无须为群组密钥的计算与更新引入额外交互，因此实现了高效的非交互性。
+在\emph{群组建立与维护}阶段，各类群组动态操作过程保证了协议的动态性，而\textbf{群组容量扩展}则保证了可扩展性。
+此外，本文协议中的群组密钥具有非对称性，任何实体都可以获知群组加密密钥并作为发送方，因此实现了发送方无限制性。
+第~\ref{FNI-AGKA_security} 节的形式化安全性分析表明，未授权实体无法计算群组密钥，从而保证了密钥机密性。
+在本文协议中，系统参数由多个 PN 共同生成，而 UAV 私钥由各 UAV 本地生成，无需由任何实体托管，因此协议满足免密钥托管。
+% 我们已在第~\ref{FNI-AGKA_security} 节中对所提出的 FNI-AGKA 协议实例进行了形式化安全性分析，证明了该协议能够有效抵御常见攻击，并满足机密性、免密钥托管等安全要求。
+% 此外，所提出的协议与 UANET 的高度动态特性高度契合，能够在群组频繁变化的条件下保障数据传输与任务分发过程中的安全通信，有效防止通信内容泄露。因此，该协议能够为 UANET 中的信息交换提供可靠的安全保障。
 
 \section{本章小结}
-本章面向网络不可靠且具有高度动态特征的通信环境，提出了一种灵活的非交互式非对称群组密钥协商协议 FNI-AGKA。
+本章提出了一种灵活的非交互式非对称群组密钥协商协议 FNI-AGKA。
 该协议使群组成员无需直接交互即可完成密钥协商，并支持成员加入与退出、群组分裂与合并等多种动态操作。
 本章对 FNI-AGKA 协议进行了形式化定义与安全性分析，并给出了一个具体的协议实例。
 通过将该实例的安全性规约至 $\kappa$-BDHE 假设，证明其满足机密性、免密钥托管等关键安全性质。
@@ -2653,7 +2500,7 @@ FNI-AGKAwKU 是在 FNI-AGKA 基础上引入密钥更新机制得到的扩展协�
 包括高效的非交互性、动态性、可扩展性、发送者灵活性、机密性以及免密钥托管等。
 在此基础上，为应对长期密钥泄露后的安全威胁，FNI-AGKAwKU 进一步引入了扩展安全目标，即前向安全性。
 
-具体而言，FNI-AGKAwKU 除满足~\ref{FNI-AGKA_goals} 节中的设计目标外，还应满足\emph{基于密钥更新的前向安全性（Key-update-based Forward Security）}：
+具体而言，FNI-AGKAwKU 除满足~\ref{FNI-AGKA_goals} 节中的设计目标外，还应满足\emph{基于密钥更新的前向安全性（Key-update-based forward security）}：
 协议应保证，即便某一时刻参与方的长期私钥被泄露，攻击者也无法利用该私钥恢复其在最近一次密钥更新之前参与协商所得的群组密钥。
 
 \section{FNI-AGKAwKU 协议定义与模型}
@@ -2709,19 +2556,19 @@ $)$。
   输出 $({\sf ek}_{\mathbb{L}}^{(v)}, {\sf dk}_{\mathbb{L}, i}^{(v)})$，其中 ${\sf ek}_{\mathbb{L}}^{(v)}$ 为群组加密密钥，${\sf dk}_{\mathbb{L}, i}^{(v)}$ 为用户 $\mathcal{U}_i$ 的群组解密密钥。
   在下文中，为简化表述，我们在不同语境下将 $\mathbb{L}$ 统一称为“用户集合”或“群组”。
 
-  \item ${\sf UserKeyUpdLaunch}({\sf pp}, v) \to {\sf u}$:
+  \item ${\sf UserKeyUpdLaunch}({\sf pp}, v) \to {\sf u}^{(v)}$:
   该算法由密钥更新发起者执行，用于启动用户密钥更新过程，其中当前密钥版本要求为 $v-1$。
-  输入基础公共参数 ${\sf pp}$ 和目标版本号 $v$，输出密钥更新材料 ${\sf u}$。
+  输入基础公共参数 ${\sf pp}$ 和目标版本号 $v$，输出密钥更新材料 ${\sf u}^{(v)}$。
 
-  \item ${\sf UserKeyUpd}({\sf pp}, \mathcal{U}_i, {\sf upk}_{i}^{(v-1)}, {\sf usk}_{i}^{(v-1)}, \mathbb{PK}^{(v-1)}, {\sf u}) \to ({\sf upk}_{i}^{(v)}, {\sf usk}_{i}^{(v)}, \mathbb{PK}^{(v)})$:
+  \item ${\sf UserKeyUpd}({\sf pp}, \mathcal{U}_i, {\sf upk}_{i}^{(v-1)}, {\sf usk}_{i}^{(v-1)}, \mathbb{PK}^{(v-1)}, {\sf u}^{(v)}) \to ({\sf upk}_{i}^{(v)}, {\sf usk}_{i}^{(v)}, \mathbb{PK}^{(v)})$:
   该算法由用户 $\mathcal{U}_i$ 执行，用于更新其自身的公私钥对以及本地存储的其他用户公钥。
-  算法输入基础公共参数 ${\sf pp}$、$\mathcal{U}_i$、其当前版本公私钥对 $({\sf upk}_{i}^{(v-1)}, {\sf usk}_{i}^{(v-1)})$、本地存储的其他用户公钥集合 $\mathbb{PK}^{(v-1)}$ 以及密钥更新材料 ${\sf u}$，
+  算法输入基础公共参数 ${\sf pp}, \mathcal{U}_i$、其当前版本公私钥对 $({\sf upk}_{i}^{(v-1)}, {\sf usk}_{i}^{(v-1)})$、本地存储的其他用户公钥集合 $\mathbb{PK}^{(v-1)}$ 以及密钥更新材料 ${\sf u}$，
   输出更新后的公私钥对 $({\sf upk}_{i}^{(v)}, {\sf usk}_{i}^{(v)})$ 和更新后的其他用户的公钥集合 $\mathbb{PK}^{(v)}$。
   算法执行完成后，用户 $\mathcal{U}_i$ 需将其最新版本的公钥 ${\sf upk}_i^{(v)}$ 上传至公钥目录。
   需要注意的是，$\mathcal{U}_i$ 可借助该算法本地计算得到其他用户的新版本公钥，而无需重新从公钥目录中获取，从而有效降低密钥获取所带来的通信开销。
   
 
-  \item ${\sf GroupKeyUpd}(\Omega_{\eta}, \mathcal{U}_i, {\sf usk}_i^{(v-1)}, \{{\sf upk}_{l\eta}^{(v-1)}\}_{\mathcal{U}_l \in \mathbb{L}}, \mathbb{L}, {\sf ek}_{\mathbb{L}}^{(v-1)}, {\sf dk}_{\mathbb{L}, i}^{(v-1)}, {\sf u}) \to ({\sf ek}_{\mathbb{L}}^{(v)}, \linebreak {\sf dk}_{\mathbb{L}, i}^{(v)})$:
+  \item ${\sf GroupKeyUpd}(\Omega_{\eta}, \mathcal{U}_i, {\sf usk}_i^{(v-1)}, \{{\sf upk}_{l\eta}^{(v-1)}\}_{\mathcal{U}_l \in \mathbb{L}}, \mathbb{L}, {\sf ek}_{\mathbb{L}}^{(v-1)}, {\sf dk}_{\mathbb{L}, i}^{(v-1)}, {\sf u}^{(v)}) \to ({\sf ek}_{\mathbb{L}}^{(v)}, \linebreak {\sf dk}_{\mathbb{L}, i}^{(v)})$:
   该算法由用户 $\mathcal{U}_i$ 执行，用于在用户密钥更新时同步更新群组加密密钥和解密密钥。
   输入部分系统参数 $\Omega_{\eta}$、用户 $\mathcal{U}_i$、其当前版本私钥 ${\sf usk}_i^{(v-1)}$、群组成员当前版本部分公钥集合 $\{{\sf upk}_{l\eta}^{(v-1)}\}_{\mathcal{U}_l \in \mathbb{L}}$、用户集合 $\mathbb{L}$、当前版本群组加解密密钥 $({\sf ek}_{\mathbb{L}}^{(v-1)}, {\sf dk}_{\mathbb{L}, i}^{(v-1)})$，以及密钥更新材料 ${\sf u}$。
   输出更新后的群组加解密密钥 $({\sf ek}_{\mathbb{L}}^{(v)}, {\sf dk}_{\mathbb{L}, i}^{(v)})$。
@@ -2956,7 +2803,7 @@ $)$。
     对于 $l = L$，设置 $\mathbb{L}_L=\{\mathcal{U}_{(L-1)N+1}, \ldots, \mathcal{U}_T\}$。
     
     \item 对于 $1\leq l\leq L$，调用算法
-    ${\sf ComputeEK}(\Omega, \mathbb{L}_l, N, \{{\sf upk}_{lN}^{(v-1)}\}_{\mathcal{U}_{l} \in \mathbb{L}_l})$
+    ${\sf ComputeEK}(\Omega, \mathbb{L}_l, N, \{{\sf upk}_{l}^{(v-1)}\}_{\mathcal{U}_{l} \in \mathbb{L}_l})$
     计算群组 $\mathbb{L}_l$ 对应的群组加密密钥 ${\sf ek}_{\mathbb{L}_l}^{(v-1)}$。
     
     \item 对于 $1\leq l\leq L$，调用
@@ -2987,7 +2834,7 @@ $)$。
     $\mathbb{L}_n = \{\mathcal{U}_{(n-1)N+1}, \ldots, \mathcal{U}_{T}\}$。
 
     \item 调用
-    ${\sf Agreement}(\mathcal{U}_j, \mathbb{L}, N, {\sf usk}_j^{(v-1)}, \Omega, \{{\sf upk}_{lN}^{(v-1)}\}_{{\mathcal{U}_l}\in {\mathbb{L}_n}})$，
+    ${\sf Agreement}(\mathcal{U}_j, \mathbb{L}, N, {\sf usk}_j^{(v-1)}, \Omega, \{{\sf upk}_{l}^{(v-1)}\}_{{\mathcal{U}_l}\in {\mathbb{L}_n}})$，
     得到群组 $\mathbb{L}_n$ 对应的密钥对 $({\sf ek}_{\mathbb{L}_n}^{(v-1)}, {\sf dk}_{\mathbb{L}_n,j}^{(v-1)})$。
 
     \item 将 ${\sf u}^{(v)}$ 解析为 ${\sf u}_1^{(v)} \parallel \cdots \parallel {\sf u}_L^{(v)}$，其中对每个 $1\leq l\leq L$，有 ${\sf u}_{l}^{(v)} = ({\sf u}_{l,0}^{(v)}, {\sf u}_{l,1}^{(v)})$。
@@ -4012,7 +3859,7 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 
 \emph{步骤 2：}
 每个 UAV $\mathcal{U}_j$ 在接收到消息 $(m, \sigma)$ 后（该消息既可以由 GCS 直接广播，也可以由 UAV 从公共公告板下载获得），
-首先运行 $\Pi_{\rm Sig}.{\sf Ver}({\sf gvk}, m, \sigma)$ 对签名进行验证。
+首先运行 $\Pi_{\rm Sig}.{\sf Verify}({\sf gvk}, m, \sigma)$ 对签名进行验证。
 若验证通过，则其进一步执行如下操作：
 \begin{enumerate}
     \item 调用算法
@@ -4022,21 +3869,13 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
     $\mathbb{PK}^{(v)}$ 和 $\mathbb{PK}^{(v+1)}$ 分别表示 $\mathcal{U}_j$ 本地存储的其他 UAV 的第 $v$ 版和第 $v+1$ 版公钥集合。
 
     \item 对于其本地维护的每个群组状态
-    $st_i = (info_i, {\sf ek}_{\mathbb{L}_i}^{(v)}, {\sf dk}_{\mathbb{L}_i,j}^{(v)})$，
+    $st_i = (\mathbb{L}_i, \eta_i, gid_i, {\sf ek}_{\mathbb{L}_i}^{(v)}, {\sf dk}_{\mathbb{L}_i,j}^{(v)})$，
     其中
-    $info_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}^{(v)})$，
-    按如下情形分别处理：
-    \begin{itemize}
-        \item 若 $\mathcal{U}_j \in \mathbb{L}_i$，则调用
-        ${\sf GroupKeyUpd}(\Omega_{\eta_i}, \mathcal{U}_j, {\sf usk}_j^{(v)}, \{{\sf upk}_{l\eta_i}^{(v)}\}_{\mathcal{U}_l \in \mathbb{L}_i}, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}^{(v)},\linebreak {\sf dk}_{\mathbb{L}_i, j}^{(v)}, {\sf u}^{(v+1)})$
-        计算更新后的群组密钥对 $({\sf ek}_{\mathbb{L}_i}^{(v+1)}, {\sf dk}_{\mathbb{L}_i,j}^{(v+1)})$。
-        随后令 $info'_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}^{(v+1)})$，
-        并将 $st_i$ 更新为 $(info'_i, {\sf ek}_{\mathbb{L}_i}^{(v+1)}, {\sf dk}_{\mathbb{L}_i,j}^{(v+1)})$。
-
-        \item 否则，执行 ${\sf GroupKeyUpd}$ 算法的步骤 (3--4)，以计算更新后的加密密钥 ${\sf ek}_{\mathbb{L}_i}^{(v+1)}$。
-        随后，令 $info'_i = (c_i, \eta_i, gid_i, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}^{(v+1)})$，
-        并将 $st_i$ 更新为 $(info'_i, {\sf ek}_{\mathbb{L}_i}^{(v+1)}, \perp)$。
-    \end{itemize}
+    $\mathcal{U}_j \in \mathbb{L}_i$，
+    调用
+    ${\sf GroupKeyUpd}(\Omega_{\eta_i}, \mathcal{U}_j, {\sf usk}_j^{(v)}, \{{\sf upk}_{l\eta_i}^{(v)}\}_{\mathcal{U}_l \in \mathbb{L}_i}, \mathbb{L}_i, {\sf ek}_{\mathbb{L}_i}^{(v)}, {\sf dk}_{\mathbb{L}_i, j}^{(v)}, {\sf u}^{(v+1)})$
+    计算更新后的群组密钥对 $({\sf ek}_{\mathbb{L}_i}^{(v+1)}, {\sf dk}_{\mathbb{L}_i,j}^{(v+1)})$。
+    随后将群组状态 $st_i$ 更新为 $(\mathbb{L}_i, \eta_i, \linebreak gid_i, {\sf ek}_{\mathbb{L}_i}^{(v+1)}, {\sf dk}_{\mathbb{L}_i,j}^{(v+1)})$。
 \end{enumerate}
 
 \subsubsection{应用方案安全性简述}
@@ -4044,7 +3883,7 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 证明该协议能够有效抵御常见攻击，并满足基于密钥更新的前向安全性、机密性等核心安全要求。
 在 UANET 场景中，引入 FNI-AGKAwKU 的密钥更新机制后，系统可获得一定的前向安全性支持。
 具体而言，UAV 设备通常长期暴露于开放环境中，容易遭受物理捕获或劫持，进而导致随机数或私钥泄露。
-在此情况下，FNI-AGKAwKU 协议能够保证：即使某架 UAV 当前的私钥发生泄露，攻击者仍无法据此破坏该 UAV 此前使用其历史版本的公私钥所参与通信会话的安全性。
+在此情况下，FNI-AGKAwKU 协议能够保证：即使某 UAV 当前的私钥发生泄露，攻击者仍无法据此破坏该 UAV 此前使用其历史版本的公私钥所参与通信会话的安全性。
 因此，该机制能够在一定程度上缓解非交互式协议在此类场景下面临的潜在安全风险。
 需要说明的是，在 \emph{密钥更新} 阶段，GCS 向所有 UAV 广播密钥更新材料这一过程，仅用于使 UAV 尽快获知密钥更新已被发起，从而加速整体更新过程。
 若某些 UAV 由于网络原因未能及时接收到该广播，其仍可通过公共公告板下载相应的更新材料并完成密钥更新。
@@ -4066,8 +3905,8 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 
 \section{总结}
 
-本文围绕不可靠网络环境中的动态群组密钥协商问题展开研究，系统分析了现有 GKA 协议在动态成员环境、通信稳定性受限以及成员频繁变更等条件下面临的性能瓶颈与安全挑战。
-在此基础上，本文从非交互式与非对称构造的角度出发，提出了两类高效的群组密钥协商协议，并对其安全性与效率进行了系统性的理论分析与实验评估。
+本文围绕非交互式 AGKA 协议设计展开研究，系统分析了现有 AGKA 协议在动态成员环境、通信稳定性受限以及成员频繁变更等条件下面临的性能瓶颈与安全挑战。
+在此基础上，本文提出了两类高效的群组密钥协商协议，并对其安全性与效率进行了系统性的理论分析与实验评估。
 
 首先，本文提出了一种灵活非交互式非对称群组密钥协商协议 FNI-AGKA，并给出了相应的安全模型与协议实例。
 该协议允许成员在无需额外交互的前提下，仅依赖公开信息与自身私钥完成群组密钥的计算。
@@ -4082,17 +3921,17 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 本文在标准模型下，基于 $\kappa$-BDHE 假设对协议实例进行了安全性规约证明，表明其满足基于密钥更新的前向安全性等核心安全性质，并进一步讨论了 FNI-AGKAwKU 协议在无人机自组织网络场景中的应用潜力。
 理论分析与实验评估结果表明，该协议在计算开销方面仍保持高效。
 
-总体而言，本文面向不可靠网络环境，在非交互群组密钥协商协议的设计思想、安全模型构建以及效率优化等方面进行了系统性的探索，为构建高效、可扩展的群组安全通信机制提供了新的技术路径。
+总体而言，本文围绕非交互 AGKA 协议设计展开研究，在设计思想、功能灵活性、安全模型构建以及效率优化等方面进行了系统性的探索，为构建高效、可扩展的群组安全通信机制提供了新的技术路径。
 
 \section{展望}
 
 尽管本文的研究取得了一定进展，但在理论完善与工程优化方面仍存在值得进一步深入研究的方向。未来的研究可从以下几个方面展开。
 
-\textbf{自适应安全的高效非交互 GKA 构造。}
+\textbf{自适应安全的高效非交互 AGKA 构造。}
 本文所提 FNI-AGKA(wKU) 协议主要在半自适应模型下完成安全规约。
 实际开放网络环境中更为理想的候选是自适应安全的协议。
 未来研究可重点关注在自适应腐败模型下的非交互式群组密钥协商构造问题，包括：探索适用于自适应安全规约的技术路径；以及在较弱复杂性假设下实现高效可证明安全的协议设计。
-如何在效率与自适应安全之间取得平衡，是非交互 GKA 进一步发展的关键问题之一。
+如何在效率与自适应安全之间取得平衡，是非交互 AGKA 进一步发展的关键问题之一。
 
 \textbf{系统参数与公钥尺寸的进一步压缩。}
 当前的 FNI-AGKA 构造存在系统参数规模随最大群规模增长、公钥由多个群元素组成而导致尺寸较大的问题。
@@ -4102,11 +3941,11 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 并结合向量承诺、多项式承诺或后量子密码工具等机制，在保证安全性的同时进一步减小密钥与参数尺寸。
 轻量化构造对于资源受限环境中的实际应用具有重要意义。
 
-\textbf{基于可信执行环境的非交互 GKA 协议。}
+\textbf{基于可信执行环境的非交互 AGKA 协议。}
 可信执行环境（Trusted Execution Environment，TEE）能够为敏感计算提供隔离的执行环境，从而在操作系统或应用程序被攻陷的情况下仍然保证关键代码与密钥材料的安全。
 通过将密钥生成、密钥更新以及群组密钥计算等关键操作部署在 TEE 中执行，
 可以在一定程度上缓解私钥泄露、侧信道攻击以及恶意软件攻击等安全威胁。
-在此基础上，结合 TEE 的远程认证机制，还可以实现对参与节点执行环境的可信验证，从而进一步提升非交互 GKA 协议在开放网络环境中的安全性。
+在此基础上，结合 TEE 的远程认证机制，还可以实现对参与节点执行环境的可信验证，从而进一步提升非交互 AGKA 协议在开放网络环境中的安全性。
 然而，如何在利用 TEE 提供硬件安全保护的同时保持协议的高效性与可扩展性，以及如何应对潜在的侧信道攻击与硬件信任假设问题，仍然是值得进一步研究的重要方向。
 \backmatter
 

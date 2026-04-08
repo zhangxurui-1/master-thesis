@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.1.29)  6 APR 2026 10:13
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.1.29)  8 APR 2026 15:19
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1470,6 +1470,11 @@ Underfull \hbox (badness 10000) in paragraph at lines 171--171
  []
 
 
+Underfull \hbox (badness 10000) detected at line 171
+[]|   []
+ []
+
+
 Overfull \hbox (2.34209pt too wide) in paragraph at lines 171--171
 [] | 
  []
@@ -1506,8 +1511,13 @@ Overfull \hbox (2.34209pt too wide) in paragraph at lines 171--171
 
 
 ]
-Underfull \hbox (badness 1092) in paragraph at lines 171--171
-[]|   []   |   []   |   []   |   []   |   []
+Underfull \hbox (badness 10000) in paragraph at lines 171--171
+[]|   []   |   []   |   []
+ []
+
+
+Underfull \hbox (badness 10000) detected at line 171
+[]|   []   |   []   |   []
  []
 
 
@@ -1603,7 +1613,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 
 ])
-Overfull \hbox (1.54384pt too wide) in paragraph at lines 44--191
+Overfull \hbox (1.54384pt too wide) in paragraph at lines 43--191
 \TU/TimesNewRoman(0)/b/n/14.05249 Keywords: \TU/TimesNewRoman(0)/m/n/12.045 Group Key Agreement, Dynamic Group Key Agreement, Non-Interactive
  []
 
@@ -1809,7 +1819,7 @@ Package fontspec Info:
 (fontspec)             - 'normal' (m/n) with NFSS spec.:
 (fontspec)             <->"STKaiti/OT:script=hani;language=dflt;"
 
-Package hyperref Info: bookmark level for unknown definition defaults to 0 on input line 446.
+Package hyperref Info: bookmark level for unknown definition defaults to 0 on input line 445.
 
 
 [11
@@ -1908,13 +1918,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [17]
-Overfull \hbox (3.53836pt too wide) in paragraph at lines 687--692
+Overfull \hbox (3.53836pt too wide) in paragraph at lines 686--691
 []$[]\OT1/cmr/m/n/12.045 (
 []\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; [][]; \OMS/cmsy/m/n/12.045 f\U/msb/m/n/12.045 L[]\OMS/cmsy/m/n/12.045 g[]\OML/cmm/m/it/12.045 ; [][]; k; [][]\OT1/cmr/m/n/12.045 ) \OMS/cmsy/m/n/12.045 ! \OT1/cmr/m/n/12.045 (\OMS/cmsy/m/n/12.045 f\U/msb/m/n/12.045 L[]\OMS/cmsy/m/n/12.045 g[]\OML/cmm/m/it/12.045 ; n; [][]; [][]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 ：|
  []
 
 
-Overfull \hbox (0.286pt too wide) in paragraph at lines 687--692
+Overfull \hbox (0.286pt too wide) in paragraph at lines 686--691
 \TU/STSong(0)/m/n/12.045 密 密 钥，|  并 生 成 其 所 属 新 群 组 $\U/msb/m/n/12.045 L[]$ \TU/STSong(0)/m/n/12.045 的 群 组 解 密 密 钥。|  输 入 $\OT1/cmr/m/n/12.045 
 []\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; [][]; \OMS/cmsy/m/n/12.045 f\U/msb/m/n/12.045 L[]\OMS/cmsy/m/n/12.045 g[]\OML/cmm/m/it/12.045 ; [] 
  []
@@ -1995,7 +2005,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [24]
-Overfull \hbox (3.53836pt too wide) in paragraph at lines 1175--1187
+Overfull \hbox (3.53836pt too wide) in paragraph at lines 1174--1186
 []$[]\OT1/cmr/m/n/12.045 (
 []\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; [][]; \OMS/cmsy/m/n/12.045 f\U/msb/m/n/12.045 L[]\OMS/cmsy/m/n/12.045 g[]\OML/cmm/m/it/12.045 ; [][]; k; [][]\OT1/cmr/m/n/12.045 ) \OMS/cmsy/m/n/12.045 ! \OT1/cmr/m/n/12.045 (\OMS/cmsy/m/n/12.045 f\U/msb/m/n/12.045 L[]\OMS/cmsy/m/n/12.045 g[]\OML/cmm/m/it/12.045 ; n; [][]; [][]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 ：|
  []
@@ -2089,7 +2099,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [29]
-Package hyperref Info: bookmark level for unknown theorem defaults to 0 on input line 1485.
+Package hyperref Info: bookmark level for unknown theorem defaults to 0 on input line 1484.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -2178,7 +2188,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 File: figures/FNIAGKA_evaluate.pdf Graphic file (type pdf)
 <use figures/FNIAGKA_evaluate.pdf>
 
-Overfull \hbox (41.7143pt too wide) in paragraph at lines 2035--2036
+Overfull \hbox (41.7143pt too wide) in paragraph at lines 2034--2035
  [][] 
  []
 
@@ -2249,7 +2259,10 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [43]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Overfull \hbox (0.40137pt too wide) in paragraph at lines 2187--2190
+[]\TU/STSong(0)/m/n/12.045 调 用 $\OT1/cmr/m/n/12.045 ^^E[]\OML/cmm/m/it/12.045 :[]\OT1/cmr/m/n/12.045 (\OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; \U/msb/m/n/12.045 L[]\OML/cmm/m/it/12.045 ; ^^Q[]; [][]; \OT1/cmr/m/n/12.045 
+[]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 f[][]g[]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 ，|  计 算 群 组 $\U/msb/m/n/12.045 L[]$
+ []
 
 
 
@@ -2261,7 +2274,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [44]
-Underfull \vbox (badness 1454) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
@@ -2273,14 +2286,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [45]
-Overfull \hbox (5.19908pt too wide) in paragraph at lines 2373--2378
-[]\TU/STSong(0)/m/n/12.045 构 造 指 令 消 息 $\OML/cmm/m/it/12.045 m \OT1/cmr/m/n/12.045 = (\OML/cmm/m/it/12.045 gid[]; c[]; []; \OMS/cmsy/m/n/12.045 f\OML/cmm/m/it/12.045 info[]\OMS/cmsy/m/n/12.045 g[]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 ，|  并 调 用 $\OT1/cmr/m/n/12.045 ^^E[]\OML/cmm/m/it/12.045 :[]\OT1/cmr/m/n/12.045 ([]\OML/cmm/m/it/12.045 ; m\OT1/cmr/m/n/12.045 )$
- []
-
-
-Overfull \hbox (6.0945pt too wide) in paragraph at lines 2395--2401
-[]\TU/STSong(0)/m/n/12.045 执 行 协 议 算 法 $\OT1/cmr/m/n/12.045 ^^E[]\OML/cmm/m/it/12.045 :[]\OT1/cmr/m/n/12.045 (
-[]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; [][]; [][]; [][]; \U/msb/m/n/12.045 L[]\OML/cmm/m/it/12.045 ; k; \OMS/cmsy/m/n/12.045 f\U/msb/m/n/12.045 L[]\OMS/cmsy/m/n/12.045 g[]\OT1/cmr/m/n/12.045 )$
+Overfull \hbox (2.01923pt too wide) in paragraph at lines 2337--2346
+\TU/STSong(0)/m/n/12.045 集 合 $[][] \OT1/cmr/m/n/12.045 = (\OMS/cmsy/m/n/12.045 ff[][]g[]g[]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 f[][]g[]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 ，|  计 算 得 到 $\OT1/cmr/m/n/12.045 (\OMS/cmsy/m/n/12.045 f\U/msb/m/n/12.045 L[]\OMS/cmsy/m/n/12.045 g[]\OML/cmm/m/it/12.045 ; n[];
  []
 
 
@@ -2296,7 +2303,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [46]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 4291) has occurred while \output is active []
 
 
 
@@ -2317,28 +2324,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [48]
-Overfull \hbox (0.60585pt too wide) in paragraph at lines 2602--2618
-\OML/cmm/m/it/12.045 info[] \OT1/cmr/m/n/12.045 = (\OML/cmm/m/it/12.045 c[]; ^^Q[]; gid[]; \U/msb/m/n/12.045 L[]\OML/cmm/m/it/12.045 ; [][]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 。|  若 $\OMS/cmsy/m/n/12.045 U[] 2 \U/msb/m/n/12.045 R[]$\TU/STSong(0)/m/n/12.045 ，|  则 其 执 行 $\OT1/cmr/m/n/12.045 ^^E[]\OML/cmm/m/it/12.045 :[]\OT1/cmr/m/n/12.045 (
-[]\OML/cmm/m/it/12.045 ; [][]; \U/msb/m/n/12.045 L[]\OML/cmm/m/it/12.045 ;
- []
-
-
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 12.64723pt, for example:
-(fancyhdr)                \setlength{\headheight}{12.64723pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
-
-[49]
 第四章
 
 Underfull \vbox (badness 2237) has occurred while \output is active []
 
 
 
-[50
+[49
 
 ]
 
@@ -2349,9 +2341,32 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
+[50]
+Overfull \hbox (5.61057pt too wide) in paragraph at lines 2563--2569
+[]$[]\OT1/cmr/m/n/12.045 ([]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; [][]; [][]; [][]; [][]\OT1/cmr/m/n/12.045 ) \OMS/cmsy/m/n/12.045 ! \OT1/cmr/m/n/12.045 ([][]\OML/cmm/m/it/12.045 ; [][]; [][]\OT1/cmr/m/n/12.045 )$\TU/TimesNewRoman(0)/m/n/12.045 : \TU/STSong(0)/m/n/12.045 该
+ []
+
+
+Overfull \hbox (1.51225pt too wide) in paragraph at lines 2563--2569
+\TU/STSong(0)/m/n/12.045 公 钥。|  算 法 输 入 基 础 公 共 参 数 $[]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]$\TU/STSong(0)/m/n/12.045 、|  其 当 前 版 本 公 私 钥 对 $\OT1/cmr/m/n/12.045 ([][]\OML/cmm/m/it/12.045 ; [][]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 、|
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 12.64723pt, for example:
+(fancyhdr)                \setlength{\headheight}{12.64723pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
+
 [51]
-Overfull \hbox (1.33577pt too wide) in paragraph at lines 2716--2722
-\TU/STSong(0)/m/n/12.045 公 钥。|  算 法 输 入 基 础 公 共 参 数 $[]$、| $\OMS/cmsy/m/n/12.045 U[]$\TU/STSong(0)/m/n/12.045 、|  其 当 前 版 本 公 私 钥 对 $\OT1/cmr/m/n/12.045 ([][]\OML/cmm/m/it/12.045 ; [][]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 、|
+Overfull \hbox (0.1863pt too wide) in paragraph at lines 2571--2576
+[]$[]\OT1/cmr/m/n/12.045 (
+[]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; [][]; \OMS/cmsy/m/n/12.045 f[][]g[]\OML/cmm/m/it/12.045 ; \U/msb/m/n/12.045 L\OML/cmm/m/it/12.045 ; [][]; [][]; [][]\OT1/cmr/m/n/12.045 ) \OMS/cmsy/m/n/12.045 ! \OT1/cmr/m/n/12.045 ([][]\OML/cmm/m/it/12.045 ;
  []
 
 
@@ -2367,9 +2382,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [52]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2379,15 +2391,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [53]
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 12.64723pt, for example:
-(fancyhdr)                \setlength{\headheight}{12.64723pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
-
-[54]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
@@ -2399,8 +2402,8 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
-[55]
-Overfull \hbox (9.01358pt too wide) in paragraph at lines 2898--2899
+[54]
+Overfull \hbox (9.01358pt too wide) in paragraph at lines 2745--2746
 \TU/STKaiti(0)/m/n/12.045 其 在 上 述 安 全 游 戏 中 的 优 势 $[][]$ 为 可 忽 略 函 数，|  则 称 协 议 $\OT1/cmr/m/n/12.045 ^^E[]$
  []
 
@@ -2413,7 +2416,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
-[56]
+[55]
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2422,7 +2425,7 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
-[57]
+[56]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
@@ -2434,20 +2437,20 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
-[58]
-Overfull \hbox (0.1863pt too wide) in paragraph at lines 3026--3039
+[57]
+Overfull \hbox (0.1863pt too wide) in paragraph at lines 2873--2886
 []$[]\OT1/cmr/m/n/12.045 (
 []\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; [][]; \OMS/cmsy/m/n/12.045 f[][]g[]\OML/cmm/m/it/12.045 ; \U/msb/m/n/12.045 L\OML/cmm/m/it/12.045 ; [][]; [][]; [][]\OT1/cmr/m/n/12.045 ) \OMS/cmsy/m/n/12.045 ! \OT1/cmr/m/n/12.045 ([][]\OML/cmm/m/it/12.045 ;
  []
 
 
-Overfull \hbox (0.1717pt too wide) in paragraph at lines 3067--3073
+Overfull \hbox (0.1717pt too wide) in paragraph at lines 2914--2920
 \OT1/cmr/m/n/12.045 ^^E[]\OML/cmm/m/it/12.045 :[]\OT1/cmr/m/n/12.045 (\OML/cmm/m/it/12.045 ^^Q; \OT1/cmr/m/n/12.045 
 []\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; \U/msb/m/n/12.045 L\OML/cmm/m/it/12.045 ; [][]; [][]; [][]\OT1/cmr/m/n/12.045 )$ \TU/STSong(0)/m/n/12.045 计 算 并 输 出 $\OT1/cmr/m/n/12.045 (\U/msb/m/n/12.045 L[]\OML/cmm/m/it/12.045 ; [][]; [][]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 ，|
  []
 
 
-Overfull \hbox (8.96904pt too wide) in paragraph at lines 3074--3080
+Overfull \hbox (8.96904pt too wide) in paragraph at lines 2921--2927
 \OT1/cmr/m/n/12.045 ^^E[]\OML/cmm/m/it/12.045 :[]\OT1/cmr/m/n/12.045 (
 []\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; \OMS/cmsy/m/n/12.045 U[]\OML/cmm/m/it/12.045 ; \U/msb/m/n/12.045 L\OML/cmm/m/it/12.045 ; [][]; [][]; [][]\OT1/cmr/m/n/12.045 )$ \TU/STSong(0)/m/n/12.045 计 算 并 输 出 $\OT1/cmr/m/n/12.045 (\U/msb/m/n/12.045 L[]\OML/cmm/m/it/12.045 ; [][]; [][]\OT1/cmr/m/n/12.045 )$\TU/STSong(0)/m/n/12.045 ，|
  []
@@ -2464,7 +2467,18 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
+[58]
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 12.64723pt, for example:
+(fancyhdr)                \setlength{\headheight}{12.64723pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
+
 [59]
+Package hyperref Info: bookmark level for unknown lemma defaults to 0 on input line 3063.
+
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2474,8 +2488,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [60]
-Package hyperref Info: bookmark level for unknown lemma defaults to 0 on input line 3216.
-
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2494,15 +2506,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [62]
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 12.64723pt, for example:
-(fancyhdr)                \setlength{\headheight}{12.64723pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
-
-[63]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
@@ -2514,7 +2517,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
+[63]
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 12.64723pt, for example:
+(fancyhdr)                \setlength{\headheight}{12.64723pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
+
 [64]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2536,9 +2551,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [66]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2557,15 +2569,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [68]
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 12.64723pt, for example:
-(fancyhdr)                \setlength{\headheight}{12.64723pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
-
-[69]
 File: figures/FNIAGKAwku_evaluate.pdf Graphic file (type pdf)
 <use figures/FNIAGKAwku_evaluate.pdf>
 
@@ -2580,7 +2583,19 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
+[69]
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 12.64723pt, for example:
+(fancyhdr)                \setlength{\headheight}{12.64723pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
+
 [70]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2614,9 +2629,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [73]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2626,6 +2638,9 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [74]
+Underfull \vbox (badness 2726) has occurred while \output is active []
+
+
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2635,9 +2650,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [75]
-Underfull \vbox (badness 1635) has occurred while \output is active []
-
-
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2647,22 +2659,13 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [76]
-
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 12.64723pt, for example:
-(fancyhdr)                \setlength{\headheight}{12.64723pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
-
-[77]
 第五章
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[78
+[77
 
 ]
 
@@ -2673,15 +2676,27 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                You might also make \topmargin smaller:
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
-[79]
+[78]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-[80
+[79
 
 
 ]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 12.64723pt, for example:
+(fancyhdr)                \setlength{\headheight}{12.64723pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
+
+[80]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
@@ -2718,9 +2733,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
 
 [83]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
 
 
 Package fancyhdr Warning: \headheight is too small (12.0pt): 
@@ -2731,20 +2743,6 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [84]
 
-
-Package fancyhdr Warning: \headheight is too small (12.0pt): 
-(fancyhdr)                Make it at least 12.64723pt, for example:
-(fancyhdr)                \setlength{\headheight}{12.64723pt}.
-(fancyhdr)                You might also make \topmargin smaller:
-(fancyhdr)                \addtolength{\topmargin}{-0.64723pt}.
-
-[85]
-
-[86
-
-
-]
-
 Package natbib Warning: There were multiply defined citations.
 
 \tf@thm=\write10
@@ -2752,7 +2750,9 @@ Package natbib Warning: There were multiply defined citations.
 
 
 
-[87
+[85
+
+
 
 ] (./main.aux (./Committee.aux) (./Abstract_chs.aux) (./Abstract_eng.aux)
 
@@ -2770,10 +2770,10 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 Here is how much of TeX's memory you used:
  41976 strings out of 473832
  934368 string characters out of 5729481
- 1474349 words of memory out of 5000000
+ 1475349 words of memory out of 5000000
  64175 multiletter control sequences out of 15000+600000
  582214 words of font info for 222 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  107i,15n,128p,1220b,908s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (103 pages, 1594884 bytes).
+Output written on main.xdv (101 pages, 1571548 bytes).
