@@ -71,4 +71,5 @@
 \contentsline {section}{\numberline {5.2}展望}{78}{section.5.2}%
 \contentsline {chapter}{参考文献}{79}{chapter*.34}%
 \contentsline {chapter}{作者简历及在学期间所取得的科研成果}{85}{chapter*.35}%
+\contentsline {chapter}{致谢}{86}{chapter*.36}%
 \contentsfinish 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.1.29)  8 APR 2026 15:19
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025) (preloaded format=xelatex 2026.1.29)  27 APR 2026 17:56
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1506,11 +1506,6 @@ Overfull \hbox (2.34209pt too wide) in paragraph at lines 171--171
 
 
 ]
-
-[2
-
-
-]
 Underfull \hbox (badness 10000) in paragraph at lines 171--171
 []|   []   |   []   |   []
  []
@@ -1522,9 +1517,7 @@ Underfull \hbox (badness 10000) detected at line 171
 
 
 
-[3]
-
-[4
+[2
 
 
 ]
@@ -1532,12 +1525,7 @@ Underfull \hbox (badness 10000) detected at line 171
 
  (./Committee.tex)
 
-[5
-
-]
-
-[6
-
+[3
 
 
 
@@ -1589,6 +1577,10 @@ Underfull \vbox (badness 2261) has occurred while \output is active []
 
 
 [1
+
+
+
+
 
 
 
@@ -1657,22 +1649,14 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 
 
-]
-
-[8
-
-
 ] (./main.lot)
 \tf@lot=\write9
 \openout9 = `main.lot'.
 
 
 
-[9
+[8
 
-]
-
-[10
 
 
 ]
@@ -1684,6 +1668,8 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 [1
+
+
 
 
 ]
@@ -2743,6 +2729,12 @@ Package fancyhdr Warning: \headheight is too small (12.0pt):
 
 [84]
 
+[85
+
+
+
+]
+
 Package natbib Warning: There were multiply defined citations.
 
 \tf@thm=\write10
@@ -2750,7 +2742,7 @@ Package natbib Warning: There were multiply defined citations.
 
 
 
-[85
+[86
 
 
 
@@ -2765,15 +2757,15 @@ LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2022/08/05>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: FF241D37A195EABCE6AAB8FD62765885;5061.
+(rerunfilecheck)             Checksum: 8D9332C80B51FAB032BF972BACB9C624;5123.
  ) 
 Here is how much of TeX's memory you used:
  41976 strings out of 473832
  934368 string characters out of 5729481
- 1475349 words of memory out of 5000000
+ 1475330 words of memory out of 5000000
  64175 multiletter control sequences out of 15000+600000
  582214 words of font info for 222 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  107i,15n,128p,1220b,908s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.xdv (101 pages, 1571548 bytes).
+Output written on main.xdv (97 pages, 1588988 bytes).

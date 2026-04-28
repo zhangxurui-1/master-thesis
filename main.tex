@@ -10,8 +10,8 @@
 % 选项: openany -- 连续排版，缺省为 openright（每章的首页位于奇数页）
 %
 
-%%% 双面打印时注释掉下面的命令，确保封面、摘要、目录和第一章出现在奇数页
-% \let\cleardoublepage\clearpage
+%% 双面打印时注释掉下面的命令，确保封面、摘要、目录和第一章出现在奇数页
+\let\cleardoublepage\clearpage
 
 \graphicspath{{./}{figures/}}  % 插图所在的文件夹
 \usepackage{float}        % 浮动对象宏包
@@ -4309,7 +4309,6 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 \end{itemize}
 
 
-\iffalse
 \clearpage{\pagestyle{empty}\cleardoublepage}
 \chapter*{致谢}
 \addcontentsline{toc}{chapter}{致谢}
@@ -4337,6 +4336,5 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 \bigskip\bigskip
 \mbox{}\hfill 张徐瑞\qquad\mbox{} \par
 \mbox{}\hfill 2026 年 3 月 1 日
-\fi
 
 \end{document}
