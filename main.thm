@@ -7,12 +7,12 @@
 \contentsline {definition}{{定义}{3.{1}}{新鲜性 Freshness}}{21}{definition.3.1}%
 \contentsline {definition}{{定义}{3.{2}}{自适应安全性 Adaptive Security}}{21}{definition.3.2}%
 \contentsline {definition}{{定义}{3.{3}}{半自适应安全性 Semi-adaptive Security}}{21}{definition.3.3}%
-\contentsline {theorem}{{定理}{3.{1}}{}}{30}{theorem.3.1}%
-\contentsline {definition}{{定义}{4.{1}}{密钥新鲜性 Key Freshness}}{55}{definition.4.1}%
-\contentsline {definition}{{定义}{4.{2}}{会话实例新鲜性 Instance Freshness}}{55}{definition.4.2}%
-\contentsline {definition}{{定义}{4.{3}}{自适应安全性 Adaptive Security}}{55}{definition.4.3}%
-\contentsline {definition}{{定义}{4.{4}}{半自适应安全性 Semi-adaptive Security}}{56}{definition.4.4}%
-\contentsline {lemma}{{引理}{4.{1}}{Difference Lemma\cite {BS20}}}{60}{theorem.4.1}%
-\contentsline {theorem}{{定理}{4.{2}}{}}{60}{theorem.4.2}%
-\contentsline {theorem}{{定理}{4.{3}}{}}{62}{theorem.4.3}%
-\contentsline {theorem}{{定理}{4.{4}}{}}{64}{theorem.4.4}%
+\contentsline {theorem}{{定理}{3.{1}}{}}{31}{theorem.3.1}%
+\contentsline {definition}{{定义}{4.{1}}{密钥新鲜性 Key Freshness}}{56}{definition.4.1}%
+\contentsline {definition}{{定义}{4.{2}}{会话实例新鲜性 Instance Freshness}}{56}{definition.4.2}%
+\contentsline {definition}{{定义}{4.{3}}{自适应安全性 Adaptive Security}}{56}{definition.4.3}%
+\contentsline {definition}{{定义}{4.{4}}{半自适应安全性 Semi-adaptive Security}}{57}{definition.4.4}%
+\contentsline {lemma}{{引理}{4.{1}}{Difference Lemma\cite {BS20}}}{61}{theorem.4.1}%
+\contentsline {theorem}{{定理}{4.{2}}{}}{62}{theorem.4.2}%
+\contentsline {theorem}{{定理}{4.{3}}{}}{63}{theorem.4.3}%
+\contentsline {theorem}{{定理}{4.{4}}{}}{66}{theorem.4.4}%

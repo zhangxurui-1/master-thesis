@@ -288,17 +288,23 @@ Bresson 等人提出了一种基于口令的 GKA 协议 \cite{BCP02}，通过引
 
 近年来，为支持群组动态性和适应异步通信环境，研究者提出了一类异步 GKA 协议 \cite{CCGM+18,BBR18} 及其改进方案 \cite{KPWK+21,ACDT20}，用于支持成员在线状态不一致的群组密钥协商。
 其中代表性方案之一是 TreeKEM 协议 \cite{BBR18}，该协议采用左平衡二叉树结构组织群组成员，并结合密钥封装机制实现高效的群组密钥更新，支持成员动态加入与退出。
-凭借良好的安全性与扩展性，TreeKEM 已成为国际互联网工程任务组（IETF）主导的消息层安全（Messaging Layer Security，MLS）标准中的核心候选方案。
+凭借良好的安全性与扩展性，TreeKEM 已成为国际互联网工程任务组（IETF）主导的消息层安全（Messaging Layer Security，MLS）标准中的核心组件，相关协议与系统架构已分别形成 RFC 标准与架构文档 \cite{RFC9420,MLSArch25}。
 围绕 TreeKEM，研究者进一步提出了多项改进与分析工作：
 Klein 等人通过为树节点引入状态信息提升了密钥更新效率 \cite{KPWK+21}；
 Alwen 等人将 TreeKEM 抽象为持续群组密钥协商（Continuous GKA，CGKA）原语，并对其安全属性进行了形式化建模与证明 \cite{ACDT20}；
 Katsumata 等人提出了可扩展的密文压缩技术，以进一步降低通信开销 \cite{KKPP20}。
+近三年，MLS/CGKA 方向仍持续活跃。
+Wallez 等人对 MLS 中的群组状态同步与认证机制进行了形式化分析 \cite{WPBB23}；
+Balb\'{a}s 等人进一步研究了带管理员权限控制的安全群组消息机制 \cite{BCV23}；
+Alwen 等人提出了可处理分叉状态的持续群组密钥协商协议 \cite{AMT23}；
+Auerbach 等人分析了并发 CGKA 中实现妥协后安全所需的通信代价 \cite{ACPP23}；
+Chevalier 等人则针对 MLS 中不活跃用户场景提出了 Quarantined-TreeKEM 协议 \cite{CLMT24}。
 另一类具有代表性的异步 GKA 协议是由 Cohn-Gordon 等人提出的 ART 协议 \cite{CCGM+18}。
 该协议同样基于二叉树结构，并将经典 Diffie–Hellman 密钥交换协议 \cite{DH76} 扩展至群组场景，从而实现异步的群组密钥协商。
 尽管这类异步 GKA 协议能够在成员离线的情况下完成密钥更新，但其通常依赖某种形式的用户代理或中继节点，用于暂存和转发密钥更新信息。
 这在本质上仍要求网络基础设施持续稳定运行，一旦代理节点无法与部分成员建立连接，密钥同步过程便可能失败，从而影响群组通信的安全性与可靠性。
 
-就动态性而言，上述大部分协议仅关注静态群组~\cite{BCP02,BN02,DB05,CHL04}或仅支持群组成员的加入或退出操作~\cite{CCGM+18,BBR18,ACDT20,KKPP20,KPWK+21}，而未考虑更复杂的群组结构变化，如群组合并、群组分裂等高级动态操作。
+就动态性而言，上述大部分协议仅关注静态群组~\cite{BCP02,BN02,DB05,CHL04}或仅支持群组成员的加入或退出操作~\cite{CCGM+18,BBR18,ACDT20,KKPP20,KPWK+21,WPBB23,BCV23,AMT23,ACPP23,CLMT24}，而未考虑更复杂的群组结构变化，如群组合并、群组分裂等高级动态操作。
 尽管部分方案~\cite{KPT00,KPT01,STW02,BK17} 初步支持群组的合并与分裂操作，但它们通常需要所有群组成员参与多轮交互（其轮数一般随成员数量线性增长），因而效率较低，且难以适用于网络资源匮乏的场景。
 
 综上所述，现有 GKA 方案在安全性、认证机制以及成员动态管理方面已取得丰富研究成果，但仍普遍存在通信轮数较多、对网络同步性或基础设施依赖较强、以及在频繁或大规模群组动态变化场景下通信与计算开销较高等问题。
@@ -331,7 +337,7 @@ Katsumata 等人提出了可扩展的密文压缩技术，以进一步降低通�
 对于更复杂的群组结构变化，如群组合并、群组分裂等高级动态操作，现有方案普遍缺乏有效支持。
 因此，在成员结构高度动态、群组组织频繁变化的应用环境中，这一局限性在一定程度上限制了 AGKA 协议的适用范围。
 
-此外，还有一部分工作关注 AGKA 的扩展原语——贡献广播加密（Contributory Broadcast Encryption, ConBE）~\cite{WQZD+11,Zhang19,CZCZ+21}。
+此外，还有一部分工作关注 AGKA 的扩展原语——贡献广播加密（Contributory Broadcast Encryption, ConBE）~\cite{WQZD+11,Zhang19,CZCZ+21}，其可被视为一类特殊的 AGKA 协议。
 ConBE 支持任意实体（无论位于系统内部还是外部）向任意用户子集安全发送消息，因此在接收者集合控制方面具有更强的灵活性。
 然而，现有大多数 ConBE 协议在初始化或密钥更新阶段仍依赖群组成员之间的交互，且不支持真正意义上的动态操作，例如物理意义上的群组合并或成员离组；其所谓动态性主要体现在固定群组内部基于用户子集的消息传递。
 此外，这些协议还存在密钥托管问题：可信机构（Trusted Authority，TA）知晓用户私钥，并掌握系统参数生成过程中使用的随机性，因此潜在地具备解密密文的能力。
@@ -359,6 +365,7 @@ Joux 在文献 \cite{Joux04} 中首次提出了基于双线性配对的三方非
 总体来看，现有 MP-NIKE 构造大多建立在高度复杂的密码学原语之上，而这些原语在安全性、效率以及实现成熟度方面均尚未达到可广泛部署的水平，导致相关方案难以同时满足安全性与实用性要求。
 
 近期，Zhang 等人~\cite{ZZ24} 基于双线性群提出了一种非交互式贡献型广播加密（NI-ConBE）协议，可用于非交互地建立安全信道。
+该协议可被视为一种特殊的非交互 AGKA 协议。
 与前述依赖复杂密码学原语的非交互方案相比，该协议构造更为轻量，并支持用户的动态加入与退出。
 然而，该方案仍然存在 ConBE 所固有的密钥托管问题，且其动态性仅限于固定群组内的子集消息传递，因而并不支持真正意义上的群组级动态操作。
 
@@ -827,7 +834,13 @@ $)$，
 \section{FNI-AGKA 协议实例}
 
 \subsection{实例化构造}\label{FNI-AGKA_construction}
-在本节中，我们给出 FNI-AGKA 协议的具体实例化方案。
+在给出 FNI-AGKA 协议的具体实例化方案前，我们先说明本文构造所依赖的基本技术思路。
+本节协议实例基于双线性群构造，利用双线性映射的代数结构，使不同用户能够在无需在线交互的情况下，由公开信息和自身私钥导出一致的密钥材料。
+同时，协议借助单签名者局部可验证聚合签名对用户公钥相关信息进行认证，以支持对部分公钥信息的高效验证。
+本文的主要创新不在于重新设计双线性映射或聚合签名原语，而在于将这些密码学工具组织到非交互 AGKA 框架中。
+具体而言，协议设计了独特的用户密钥结构，使其支持非对称式的群组密钥生成。
+在此基础上，协议进一步围绕该密钥结构设计了成员加入、成员退出、群组分裂与群组合并等动态更新算法，并通过与群组规模相关的参数选择机制，使用户能够按需获取和使用系统参数及用户公钥中的相关部分，从而在保持非交互性的同时支持丰富动态性与群组规模可扩展性。
+FNI-AGKA 协议的具体实例化方案如下。
 
 \begin{itemize}
   \item ${\sf Setup}(\ell, N) \to {\sf pp}$：
@@ -1945,19 +1958,24 @@ $\hat{e}(\bar{u}_{ijk}, g_0) = \hat{e}(g_k, \bar{u}_{ij}) \hat{e}(h, \bar{w}_{ij
 \cite{KWZ22} & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark \\
 \cite{KRS15} & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & \checkmark \\
 \cite{ZZ24} & \checkmark & $\dagger$ & $\times$ & \checkmark & \checkmark & $\times$ \\
+\cite{ZZWZ24} & $\times$ & $\dagger$ & $\times$ & \checkmark & \checkmark & \checkmark \\
+\cite{Zhang19} & $\times$ & $\dagger$ & $\times$ & \checkmark & \checkmark & $\times$ \\
 
 本文协议 & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-由于目前学界尚缺乏真正意义上的非交互式 AGKA 协议，本文选取了若干具有代表性的非交互式 GKA 协议~\cite{BS03,BGKL+20,BZ17,KWZ22,KRS15} 以及非交互 ConBE 协议~\cite{ZZ24} 作为比较对象，与本文所提协议进行对比分析。
+本文选取一系列具有代表性的协议作为比较对象，与本文所提协议进行对比分析。
+它们包括非交互式 GKA 协议~\cite{BS03,BGKL+20,BZ17,KWZ22,KRS15}、非交互 ConBE 协议~\cite{ZZ24} 以及交互式 AGKA 协议~\cite{Zhang19,ZZWZ24}。
+这些协议分别代表了相关研究方向中的典型构造，在安全性、功能性或效率方面具有较强的代表性。
 具体而言，\cite{BS03} 提出了基于多线性映射的经典非交互 GKA 构造；
 \cite{BZ17} 给出了基于不可区分混淆（iO）的非交互 GKA 方案；
 \cite{KRS15} 构造了支持任意数量参与方的非交互 GKA 协议；
 \cite{KWZ22} 提出了具备自适应安全性的非交互 GKA 方案；
 \cite{BGKL+20} 设计了基于椭圆曲线同源的非交互 GKA 协议；
-\cite{ZZ24} 提出了支持成员动态性的非交互 ConBE 协议，其可视为一种特殊的非交互 AGKA 协议。
+\cite{ZZ24} 提出了支持成员动态性的非交互 ConBE 协议，其可视为一种特殊的非交互 AGKA 协议；
+\cite{Zhang19} 和 \cite{ZZWZ24} 提出了支持成员动态性和发送者灵活性的交互式 AGKA 协议。
 
 
 我们依据~\ref{FNI-AGKA_goals} 节提出的设计目标对上述方案进行系统评估，对比结果如表~\ref{FNI-AGKA_table_property_comparison} 所示。
@@ -1969,20 +1987,46 @@ P4 表示发送者灵活性，
 P5 表示机密性，
 P6 表示免密钥托管；
 $\checkmark$ 表示满足该性质，$\times$ 表示不满足，$\dagger$ 表示未充分满足。
-从功能性角度看（p1--p4），现有代表性非交互 GKA 协议普遍不支持成员动态性、可扩展性以及发送者无限制性，且普遍依赖复杂的密码原语，无法高效实现和部署。
-相比之下，本文所提协议支持高效的动态密钥更新与群组动态操作，整体结构轻量，计算与通信开销较低，并能够灵活灵活扩展群组规模，具有更好的可部署性。
-从安全性角度看（p5--p6），本文协议与对比方案基本相当。
+从功能性角度看（P1--P4），现有代表性非交互 GKA 协议普遍不支持成员动态性、可扩展性以及发送者灵活性，且普遍依赖复杂的密码原语，无法高效实现和部署。
+交互式 AGKA 协议~\cite{Zhang19,ZZWZ24} 虽然能够支持发送者灵活性，并在一定程度上支持成员动态加入与退出等操作，但其密钥协商过程仍需要参与方在线交互，因此不满足本文强调的高效非交互性。
+同时，它们不支持按群组规模按需获取部分系统参数或用户公钥的可扩展机制。
+相比之下，本文所提协议支持高效的非交互密钥协商与群组动态操作，整体结构轻量，计算与通信开销较低，并能够灵活扩展群组规模，具有更好的可部署性。
+从安全性角度看（P5--P6），本文协议与多数对比方案均能够提供机密性保障，但在免密钥托管方面仍存在差异。
+具体而言，文献~\cite{Zhang19} 仍存在密钥托管问题，而文献~\cite{ZZWZ24} 与本文协议均能够避免用户密钥由单一可信实体托管。
 尽管相较于~\cite{BZ17,KWZ22} 中所采用的半静态或自适应安全模型，本文安全模型相对较弱，在理论安全强度上略有差异。
 然而，本文所提协议无需依赖复杂密码原语，在保证核心安全性的同时实现了更高的效率与更强的工程可实现性。
 此外，文献~\cite{ZZ24} 提出的非交互式 ConBE 协议兼顾了一定的成员动态性与效率，但其存在密钥托管问题，且不支持群组规模的灵活扩展。
 相比之下，本文协议不存在密钥托管问题，并能够灵活扩展群组规模。
 
+\begin{table}[ht]
+\centering
+\caption{FNI-AGKA 协议与相关协议计算开销对比表}
+\label{FNI-AGKA_table_efficiency_comparison}
+\scalebox{0.85}{
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+\textbf{协议} & \textsf{Agreement} & \textsf{Add} & \textsf{Remove} & \textsf{Split} & \textsf{Merge}（标准/扩展） \\
+\midrule
+\cite{ZZ24} & $3n t_m$ & $3n t_m$\textsuperscript{a} / $3 t_m$\textsuperscript{b} & $3 t_m$ & -- & -- \\
+\cite{ZZWZ24} & $2nt_{exp} + n^2 t_m$ & $2nt_{exp} + nt_m$\textsuperscript{a} / $2n t_m$\textsuperscript{b} & $2n t_m$ & -- & --  \\
+\cite{Zhang19} & $n^2 t_m$ & $2n t_{exp} + t_m$\textsuperscript{a} / $2n t_m$\textsuperscript{b} & $2n t_m$ & -- & -- \\
+
+本文协议 & $3n t_m$ & $3n t_m$\textsuperscript{a} / $3 t_m$\textsuperscript{b} & $3 t_m$ & $3n t_m$ & $10nt_m + 5nt_{exp}$ / $10n^2 t_m + 5n^2 t_{exp}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+由于上述非交互 GKA 协议大多依赖多线性映射或不可区分混淆等复杂原语，实际实现成本较高，与本文协议进行细粒度效率比较的意义有限。
+因此，表~\ref{FNI-AGKA_table_efficiency_comparison} 主要选取与本文协议功能更接近、实现上更高效的 AGKA 类协议进行比较。
+表中，$n$ 表示群组成员数量，$t_m$ 和 $t_{exp}$ 分别表示一次群上乘法运算和一次群上指数运算的计算时间，-- 表示协议不支持相应操作；对于成员加入操作，上标 a 和 b 分别表示新加入成员和已有成员的计算开销。
+可以看出，本文协议在 {\sf Agreement}、{\sf Add} 和 {\sf Remove} 等基本在线操作上与非交互 ConBE 协议~\cite{ZZ24} 保持相当效率，且优于交互式 AGKA 协议~\cite{Zhang19,ZZWZ24} 中的二次级或指数运算开销。
+同时，本文协议进一步支持其他对比协议未覆盖的群组分裂与合并操作，从而在保持较低在线计算开销的同时，提供了更完整的群组动态管理能力。
+
 \subsection{开销分析与实验评估}\label{FNI-AGKA_experiment}
 
-由于上述选取的对比协议大多依赖多线性映射或不可区分混淆（iO）等结构复杂、实现成本高昂的密码原语，其工程实现难度较大，现有实现方案亦相对受限，实际部署可行性有待进一步验证。
-相比之下，本文协议基于标准双线性映射与常规群运算构造，密码原语成熟稳定，工程实现路径清晰，具有更强的可实现性与可落地性。
-因此，本文协议在计算开销方面显然优于上述对比方案。
-故本节重点围绕本文协议实例展开理论与实验两方面的效率评估。
+本文协议基于标准双线性映射与常规群运算构造，密码原语成熟稳定，工程实现路径清晰，具有较强的可实现性与可落地性。
+为进一步验证其实际运行效率，本节围绕本文协议实例展开理论与实验两方面的效率评估。
 
 表~\ref{FNI-AGKA_table_computation} 给出了本文协议各算法的理论渐进复杂度。
 其中，$N$ 表示系统所支持的单个群组的最大规模，$\delta$ 表示 PN 的数量，$|\mathbb{L}|$ 表示当前群组成员数，$n$ 表示群组数量。
@@ -2762,7 +2806,13 @@ $)$。
 \section{FNI-AGKAwKU 协议实例}
 
 \subsection{实例化构造}\label{FNI-AGKAwku_construction}
-在本节中，我们给出 FNI-AGKAwKU 协议的具体实例化方案。该方案基于第~\ref{FNI-AGKA_construction} 节提出的 FNI-AGKA 协议实例构造，并在算法实现过程中对协议 $\Pi_{\rm FNI-AGKA}$ 的相关算法进行调用。
+在本节中，我们给出 FNI-AGKAwKU 协议的具体实例化方案。
+与已有前向安全非交互密钥交换方案类似，本文采用密钥演化的思路，通过周期性刷新用户密钥来降低当前私钥泄露对历史通信安全性的影响。
+本文的创新之处在于在非对称密钥结构下同时处理用户公私钥、公共群组加密密钥和用户私有群组解密密钥之间的更新关系，并保证密钥更新过程不破坏原有协议的动态性与可扩展性。
+具体而言，本文设计了同步的用户密钥更新机制，使用户能够基于公开的更新材料在本地刷新自身公私钥，并推导其他用户更新后的公钥；
+同时，不同版本的用户密钥和群组密钥被显式隔离，从而实现一种基于密钥更新的前向安全性。
+本文的更新机制不会导致用户公钥规模膨胀，也不要求在每次更新后重新执行完整的群组密钥协商。
+本文所提 FNI-AGKAwKU 协议实例如下，其建立在第~\ref{FNI-AGKA_construction}节 FNI-AGKA 实例的基础之上，并在算法实现过程中对协议 $\Pi_{\rm FNI-AGKA}$ 的相关算法进行调用。
 
 \begin{itemize}
   \item ${\sf Setup}(\ell, N) \to {\sf pp}$：
@@ -3704,6 +3754,10 @@ P7 表示基于密钥更新的前向安全性。
 且其更新过程是确定性的而非随机性的，
 在某些场景下可能带来潜在的安全风险。
 相比之下，本文提出的密钥更新机制不会增加用户公钥尺寸，并支持任意次数的随机更新。
+
+进一步地，与第~\ref{FNI-AGKA} 章提出的 FNI-AGKA 协议相比，FNI-AGKAwKU 可视为在其基础上增加密钥更新机制得到的扩展协议。
+对于 {\sf Setup}、{\sf PNGen}、{\sf Negotiate}、{\sf UserGen}、{\sf Agreement}、{\sf Add}、{\sf Remove}、{\sf Split}、{\sf Merge}、{\sf Encap} 和 {\sf Decap} 等基础算法，FNI-AGKAwKU 仅引入密钥版本标识，并未改变算法的主要计算过程，因此这些算法与 FNI-AGKA 中对应算法具有相同的渐进复杂度和基本计算开销。
+也就是说，FNI-AGKAwKU 在保持 FNI-AGKA 原有动态性、可扩展性和运行效率的同时，额外通过 {\sf UserKeyUpdLaunch}、{\sf UserKeyUpd} 和 {\sf GroupKeyUpd} 三个算法提供基于密钥更新的前向安全性。
 总的来说，本文所提出的方案在保证核心安全性质的同时，实现了更高的效率以及更强的工程可实现性。
 
 \subsection{开销分析与实验评估}\label{FNI-AGKAwku_experiment}
@@ -3731,10 +3785,7 @@ P7 表示基于密钥更新的前向安全性。
 
 由于上述选取的对比协议大多依赖多线性映射或 iO 等结构复杂、实现成本高昂的密码原语，其工程实现难度较大，现有实现方案亦较为有限，实际部署的可行性仍有待进一步验证。
 因此，本节主要围绕本文所提出的协议实例，从理论分析与实验评估两个方面对其效率进行系统分析。
-需要指出的是，FNI-AGKAwKU 协议实例中的多数算法均基于 FNI-AGKAwKU 协议实例构建，且未引入额外显著的计算开销。
-因此，对于与 FNI-AGKAwKU 协议实例重复的算法，我们不再重复评估其计算开销，相关实验数据可参见第~\ref{FNI-AGKA_experiment} 节。
-在本节中，我们主要关注 FNI-AGKAwKU 协议实例中与密钥更新相关的核心算法的计算开销并对其效率进行重点评估，
-即 {\sf UserKeyUpdLaunch}、{\sf UserKeyUpd} 和 {\sf GroupKeyUpd}。
+本节主要关注三个密钥更新算法，即 {\sf UserKeyUpdLaunch}、{\sf UserKeyUpd} 和 {\sf GroupKeyUpd}。
 
 表~\ref{FNI-AGKAwku_table_computation} 给出了上述三个核心算法的理论渐进复杂度。
 其中，$L$ 表示群组数量，$N$ 表示系统所支持的单个群组的最大规模，$\eta$ 表示参数规模，$|\mathbb{PK}|$ 表示公钥集合 $\mathbb{PK}$ 的大小，$|\mathbb{L}|$ 表示群组成员数。
@@ -3766,7 +3817,7 @@ P7 表示基于密钥更新的前向安全性。
 这是因为该算法仅包含 $3$ 次群上指数运算，其主导了总计算开销。
 总体来看，{\sf GroupKeyUpd} 算法的运行时间始终保持在 $10$~ms 以内，表现出较高的执行效率。
 
-就存储开销而言，FNI-AGKAwKU 协议与 FNI-AGKA 协议在公钥尺寸和系统参数规模上基本保持一致，未引入显著的额外存储开销，相关数据可参考第~\ref{FNI-AGKAwku_experiment} 节。
+就存储开销而言，FNI-AGKAwKU 协议与 FNI-AGKA 协议在公钥尺寸和系统参数规模上基本保持一致，未引入显著的额外存储开销，相关数据可参考第~\ref{FNI-AGKA_experiment} 节。
 对于密钥更新材料，其在公钥目录中占用的存储空间为 $L(l_{\mathbb{Z}_q^*} + 2l_{\mathbb{G}_1})$，其中 $L$ 表示群组数量，$l_{\mathbb{Z}_q^*}$ 表示 $\mathbb{Z}_q^*$ 上单个元素的大小，$l_{\mathbb{G}_1}$ 表示群 $\mathbb{G}_1$ 上单个元素的大小。
 在 80/128 比特安全等级下，$l_{\mathbb{Z}_q^*}$ 分别为 20/32 字节，$l_{\mathbb{G}_1}$ 分别为 192/576 字节。
 因此，密钥更新材料的存储开销分别为 $404L$ 字节和 $1184L$ 字节。
@@ -4201,6 +4252,41 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 \newblock K. Klein, G. Pascual-Perez, M. Walter, C. Kamath, M. Capretto, and M. Cueto,
 \newblock Keep the dirt: Tainted TreeKEM, adaptively and actively secure continuous group key agreement,
 \newblock in: \emph{IEEE Symposium on Security and Privacy (SP)}, 2021.
+
+\bibitem{RFC9420}
+\newblock R. Barnes, B. Beurdouche, R. Robert, J. Millican, E. Omara and K. Cohn-Gordon,
+\newblock The Messaging Layer Security (MLS) protocol,
+\newblock RFC 9420, Internet Engineering Task Force, 2023.
+
+\bibitem{MLSArch25}
+\newblock B. Beurdouche, E. Rescorla, E. Omara, S. Inguva and A. Duric,
+\newblock The Messaging Layer Security (MLS) architecture,
+\newblock RFC 9750, Internet Engineering Task Force, 2025.
+
+\bibitem{WPBB23}
+\newblock T. Wallez, J. Protzenko, B. Beurdouche and K. Bhargavan,
+\newblock TreeSync: Authenticated group management for Messaging Layer Security,
+\newblock in: \emph{USENIX Security Symposium (USENIX Security)}, 2023, pp. 1217--1233.
+
+\bibitem{BCV23}
+\newblock D. Balb\'{a}s, D. Collins and S. Vaudenay,
+\newblock Cryptographic administration for secure group messaging,
+\newblock in: \emph{USENIX Security Symposium (USENIX Security)}, 2023, pp. 1253--1270.
+
+\bibitem{AMT23}
+\newblock J. Alwen, M. Mularczyk and Y. Tselekounis,
+\newblock Fork-resilient continuous group key agreement,
+\newblock in: \emph{Annual International Cryptology Conference (CRYPTO)}, 2023, pp. 396--429.
+
+\bibitem{ACPP23}
+\newblock B. Auerbach, M. Cueto Noval, G. Pascual-Perez and K. Pietrzak,
+\newblock On the cost of post-compromise security in concurrent continuous group-key agreement,
+\newblock in: \emph{Theory of Cryptography Conference (TCC)}, 2023, pp. 271--300.
+
+\bibitem{CLMT24}
+\newblock C. Chevalier, G. Lebrun, A. Martinelli and A. R. Taleb,
+\newblock Quarantined-TreeKEM: A continuous group key agreement for MLS, secure in presence of inactive users,
+\newblock in: \emph{ACM SIGSAC Conference on Computer and Communications Security (CCS)}, 2024, pp. 2400--2414.
 
 \bibitem{KKPP20}
 \newblock S. Katsumata, K. Kwiatkowski, F. Pintore, and T. Prest,

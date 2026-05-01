@@ -22,8 +22,8 @@ Most existing AGKA protocols are designed for static groups, or only support lim
 To address the above issues, this thesis designs two efficient, secure and highly-dynamic non-interactive AGKA protocols, and provides systematic security analysis and experimental evaluation of their performance.
 
 First, this thesis proposes a \textbf{Flexible Non-Interactive Asymmetric Group Key Agreement} protocol (\textbf{FNI-AGKA}).
-The proposed protocol allows users to compute the group key solely from the public and private key information of group members, without requiring direct interaction among them.
-As a result, it eliminates the dependence on reliable network communication and can still complete key establishment in the presence of message loss and delay fluctuations.
+The core idea of this protocol is to transform the group key generation process in interactive AGKA protocols into a local computation determined jointly by the system parameters, user public keys, and user private keys.
+In this way, each user can independently generate the public group encryption key and its own group decryption key without online interaction with other group members, thereby eliminating the dependence on reliable communication links.
 The protocol supports rich dynamic operations, including member joining, member leaving, group splitting, and group merging.
 In addition, it supports the scalability of the group size, allowing the sizes of system parameters and user public keys to be adjusted according to the group scale, thereby adapting to applications of different sizes and resource constraints.
 This thesis presents the formal definition, security model, and concrete construction of FNI-AGKA, and proves that the proposed protocol achieves semi-adaptive security in the standard model.
@@ -31,7 +31,8 @@ Theoretical analysis and experimental results show that the proposed protocol is
 Furthermore, this thesis presents an application design of FNI-AGKA in unmanned aerial vehicle ad hoc networks (UANETs), demonstrating its practical potential.
 
 Further, this thesis proposes a \textbf{Flexible Non-Interactive Asymmetric Group Key Agreement with Key Update} protocol (\textbf{FNI-AGKAwKU}).
-Built upon FNI-AGKA, this protocol introduces a key update mechanism that enables each user to efficiently update its own public-private key pair and derive the updated public keys of other users.
+Built upon FNI-AGKA, this protocol introduces a key update mechanism:
+a key update launcher generates and publishes the update material, and each user uses this material to locally refresh its own public-private key pair and derive the updated public keys of other users, thereby isolating user keys and group keys across different versions.
 This mechanism endows the protocol with a key-update-based forward security: even if an adversary obtains a user's current private key, it still cannot compromise the security of the user's past communications established before the most recent key update.
 Notably, since forward security is generally difficult to achieve in non-interactive protocols, this work carries a certain pioneering significance.
 Meanwhile, the protocol preserves the dynamicity and group size scalability inherited from FNI-AGKA.
