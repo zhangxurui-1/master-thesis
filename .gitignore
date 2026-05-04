@@ -2,7 +2,6 @@
 %OUTDIR%/
 
 *.zip
-*.pdf
 *.log
 *.out
 *.aux
@@ -19,6 +18,7 @@
 *.thm
 *.toc
 *.xdv
+*.lot
 
 !figures/*
 
