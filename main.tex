@@ -495,6 +495,15 @@ $e : \mathbb{G} \times \mathbb{G} \rightarrow \mathbb{G}_T$，双线性群表示
 此外，本文还采用一种特殊的聚合签名协议——单签名者局部可验证聚合签名——为用户公钥签发证书（见第~\ref{FNI-AGKA_construction} 节）。
 因此，本小节对数字签名和单签名者局部可验证聚合签名作简要介绍。
 
+\subsection{可忽略函数}
+\begin{definition}[可忽略函数~\cite{Gol01}]
+设 $\ell$ 为安全参数。函数 $\mu : \mathbb{N} \rightarrow \mathbb{R}$ 称为\emph{可忽略函数（negligible function）}，若对任意多项式 $p(\cdot)$，都存在 $\ell_0 \in \mathbb{N}$，使得对所有 $\ell \ge \ell_0$ 均有
+\[
+\mu(\ell) \le \frac{1}{p(\ell)}.
+\]
+直观上，可忽略函数随安全参数增长而衰减得“比任意多项式的倒数都快”；在本文中，当称某个敌手优势为可忽略函数时，表示其优势随 $\ell$ 增大将趋于 0 且在计算上可忽略。
+\end{definition}
+
 % \subsection{哈希函数}
 
 % \begin{definition}[哈希函数~\cite{KL07}]
@@ -4369,6 +4378,11 @@ $m = (v', t_{v'}, {\sf u}^{(v+1)})$，并
 \newblock J. Katz and Y. Lindell,
 \newblock \emph{Introduction to Modern Cryptography: Principles and Protocols},
 \newblock Chapman and hall/CRC, 2007.
+
+\bibitem{Gol01}
+\newblock O. Goldreich,
+\newblock \emph{Foundations of Cryptography, Volume 1: Basic Tools},
+\newblock Cambridge University Press, 2001.
 
 \bibitem{Yang17}
 \newblock 杨波,
